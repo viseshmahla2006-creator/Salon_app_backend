@@ -681,6 +681,24 @@ body{background:radial-gradient(120% 60% at 50% 108%,rgba(196,181,253,.85) 0 18%
 .actionBar button:active{transform:scale(.96)}
 @media(max-height:720px){.wideCard{height:92px}.wideCard .assetArt{width:92px;height:112px}#stage{width:min(100%,calc(100dvh - 310px))}}
 @media(max-height:620px){.wideCard{height:80px}.wideCard .assetArt{width:80px;height:98px}}
+
+/* ===== EXACT CLASSIC LUDO BOARD ===== */
+#stage{width:min(100%,560px,calc(100dvh - 258px));min-width:min(100%,250px)}
+@media(max-height:720px){#stage{width:min(100%,calc(100dvh - 244px))}}
+#board{background:#fff;border:3px solid #1f2430;border-radius:10px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.cell{background:#fff;border:.5px solid #3c414d;color:#222;font-weight:900;line-height:1}
+.cell .mk{font-size:clamp(11px,3.4vw,19px);display:inline-block;line-height:1}
+.base-red{background:#ed1c24}.base-green{background:#00a651}.base-yellow{background:#ffde00}.base-blue{background:#00adef}
+.cell.baseCell{border-color:transparent}
+.home-red,.start-red{background:#ed1c24}.home-green,.start-green{background:#00a651}
+.home-yellow,.start-yellow{background:#ffde00}.home-blue,.start-blue{background:#00adef}
+.cell.centerCell{background:#fff;border-color:transparent}
+.boardOverlay{position:absolute;inset:0;pointer-events:none;z-index:2}
+.baseInner{position:absolute;width:26.666%;height:26.666%;background:#fff;border:1.5px solid rgba(0,0,0,.4);border-radius:13%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.04)}
+.baseSpot{position:absolute;width:7.4%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:2px solid rgba(0,0,0,.35);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.boardCenter{position:absolute;left:40%;top:40%;width:20%;height:20%;border:1.5px solid #1f2430;box-sizing:border-box;
+ background:conic-gradient(from 45deg,#ffde00 0 25%,#00adef 0 50%,#ed1c24 0 75%,#00a651 0)}
+.boardCenter::after{content:'';position:absolute;left:50%;top:50%;width:16%;height:16%;background:#fff;border:1.5px solid #1f2430;border-radius:50%;transform:translate(-50%,-50%)}
 </style>
 </head>
 <body>
@@ -855,7 +873,7 @@ const CNAMES={red:'Red',green:'Green',yellow:'Yellow',blue:'Blue'};
 const OFFSET={red:0,green:13,yellow:26,blue:39};
 const TRACK=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
 const HOMECOL={red:[[7,1],[7,2],[7,3],[7,4],[7,5]],green:[[1,7],[2,7],[3,7],[4,7],[5,7]],yellow:[[7,13],[7,12],[7,11],[7,10],[7,9]],blue:[[13,7],[12,7],[11,7],[10,7],[9,7]]};
-const BASE={red:[[1.7,1.7],[1.7,3.7],[3.7,1.7],[3.7,3.7]],green:[[1.7,10.7],[1.7,12.7],[3.7,10.7],[3.7,12.7]],yellow:[[10.7,10.7],[10.7,12.7],[12.7,10.7],[12.7,12.7]],blue:[[10.7,1.7],[10.7,3.7],[12.7,1.7],[12.7,3.7]]};
+const BASE={red:[[1.5,1.5],[1.5,3.5],[3.5,1.5],[3.5,3.5]],green:[[1.5,10.5],[1.5,12.5],[3.5,10.5],[3.5,12.5]],yellow:[[10.5,10.5],[10.5,12.5],[12.5,10.5],[12.5,12.5]],blue:[[10.5,1.5],[10.5,3.5],[12.5,1.5],[12.5,3.5]]};
 const SAFE=new Set([0,8,13,21,26,34,39,47]);
 // Per-player perspective (Ludo King style): local player base always bottom-left.
 // Canonical corners: red TL, green TR, yellow BR, blue BL. Rotate view CW k times.
@@ -1023,30 +1041,56 @@ $('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'�
 // ---------- board ----------
 function buildBoard(){
   const b=$('board');b.innerHTML='';
+  const wrap=$('boardWrap');
+  wrap.querySelectorAll('.boardOverlay').forEach(el=>el.remove());
   const cellMap={};
   TRACK.forEach(([r,c],i)=>cellMap[r+','+c]={track:i});
   Object.entries(HOMECOL).forEach(([col,cells])=>cells.forEach(([r,c])=>cellMap[r+','+c]={home:col}));
+  // Classic board markings (canonical, unrotated):
+  // coloured starting squares, star safe squares, home-entry arrows at arm tips.
   const starts={red:'6,1',green:'1,8',yellow:'8,13',blue:'13,6'};
+  const arrows={'7,0':['red',0],'0,7':['green',90],'7,14':['yellow',180],'14,7':['blue',270]};
+  const CLASSIC={red:'#ed1c24',green:'#00a651',yellow:'#e6b800',blue:'#00adef'};
   const k=viewK();
   for(let dr=0;dr<15;dr++)for(let dc=0;dc<15;dc++){
     const[r,c]=rotCell(dr,dc,(4-k)%4); // display -> canonical
     const d=document.createElement('div');d.className='cell';
     const inBase=(r<6&&c<6)?'red':(r<6&&c>8)?'green':(r>8&&c>8)?'yellow':(r>8&&c<6)?'blue':null;
     if(inBase){
-      d.classList.add('base-'+inBase);
-      const spots=BASE[inBase];
-      if(spots.some(([sr,sc])=>Math.round(sr)===r&&Math.round(sc)===c))d.innerHTML='<div class="spot"></div>';
+      d.classList.add('base-'+inBase,'baseCell');
     }else if(r>=6&&r<=8&&c>=6&&c<=8){
-      d.classList.add('center');d.style.transform='rotate('+(k*90)+'deg)';if(r===7&&c===7)d.innerHTML='<span style="display:inline-block;transform:rotate('+(-k*90)+'deg)">🏠</span>';
+      d.classList.add('centerCell');
     }else{
       const info=cellMap[r+','+c];
       if(info&&info.home)d.classList.add('home-'+info.home);
-      const st=Object.keys(starts).find(k=>starts[k]===r+','+c);
-      if(st){d.classList.add('start-'+st);d.innerHTML='<span style="display:inline-block;transform:rotate('+(k*90)+'deg)">➤</span>';d.style.color='#fff'}
-      else if(info&&info.track!==undefined&&SAFE.has(info.track))d.textContent='⭐';
+      const st=Object.keys(starts).find(col=>starts[col]===r+','+c);
+      const ar=arrows[r+','+c];
+      if(st){d.classList.add('start-'+st);d.innerHTML='<span class="mk" style="color:#fff">★</span>'}
+      else if(ar){d.innerHTML='<span class="mk" style="color:'+CLASSIC[ar[0]]+';transform:rotate('+((ar[1]+k*90)%360)+'deg)">➤</span>'}
+      else if(info&&info.track!==undefined&&SAFE.has(info.track))d.innerHTML='<span class="mk" style="color:#6b7280">☆</span>';
     }
     b.appendChild(d);
   }
+  // Overlay: white inner base squares + coloured circles + centre triangles.
+  const ov=document.createElement('div');ov.className='boardOverlay';
+  ['red','green','yellow','blue'].forEach(col=>{
+    const corner=viewCorner(col);
+    const inner=document.createElement('div');inner.className='baseInner';
+    inner.style.left=(corner.col*60+6.666)+'%';
+    inner.style.top=(corner.row*60+6.666)+'%';
+    ov.appendChild(inner);
+    BASE[col].forEach(([br,bc])=>{
+      const[vr,vc]=viewPoint(br+.5,bc+.5);
+      const spot=document.createElement('div');spot.className='baseSpot';
+      spot.style.left=(vc/15*100)+'%';spot.style.top=(vr/15*100)+'%';
+      spot.style.background=CLASSIC[col]==='#e6b800'?'#ffde00':CLASSIC[col];
+      ov.appendChild(spot);
+    });
+  });
+  const center=document.createElement('div');center.className='boardCenter';
+  center.style.transform='rotate('+(k*90)+'deg)';
+  ov.appendChild(center);
+  wrap.appendChild(ov);
 }
 function humanSVG(color,idx){
   return '<span class="pawnShadow"></span><img class="pawnImg" src="'+ASSETS['human-'+color]+'" alt="" draggable="false">';
