@@ -577,6 +577,44 @@ h2{letter-spacing:.3px;text-shadow:0 3px 0 rgba(0,0,0,.28)}
 .statBox,.histRow{background:linear-gradient(170deg,rgba(49,27,110,.9),rgba(24,10,64,.9));border:1.5px solid rgba(196,181,253,.45);border-radius:20px}
 .chip{border-radius:99px;background:rgba(76,29,149,.65);border:1.5px solid rgba(196,181,253,.55)}
 @media(max-width:640px){.logo{font-size:clamp(62px,18vw,80px)}.wideCard b{font-size:20px}}
+
+/* ===== HOME EXACT mockup: one screen, no scroll, no extras ===== */
+#homeScreen{overflow:hidden}
+#homeScreen main{justify-content:flex-start;min-height:0}
+.v2top{margin-bottom:2px}
+.v2avatar{width:44px;height:44px;font-size:24px}
+.lvPill{padding:6px 15px;font-size:15px}
+#homeScreen .crown{font-size:38px;margin:2px 0 -16px}
+#homeScreen .logo{font-size:clamp(60px,17.5vw,80px)}
+#homeScreen .tagline{font-size:15.5px;margin:7px 0 16px}
+#homeMain{flex:none;gap:0}
+.wideCards{gap:13px;margin-top:0}
+.wideCard{height:98px;padding:10px 18px 10px 14px;gap:12px;border-radius:24px}
+.wideCard svg{width:92px;height:82px}
+.wideCard b{font-size:21px;line-height:1.22}
+.wideCard .chev{font-size:34px}
+.bottomNav{margin-top:auto;padding:7px 4px 5px;border-radius:22px}
+.bottomNav button{font-size:11px;padding:4px 0;gap:1px;background:none}
+.bottomNav button i{font-size:21px}
+.bottomNav button.active{color:#7c3aed;background:none;box-shadow:none}
+#settingsPanel .profileBar{margin:14px 0 6px;flex-wrap:wrap}
+@media(max-height:720px){
+ #homeScreen .crown{font-size:32px;margin-bottom:-13px}
+ #homeScreen .logo{font-size:clamp(52px,15.5vw,66px)}
+ #homeScreen .tagline{margin:5px 0 12px;font-size:14.5px}
+ .wideCard{height:86px}
+ .wideCard svg{width:80px;height:72px}
+ .wideCard b{font-size:19px}
+ .wideCards{gap:11px}
+}
+@media(max-height:620px){
+ .v2avatar{width:38px;height:38px}
+ #homeScreen .crown{font-size:27px;margin-bottom:-11px}
+ #homeScreen .logo{font-size:48px}
+ .wideCard{height:74px;padding:8px 14px}
+ .wideCard svg{width:68px;height:60px}
+ .wideCard b{font-size:17.5px}
+}
 </style>
 </head>
 <body>
@@ -596,18 +634,17 @@ h2{letter-spacing:.3px;text-shadow:0 3px 0 rgba(0,0,0,.28)}
     <p class="tagline">Play • Connect • Enjoy ♡</p>
     <div id="homeMain">
       <div class="wideCards">
-        <button class="wideCard wc-blue" id="goComputerBtn"><svg viewBox="0 0 200 190" aria-label="Robot mascot"><ellipse cx="100" cy="172" rx="62" ry="13" fill="rgba(0,0,0,.35)"/><path d="M62 38 L74 14 L92 32 L104 10 L116 32 L132 15 L140 40 Z" fill="#fbbf24" stroke="#b45309" stroke-width="3"/><rect x="42" y="52" width="116" height="82" rx="38" fill="#f8fafc"/><rect x="42" y="52" width="116" height="82" rx="38" fill="none" stroke="#7c3aed" stroke-width="5"/><rect x="58" y="66" width="84" height="52" rx="25" fill="#111827"/><path d="M72 92 q10 -13 20 0 M108 92 q10 -13 20 0" stroke="#22d3ee" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M88 108 q12 9 24 0" stroke="#22d3ee" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="24" y="78" width="20" height="42" rx="10" fill="#7c3aed"/><rect x="156" y="78" width="20" height="42" rx="10" fill="#7c3aed"/><path d="M62 132 q38 22 76 0 l8 34 q-46 16 -92 0 Z" fill="#e2e8f0" stroke="#7c3aed" stroke-width="4"/><rect x="126" y="116" width="48" height="48" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="3" transform="rotate(10 150 140)"/><circle cx="140" cy="132" r="5" fill="#111827"/><circle cx="160" cy="140" r="5" fill="#111827"/><circle cx="146" cy="154" r="5" fill="#dc2626"/></svg><span><b>Play with Computer</b><small>Battle the robot</small></span><span class="chev">›</span></button>
-        <button class="wideCard wc-orange" id="goFriendsBtn"><svg viewBox="0 0 200 150"><circle cx="68" cy="58" r="34" fill="#f2c79b"/><path d="M34 54 q4-38 36-36 q30 2 32 34 q-18-18-34-16 q-20 2-34 18" fill="#3f2a1d"/><circle cx="56" cy="60" r="4" fill="#111"/><circle cx="80" cy="60" r="4" fill="#111"/><path d="M58 76 q10 8 20 0" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M28 142 q8-44 40-44 q32 0 40 44Z" fill="#0ea5e9"/><circle cx="136" cy="62" r="32" fill="#f7d0ae"/><path d="M102 66 q-4-48 34-48 q40 0 34 52 l-12 34 q-4-34-22-36 q-20 2-24 36Z" fill="#5b341f"/><circle cx="124" cy="64" r="4" fill="#111"/><circle cx="148" cy="64" r="4" fill="#111"/><path d="M126 80 q10 8 20 0" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="112" cy="76" r="6" fill="#fda4af" opacity=".7"/><circle cx="160" cy="76" r="6" fill="#fda4af" opacity=".7"/><path d="M98 142 q8-40 38-40 q30 0 38 40Z" fill="#f9a8d4"/></svg><span><b>Play with Friends</b><small>Create a room</small></span><span class="chev">›</span></button>
-        <button class="wideCard wc-green" id="goJoinBtn"><span class="wic">🟩🚪</span><span><b>Join Room</b><small>Enter room ID</small></span><span class="chev">›</span></button>
+        <button class="wideCard wc-blue" id="goComputerBtn"><svg viewBox="0 0 200 190" aria-label="Robot mascot"><ellipse cx="100" cy="172" rx="62" ry="13" fill="rgba(0,0,0,.35)"/><path d="M62 38 L74 14 L92 32 L104 10 L116 32 L132 15 L140 40 Z" fill="#fbbf24" stroke="#b45309" stroke-width="3"/><rect x="42" y="52" width="116" height="82" rx="38" fill="#f8fafc"/><rect x="42" y="52" width="116" height="82" rx="38" fill="none" stroke="#7c3aed" stroke-width="5"/><rect x="58" y="66" width="84" height="52" rx="25" fill="#111827"/><path d="M72 92 q10 -13 20 0 M108 92 q10 -13 20 0" stroke="#22d3ee" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M88 108 q12 9 24 0" stroke="#22d3ee" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="24" y="78" width="20" height="42" rx="10" fill="#7c3aed"/><rect x="156" y="78" width="20" height="42" rx="10" fill="#7c3aed"/><path d="M62 132 q38 22 76 0 l8 34 q-46 16 -92 0 Z" fill="#e2e8f0" stroke="#7c3aed" stroke-width="4"/><rect x="126" y="116" width="48" height="48" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="3" transform="rotate(10 150 140)"/><circle cx="140" cy="132" r="5" fill="#111827"/><circle cx="160" cy="140" r="5" fill="#111827"/><circle cx="146" cy="154" r="5" fill="#dc2626"/></svg><span><b>Play with<br>Computer</b></span><span class="chev">›</span></button>
+        <button class="wideCard wc-orange" id="goFriendsBtn"><svg viewBox="0 0 200 150"><circle cx="68" cy="58" r="34" fill="#f2c79b"/><path d="M34 54 q4-38 36-36 q30 2 32 34 q-18-18-34-16 q-20 2-34 18" fill="#3f2a1d"/><circle cx="56" cy="60" r="4" fill="#111"/><circle cx="80" cy="60" r="4" fill="#111"/><path d="M58 76 q10 8 20 0" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M28 142 q8-44 40-44 q32 0 40 44Z" fill="#0ea5e9"/><circle cx="136" cy="62" r="32" fill="#f7d0ae"/><path d="M102 66 q-4-48 34-48 q40 0 34 52 l-12 34 q-4-34-22-36 q-20 2-24 36Z" fill="#5b341f"/><circle cx="124" cy="64" r="4" fill="#111"/><circle cx="148" cy="64" r="4" fill="#111"/><path d="M126 80 q10 8 20 0" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="112" cy="76" r="6" fill="#fda4af" opacity=".7"/><circle cx="160" cy="76" r="6" fill="#fda4af" opacity=".7"/><path d="M98 142 q8-40 38-40 q30 0 38 40Z" fill="#f9a8d4"/></svg><span><b>Play with<br>Friends</b></span><span class="chev">›</span></button>
+        <button class="wideCard wc-green" id="goJoinBtn"><svg viewBox="0 0 200 170" aria-label="Join room door"><ellipse cx="92" cy="158" rx="58" ry="9" fill="rgba(0,0,0,.28)"/><rect x="38" y="18" width="96" height="138" rx="14" fill="#0e7490"/><rect x="48" y="28" width="76" height="118" rx="10" fill="#06b6d4"/><rect x="60" y="42" width="52" height="40" rx="8" fill="#22d3ee"/><rect x="60" y="94" width="52" height="40" rx="8" fill="#0891b2"/><circle cx="118" cy="90" r="6" fill="#fde68a"/><circle cx="146" cy="122" r="30" fill="#22c55e" stroke="#fff" stroke-width="6"/><path d="M146 106 v32 M130 122 h32" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg><span><b>Join Room</b></span><span class="chev">›</span></button>
       </div>
-      <div class="welcomeStrip">
-        <div class="hi" id="welcomeHi">👋 Welcome!</div>
-        <div class="mini">
-          <div><b id="miniGames">0</b><span>Games</span></div>
-          <div><b id="miniWins">0</b><span>Wins</span></div>
-          <div><b id="miniRate">0%</b><span>Win Rate</span></div>
-        </div>
-      </div>
+    </div>
+    <div id="statsPanel" class="hidden"><h2>📊 Stats</h2><div class="statGrid">
+      <div class="statBox"><b id="statGames">0</b>Games</div><div class="statBox"><b id="statWins">0</b>Wins</div><div class="statBox"><b id="statRate">0%</b>Win Rate</div></div></div>
+    <div id="leaderboardPanel" class="hidden"><h2>🏆 Leaderboard</h2><div id="leaderboardList"></div></div>
+    <div id="historyPanel" class="hidden"><h2>🕘 History</h2><div id="historyList"></div></div>
+    <div id="achievePanel" class="hidden"><h2>🎁 Rewards</h2><div id="achieveList"></div></div>
+    <div id="settingsPanel" class="hidden"><h2>⚙️ Settings</h2>
       <div class="profileBar">
         <div class="avatarBig">🧑</div>
         <input id="nameInput" maxlength="16" placeholder="Your name — Example: Visesh">
@@ -618,13 +655,6 @@ h2{letter-spacing:.3px;text-shadow:0 3px 0 rgba(0,0,0,.28)}
           <div class="cdot" data-c="blue" style="background:#3b82f6;width:42px">🧑</div>
         </div>
       </div>
-    </div>
-    <div id="statsPanel" class="hidden"><h2>📊 Stats</h2><div class="statGrid">
-      <div class="statBox"><b id="statGames">0</b>Games</div><div class="statBox"><b id="statWins">0</b>Wins</div><div class="statBox"><b id="statRate">0%</b>Win Rate</div></div></div>
-    <div id="leaderboardPanel" class="hidden"><h2>🏆 Leaderboard</h2><div id="leaderboardList"></div></div>
-    <div id="historyPanel" class="hidden"><h2>🕘 History</h2><div id="historyList"></div></div>
-    <div id="achievePanel" class="hidden"><h2>🎁 Rewards</h2><div id="achieveList"></div></div>
-    <div id="settingsPanel" class="hidden"><h2>⚙️ Settings</h2>
       <button class="btn" id="soundToggleBtn">🔊 Sound: On</button>
       <p style="opacity:.85">Sound, dice and game effects are controlled here.</p></div>
     <nav class="bottomNav">
@@ -643,8 +673,7 @@ h2{letter-spacing:.3px;text-shadow:0 3px 0 rgba(0,0,0,.28)}
   <div class="multiStack">
     <div class="lightCard"><svg class="friendsArt" viewBox="0 0 200 150"><circle cx="68" cy="58" r="34" fill="#f2c79b"/><path d="M34 54 q4-38 36-36 q30 2 32 34 q-18-18-34-16 q-20 2-34 18" fill="#3f2a1d"/><circle cx="56" cy="60" r="4" fill="#111"/><circle cx="80" cy="60" r="4" fill="#111"/><path d="M58 76 q10 8 20 0" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M28 142 q8-44 40-44 q32 0 40 44Z" fill="#0ea5e9"/><circle cx="136" cy="62" r="32" fill="#f7d0ae"/><path d="M102 66 q-4-48 34-48 q40 0 34 52 l-12 34 q-4-34-22-36 q-20 2-24 36Z" fill="#5b341f"/><circle cx="124" cy="64" r="4" fill="#111"/><circle cx="148" cy="64" r="4" fill="#111"/><path d="M126 80 q10 8 20 0" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="112" cy="76" r="6" fill="#fda4af" opacity=".7"/><circle cx="160" cy="76" r="6" fill="#fda4af" opacity=".7"/><path d="M98 142 q8-40 38-40 q30 0 38 40Z" fill="#f9a8d4"/></svg>
       <button class="btn" id="createBtn" style="font-size:20px">👑 Create Room</button>
-      <p style="margin-top:10px">Invite your friends &amp; start a game</p>
-      <input id="roomNameInput" maxlength="24" placeholder="Room Name (Optional)"></div>
+      <p style="margin-top:10px">Invite your friends &amp; start a game</p></div>
     <div class="lightCard"><div style="font-size:34px">🔗</div><h3>Join Room</h3><p>Enter Room ID to join</p>
       <input id="codeInput" maxlength="6" placeholder="Enter Room ID..." style="text-transform:uppercase;letter-spacing:4px;font-weight:900">
       <button class="btn" id="joinBtn" style="font-size:19px">Join</button></div>
@@ -661,7 +690,6 @@ h2{letter-spacing:.3px;text-shadow:0 3px 0 rgba(0,0,0,.28)}
     <button class="roundBtn" id="createdCopyBtn" style="background:#fff;color:#92400e;border-color:#d97706" title="Copy link">📋</button></div>
   <button class="btn" id="inviteFriendsBtn" style="font-size:19px">✈️ Invite Friends</button>
   <button class="btn btn-light" id="createdStartBtn" style="font-size:19px">▶ Start Game</button>
-  <button class="btn b-ghost" id="createdLobbyBtn">👥 Go to Room Lobby</button>
   <div class="diceMascot">👑<br>🎲</div>
 </div>
 
@@ -1378,16 +1406,12 @@ $('goComputerBtn').onclick=()=>show('computerScreen');
 $('goFriendsBtn').onclick=()=>show('multiScreen');
 $('goJoinBtn').onclick=()=>{show('multiScreen');setTimeout(()=>$('codeInput').focus(),80)};
 $('homeSettingsBtn').onclick=()=>homePanel('settings');
-$('homeAvatarBtn').onclick=()=>{homePanel('home');$('nameInput').focus()};
+$('homeAvatarBtn').onclick=()=>{homePanel('settings');setTimeout(()=>$('nameInput').focus(),60)};
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>show(b.dataset.back));
 function updateWelcome(){
   const n=$('nameInput').value.trim();
-  $('welcomeHi').textContent=n?('👋 Welcome, '+n+'!'):'👋 Welcome!';
   let st={games:0,wins:0};
   try{st=JSON.parse(localStorage.getItem('ludoStats')||'{"games":0,"wins":0}')}catch(e){}
-  $('miniGames').textContent=st.games||0;
-  $('miniWins').textContent=st.wins||0;
-  $('miniRate').textContent=(st.games?Math.round(st.wins/st.games*100):0)+'%';
   const lv=1+Math.floor(((st.games||0)+(st.wins||0)*2)/3);
   const lp=$('levelPill');if(lp)lp.textContent='👑 Lv.'+lv;
 }
@@ -1405,7 +1429,7 @@ $('reportBtn').onclick=()=>{$('gameMenuModal').classList.add('hidden');toast('Th
 $('chatToggleBtn').onclick=()=>$('teasePanel').classList.toggle('hidden');
 $('inviteFriendsBtn').onclick=()=>$('shareBtn').click();
 $('createdCopyBtn').onclick=()=>$('copyBtn').click();
-$('createdLobbyBtn').onclick=()=>{window._createdDismissed=true;if(room)render()};
+if($('createdLobbyBtn'))$('createdLobbyBtn').onclick=()=>{window._createdDismissed=true;if(room)render()};
 $('createdStartBtn').onclick=()=>{window._createdDismissed=true;send({type:'start'})};
 $('lobbyGearBtn').onclick=()=>toast('Room ID: '+(roomCode||''));
 $('playAgainBtn').onclick=()=>{
