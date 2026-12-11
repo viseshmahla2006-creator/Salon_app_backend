@@ -40,7 +40,10 @@ input:focus{border-color:#ffc371}
 .prow.turn{outline:2px solid #ffc371;box-shadow:0 0 14px #ffc37188}
 .badge{margin-left:auto;font-size:12px;background:rgba(255,255,255,.15);padding:3px 9px;border-radius:99px}
 /* Board */
-#boardWrap{position:relative;width:100%;aspect-ratio:1;margin:8px auto;max-width:500px;container-type:inline-size}
+#stage{max-width:500px;margin:4px auto;container-type:inline-size}
+#boardWrap{position:relative;width:100%;aspect-ratio:1;margin:2px auto}
+.diceRow{display:flex;justify-content:space-between;align-items:flex-end;min-height:78px;padding:0 2px}
+.diceRow.bottom{align-items:flex-start}
 #board{position:absolute;inset:0;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 0 0 3px rgba(0,0,0,.08)}
 .cell{border:.5px solid #d8d8e0;background:linear-gradient(145deg,#ffffff,#eceef4);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 3px rgba(0,0,0,.07);position:relative;display:flex;align-items:center;justify-content:center;font-size:clamp(8px,2.4vw,13px);color:#888}
 .base-red{background:linear-gradient(145deg,#ff8a94,#e63e4e)}.base-green{background:linear-gradient(145deg,#4fe08f,#1d9e57)}.base-yellow{background:linear-gradient(145deg,#ffd166,#e89b0c)}.base-blue{background:linear-gradient(145deg,#63a4ff,#2563eb)}
@@ -86,22 +89,24 @@ input:focus{border-color:#ffc371}
 .bombfly{position:absolute;font-size:30px;z-index:31;transition:left .7s ease-in,top .7s ease-in;transform:translate(-50%,-50%)}
 .float-emote{position:absolute;font-size:38px;animation:floatUp 1.8s forwards;z-index:32;pointer-events:none}
 @keyframes floatUp{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1;transform:translateY(-10px) scale(1.15)}100%{transform:translateY(-90px) scale(1);opacity:0}}
-/* Corner dice spots (Ludo style: dice at active player corner) */
-.diceSpot{position:absolute;width:12.5%;height:12.5%;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
-.diceSpot[data-color=red]{left:.6%;top:.6%}
-.diceSpot[data-color=green]{right:.6%;top:.6%}
-.diceSpot[data-color=yellow]{right:.6%;bottom:.6%}
-.diceSpot[data-color=blue]{left:.6%;bottom:.6%}
-.diceSpot .ring{position:absolute;inset:6%;border-radius:22%;border:3px dashed rgba(255,255,255,.55);background:rgba(0,0,0,.14);box-shadow:inset 0 3px 8px rgba(0,0,0,.28)}
-.diceSpot.active .ring{border:3px solid #fff;animation:spotGlow .7s ease-in-out infinite alternate}
-@keyframes spotGlow{from{box-shadow:0 0 4px 1px rgba(255,255,255,.5),inset 0 3px 8px rgba(0,0,0,.25)}to{box-shadow:0 0 18px 5px rgba(255,211,113,.95),inset 0 3px 8px rgba(0,0,0,.25)}}
-.diceSpot .dname{position:relative;margin-top:2px;font-size:clamp(8px,2.6cqw,12px);font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.65);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.diceSpot .arrow{position:absolute;top:-14%;font-size:clamp(12px,4cqw,20px);opacity:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+/* Dice spots OUTSIDE board beside each base (Ludo King style) */
+.diceSpot{position:relative;width:47%;z-index:15;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;pointer-events:none;visibility:hidden}
+.diceSpot.right{align-items:flex-end}
+.diceSpot.shown{visibility:visible}
+.diceSpot .chipRow{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.32);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:6px 10px 6px 6px}
+.diceSpot.right .chipRow{flex-direction:row-reverse;padding:6px 6px 6px 10px}
+.diceSpot .avatar{width:40px;height:40px;border-radius:50%;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);flex:none;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.diceSpot .ring{display:none}
+.diceSpot.active .chipRow{border-color:#ffc371;animation:spotGlow .7s ease-in-out infinite alternate}
+@keyframes spotGlow{from{box-shadow:0 0 4px 1px rgba(255,255,255,.35)}to{box-shadow:0 0 18px 5px rgba(255,211,113,.95)}}
+.diceSpot .dname{margin-top:3px;font-size:13px;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.65);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.diceSpot .arrow{position:absolute;top:-16px;font-size:18px;opacity:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.diceSpot.bottomSpot .arrow{top:auto;bottom:-18px}
 .diceSpot.active .arrow{opacity:1;animation:arrowBounce .45s ease-in-out infinite alternate}
 @keyframes arrowBounce{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
-.diceScene{--ds:44px;--ds:9.6cqw;position:relative;width:var(--ds);height:var(--ds);perspective:calc(var(--ds)*4.2);opacity:.38;transform:scale(.8);filter:grayscale(.55);transition:opacity .3s,transform .3s,filter .3s}
-.diceSpot.active .diceScene{opacity:1;transform:scale(1.06);filter:none;pointer-events:auto;cursor:pointer}
-.diceSpot.mine.active .diceScene{cursor:pointer}
+.diceScene{--ds:52px;position:relative;width:var(--ds);height:var(--ds);perspective:calc(var(--ds)*4.2);opacity:.45;transform:scale(.86);filter:grayscale(.5);transition:opacity .3s,transform .3s,filter .3s;flex:none}
+.diceSpot.active .diceScene{opacity:1;transform:scale(1.05);filter:none}
+.diceSpot.mine.active .diceScene{pointer-events:auto;cursor:pointer}
 .cube{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
 .cube.settle{transition:transform .85s cubic-bezier(.16,.84,.3,1.12)}
 .face{position:absolute;inset:0;border-radius:18%;background:linear-gradient(145deg,#ffffff,#d9dee9);box-shadow:inset 0 0 0 2px rgba(0,0,0,.1),inset 0 -6px 10px rgba(0,0,0,.14),inset 0 5px 8px rgba(255,255,255,.95);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:13%;backface-visibility:hidden}
@@ -210,14 +215,14 @@ input:focus{border-color:#ffc371}
   <div id="gameScreen" class="hidden">
     <div class="plist" id="gamePlayers"></div>
     <div id="turnInfo"></div>
-    <div id="boardWrap">
-      <div id="board"></div>
-      <div id="pawns"></div>
-      <div class="diceSpot" data-color="red"><div class="ring"></div><div class="arrow">👇</div><div class="diceScene"><div class="diceShadow"></div><div class="cube"></div></div><div class="dname"></div></div>
-      <div class="diceSpot" data-color="green"><div class="ring"></div><div class="arrow">👇</div><div class="diceScene"><div class="diceShadow"></div><div class="cube"></div></div><div class="dname"></div></div>
-      <div class="diceSpot" data-color="yellow"><div class="ring"></div><div class="arrow">👇</div><div class="diceScene"><div class="diceShadow"></div><div class="cube"></div></div><div class="dname"></div></div>
-      <div class="diceSpot" data-color="blue"><div class="ring"></div><div class="arrow">👇</div><div class="diceScene"><div class="diceShadow"></div><div class="cube"></div></div><div class="dname"></div></div>
-      <div id="fx"></div>
+    <div id="stage">
+      <div class="diceRow top" id="diceRowTop"></div>
+      <div id="boardWrap">
+        <div id="board"></div>
+        <div id="pawns"></div>
+        <div id="fx"></div>
+      </div>
+      <div class="diceRow bottom" id="diceRowBottom"></div>
     </div>
     <div id="log"></div>
     <div id="controls">
@@ -231,6 +236,7 @@ input:focus{border-color:#ffc371}
     <button class="btn b-green hidden" id="rematchBtn">🔁 Rematch — Play Again</button>
   </div>
 </div>
+<div id="spotBank" class="hidden"><div class="diceSpot " data-color="red"><div class="arrow">👇</div><div class="chipRow"><div class="avatar"></div><div class="diceScene"><div class="diceShadow"></div><div class="cube"></div></div></div><div class="dname"></div></div><div class="diceSpot " data-color="green"><div class="arrow">👇</div><div class="chipRow"><div class="avatar"></div><div class="diceScene"><div class="diceShadow"></div><div class="cube"></div></div></div><div class="dname"></div></div><div class="diceSpot " data-color="yellow"><div class="arrow">👇</div><div class="chipRow"><div class="avatar"></div><div class="diceScene"><div class="diceShadow"></div><div class="cube"></div></div></div><div class="dname"></div></div><div class="diceSpot " data-color="blue"><div class="arrow">👇</div><div class="chipRow"><div class="avatar"></div><div class="diceScene"><div class="diceShadow"></div><div class="cube"></div></div></div><div class="dname"></div></div></div>
 <div id="toast"></div>
 
 <script>
@@ -242,6 +248,19 @@ const TRACK=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[
 const HOMECOL={red:[[7,1],[7,2],[7,3],[7,4],[7,5]],green:[[1,7],[2,7],[3,7],[4,7],[5,7]],yellow:[[7,13],[7,12],[7,11],[7,10],[7,9]],blue:[[13,7],[12,7],[11,7],[10,7],[9,7]]};
 const BASE={red:[[1.7,1.7],[1.7,3.7],[3.7,1.7],[3.7,3.7]],green:[[1.7,10.7],[1.7,12.7],[3.7,10.7],[3.7,12.7]],yellow:[[10.7,10.7],[10.7,12.7],[12.7,10.7],[12.7,12.7]],blue:[[10.7,1.7],[10.7,3.7],[12.7,1.7],[12.7,3.7]]};
 const SAFE=new Set([0,8,13,21,26,34,39,47]);
+// Per-player perspective (Ludo King style): local player base always bottom-left.
+// Canonical corners: red TL, green TR, yellow BR, blue BL. Rotate view CW k times.
+const VIEW_K={blue:0,yellow:1,green:2,red:3};
+const viewK=()=>myColor?VIEW_K[myColor]:0;
+function rotCell(r,c,k){for(let i=0;i<k;i++){const nr=c,nc=14-r;r=nr;c=nc}return[r,c]}
+function rotPoint(r,c,k){for(let i=0;i<k;i++){const nr=c,nc=15-r;r=nr;c=nc}return[r,c]}
+const viewPoint=(r,c)=>rotPoint(r,c,viewK());
+function viewCorner(color){ // canonical corner -> display corner after rotation
+  const corners={red:[0,0],green:[0,1],yellow:[1,1],blue:[1,0]};
+  let[r,c]=corners[color];const k=viewK();
+  for(let i=0;i<k;i++){const nr=c,nc=1-r;r=nr;c=nc}
+  return{row:r,col:c}; // row 0 top 1 bottom, col 0 left 1 right
+}
 const FACES=['⚀','⚁','⚂','⚃','⚄','⚅'];
 // 3D cube dice at each player corner (Ludo style)
 const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
@@ -272,19 +291,29 @@ function rollDice3D(color,value){
   cube.style.transform=`rotateX(${st.rx}deg) rotateY(${st.ry}deg)`;
 }
 function updateDiceSpots(){
+  const rows={0:$('diceRowTop'),1:$('diceRowBottom')};
   document.querySelectorAll('.diceSpot').forEach(spot=>{
     const color=spot.dataset.color;
     const player=room?room.players.find(p=>p.color===color):null;
     const active=!!(room&&room.game&&!room.game.over&&room.game.turnColor===color);
+    const corner=viewCorner(color);
     spot.classList.toggle('active',active);
     spot.classList.toggle('mine',color===myColor);
-    spot.style.display=player?'flex':'none';
-    spot.querySelector('.dname').textContent=player?player.name:'';
+    spot.classList.toggle('shown',!!player);
+    spot.classList.toggle('right',corner.col===1);
+    spot.classList.toggle('bottomSpot',corner.row===1);
+    spot.querySelector('.arrow').textContent=corner.row===1?'👆':'👇';
+    const av=spot.querySelector('.avatar');
+    av.style.background=COLORS[color];
+    av.textContent=player?(player.isBot?'🤖':(player.name||'?').trim().charAt(0).toUpperCase()):'';
+    spot.querySelector('.dname').textContent=player?(color===myColor?'You':player.name):'';
+    rows[corner.row].appendChild(spot); // left spot first, right spot second
+    spot.style.order=corner.col;
   });
 }
 let ws=null,myId=null,myColor=null,roomCode=null,room=null,selColor='red',soundOn=true,animating=false;
 let selBots=2,selDifficulty='normal';
-let pawnEls={},displayPos={}; // key color-i -> progress shown
+let pawnEls={},displayPos={},builtK=-1; // key color-i -> progress shown
 
 // ---------- sound (WebAudio, no files) ----------
 let AC=null;
@@ -314,7 +343,9 @@ function buildBoard(){
   TRACK.forEach(([r,c],i)=>cellMap[r+','+c]={track:i});
   Object.entries(HOMECOL).forEach(([col,cells])=>cells.forEach(([r,c])=>cellMap[r+','+c]={home:col}));
   const starts={red:'6,1',green:'1,8',yellow:'8,13',blue:'13,6'};
-  for(let r=0;r<15;r++)for(let c=0;c<15;c++){
+  const k=viewK();
+  for(let dr=0;dr<15;dr++)for(let dc=0;dc<15;dc++){
+    const[r,c]=rotCell(dr,dc,(4-k)%4); // display -> canonical
     const d=document.createElement('div');d.className='cell';
     const inBase=(r<6&&c<6)?'red':(r<6&&c>8)?'green':(r>8&&c>8)?'yellow':(r>8&&c<6)?'blue':null;
     if(inBase){
@@ -322,12 +353,12 @@ function buildBoard(){
       const spots=BASE[inBase];
       if(spots.some(([sr,sc])=>Math.round(sr)===r&&Math.round(sc)===c))d.innerHTML='<div class="spot"></div>';
     }else if(r>=6&&r<=8&&c>=6&&c<=8){
-      d.classList.add('center');if(r===7&&c===7)d.textContent='🏠';
+      d.classList.add('center');d.style.transform='rotate('+(k*90)+'deg)';if(r===7&&c===7)d.innerHTML='<span style="display:inline-block;transform:rotate('+(-k*90)+'deg)">🏠</span>';
     }else{
       const info=cellMap[r+','+c];
       if(info&&info.home)d.classList.add('home-'+info.home);
       const st=Object.keys(starts).find(k=>starts[k]===r+','+c);
-      if(st){d.classList.add('start-'+st);d.textContent='➤';d.style.color='#fff'}
+      if(st){d.classList.add('start-'+st);d.innerHTML='<span style="display:inline-block;transform:rotate('+(k*90)+'deg)">➤</span>';d.style.color='#fff'}
       else if(info&&info.track!==undefined&&SAFE.has(info.track))d.textContent='⭐';
     }
     b.appendChild(d);
@@ -374,7 +405,7 @@ function renderPawns(instant){
   room.game.players.forEach(p=>p.pawns.forEach((prog,i)=>{
     const key=p.color+'-'+i;
     if(displayPos[key]===undefined||instant)displayPos[key]=prog;
-    const[r,c]=posOf(p.color,i,displayPos[key]);
+    const[r,c]=viewPoint(...posOf(p.color,i,displayPos[key]));
     const cellKey=r.toFixed(1)+','+c.toFixed(1);
     occ[cellKey]=(occ[cellKey]||0)+1;
   }));
@@ -387,7 +418,7 @@ function renderPawns(instant){
       el.onclick=()=>onPawnTap(p.color,i);
       layer.appendChild(el);pawnEls[key]=el;
     }
-    const[r,c]=posOf(p.color,i,displayPos[key]);
+    const[r,c]=viewPoint(...posOf(p.color,i,displayPos[key]));
     const cellKey=r.toFixed(1)+','+c.toFixed(1);
     const n=occ[cellKey],k=(seen[cellKey]=(seen[cellKey]||0)+1)-1;
     const off=n>1?[(k%2-.5)*.55,(Math.floor(k/2)-.5)*.55]:[0,0];
@@ -436,13 +467,13 @@ async function animateMove(ev){
 }
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function boomAt(color,prog){
-  const[r,c]=posOf(color,0,prog);
+  const[r,c]=viewPoint(...posOf(color,0,prog));
   const d=document.createElement('div');d.className='boom';d.textContent='💥';
   d.style.left=(c/15*100)+'%';d.style.top=(r/15*100)+'%';
   $('fx').appendChild(d);setTimeout(()=>d.remove(),850);
 }
 function dustAt(color,idx){
-  const[r,c]=posOf(color,idx,-1);
+  const[r,c]=viewPoint(...posOf(color,idx,-1));
   ['💨','✨'].forEach((e,i)=>{
     const d=document.createElement('div');d.className='dust';d.textContent=e;
     d.style.left=((c+(i?.45:-.45))/15*100)+'%';d.style.top=(r/15*100)+'%';
@@ -488,6 +519,7 @@ const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>'
 
 function render(event){
   if(!room)return;
+  if(builtK!==viewK()){builtK=viewK();buildBoard();renderPawns(true)}
   if(!room.started){
     show('lobbyScreen');
     $('roomCode').textContent=room.code;
@@ -630,7 +662,8 @@ function showTease(m){
   while(log.children.length>30)log.firstChild.remove();
   if(m.type==='bomb'){
     // bomb flies from sender base to target base, then boom
-    const from=BASE[m.color][0],to=m.target&&BASE[m.target]?BASE[m.target][0]:[7,7];
+    const fromC=BASE[m.color][0],toC=m.target&&BASE[m.target]?BASE[m.target][0]:[7,7];
+    const from=viewPoint(fromC[0]+.5,fromC[1]+.5).map(v=>v-.5),to=viewPoint(toC[0]+.5,toC[1]+.5).map(v=>v-.5);
     const b=document.createElement('div');b.className='bombfly';b.textContent='💣';
     b.style.left=((from[1]+.5)/15*100)+'%';b.style.top=((from[0]+.5)/15*100)+'%';
     $('fx').appendChild(b);
@@ -648,8 +681,9 @@ function showTease(m){
   }
 }
 
-buildBoard();
+buildBoard();builtK=viewK();
 buildDice();
+updateDiceSpots();
 // auto-rejoin on refresh
 if(urlCode&&localStorage.getItem('ludoRoom')===urlCode.toUpperCase()&&localStorage.getItem('ludoToken')){
   connect(()=>send({type:'join',code:urlCode.toUpperCase(),token:localStorage.getItem('ludoToken')}));
