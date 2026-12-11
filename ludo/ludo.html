@@ -337,6 +337,49 @@ body{min-height:100vh;min-height:100dvh}
 .chip{padding:6px 10px;font-size:13px}
 #rollBtn{padding:11px}
 }
+/* ===== Balanced proportions: no stretched pillars ===== */
+.sidebar{justify-content:flex-start;gap:10px;padding-top:16px}
+.sidebar [data-nav="exit"]{margin-top:auto}
+#homeScreen main{justify-content:flex-start}
+#homeMain{justify-content:flex-start;gap:14px}
+.modeCards{flex:none;align-items:stretch;height:clamp(205px,34dvh,315px)}
+.modeCard{justify-content:center;padding:16px 6px;gap:8px}
+.modeCard svg{width:min(104px,100%);margin-bottom:2px}
+.welcomeStrip{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(10,6,36,.5);border:1px solid rgba(167,139,250,.35);border-radius:18px;padding:13px 16px}
+.welcomeStrip .hi{font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.welcomeStrip .mini{display:flex;gap:14px;text-align:center;flex:none}
+.welcomeStrip .mini b{display:block;font-size:17px;line-height:1.1}
+.welcomeStrip .mini span{font-size:10px;opacity:.8;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.profileBar{margin-top:auto}
+.twoCards{flex:none;margin:auto 0;width:100%}
+.bigCard{justify-content:center;padding:28px 18px}
+.compGrid{flex:none;margin:auto 0;align-content:center;width:100%}
+#lobbyPlayers{flex:none;margin-top:auto}
+.lobbyBtns{margin-top:14px}
+#botBtn{margin-bottom:auto}
+.statBox{padding:20px 6px}
+@media(max-width:640px){
+#homeScreen main{padding-top:38px}
+.crown{font-size:30px}
+.logo{font-size:clamp(44px,13.5vw,56px)}
+.tagline{font-size:14px;margin:8px 0 18px}
+.modeCards{height:clamp(198px,33dvh,290px);gap:8px}
+.modeCard{font-size:14.5px;padding:14px 4px}
+.modeCard svg{width:min(96px,100%)}
+.navbtn{padding:11px 0}
+.sidebar{gap:8px;padding-top:14px}
+.welcomeStrip{padding:12px 13px}
+.welcomeStrip .hi{font-size:14.5px}
+.welcomeStrip .mini{gap:11px}
+.welcomeStrip .mini b{font-size:15px}
+.bigCard{padding:24px 15px}
+}
+@media(max-height:700px){
+.modeCards{height:clamp(178px,31dvh,240px)}
+.tagline{margin-bottom:12px}
+#homeMain{gap:11px}
+.welcomeStrip{padding:10px 13px}
+}
 </style>
 </head>
 <body>
@@ -363,6 +406,14 @@ body{min-height:100vh;min-height:100dvh}
           <button class="modeCard mc-blue" id="goComputerBtn"><svg viewBox="0 0 200 190" aria-label="Robot mascot"><ellipse cx="100" cy="172" rx="62" ry="13" fill="rgba(0,0,0,.35)"/><path d="M62 38 L74 14 L92 32 L104 10 L116 32 L132 15 L140 40 Z" fill="#fbbf24" stroke="#b45309" stroke-width="3"/><rect x="42" y="52" width="116" height="82" rx="38" fill="#f8fafc"/><rect x="42" y="52" width="116" height="82" rx="38" fill="none" stroke="#7c3aed" stroke-width="5"/><rect x="58" y="66" width="84" height="52" rx="25" fill="#111827"/><path d="M72 92 q10 -13 20 0 M108 92 q10 -13 20 0" stroke="#22d3ee" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M88 108 q12 9 24 0" stroke="#22d3ee" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="24" y="78" width="20" height="42" rx="10" fill="#7c3aed"/><rect x="156" y="78" width="20" height="42" rx="10" fill="#7c3aed"/><path d="M62 132 q38 22 76 0 l8 34 q-46 16 -92 0 Z" fill="#e2e8f0" stroke="#7c3aed" stroke-width="4"/><rect x="126" y="116" width="48" height="48" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="3" transform="rotate(10 150 140)"/><circle cx="140" cy="132" r="5" fill="#111827"/><circle cx="160" cy="140" r="5" fill="#111827"/><circle cx="146" cy="154" r="5" fill="#dc2626"/></svg>Play with<br>Computer</button>
           <button class="modeCard mc-green" id="goFriendsBtn"><svg viewBox="0 0 200 150"><circle cx="68" cy="58" r="34" fill="#f2c79b"/><path d="M34 54 q4-38 36-36 q30 2 32 34 q-18-18-34-16 q-20 2-34 18" fill="#3f2a1d"/><circle cx="56" cy="60" r="4" fill="#111"/><circle cx="80" cy="60" r="4" fill="#111"/><path d="M58 76 q10 8 20 0" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M28 142 q8-44 40-44 q32 0 40 44Z" fill="#0ea5e9"/><circle cx="136" cy="62" r="32" fill="#f7d0ae"/><path d="M102 66 q-4-48 34-48 q40 0 34 52 l-12 34 q-4-34-22-36 q-20 2-24 36Z" fill="#5b341f"/><circle cx="124" cy="64" r="4" fill="#111"/><circle cx="148" cy="64" r="4" fill="#111"/><path d="M126 80 q10 8 20 0" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="112" cy="76" r="6" fill="#fda4af" opacity=".7"/><circle cx="160" cy="76" r="6" fill="#fda4af" opacity=".7"/><path d="M98 142 q8-40 38-40 q30 0 38 40Z" fill="#f9a8d4"/></svg>Play with<br>Friends</button>
           <button class="modeCard mc-purple" id="goJoinBtn"><svg viewBox="0 0 200 150"><circle cx="100" cy="48" r="27" fill="#e9e4ff"/><path d="M58 138 q6-52 42-52 q36 0 42 52Z" fill="#e9e4ff"/><circle cx="42" cy="66" r="21" fill="#c4b5fd"/><path d="M8 138 q5-42 34-42 q27 0 32 42Z" fill="#c4b5fd"/><circle cx="158" cy="66" r="21" fill="#c4b5fd"/><path d="M126 138 q5-42 32-42 q29 0 34 42Z" fill="#c4b5fd"/></svg>Join<br>Room</button>
+        </div>
+        <div class="welcomeStrip">
+          <div class="hi" id="welcomeHi">👋 Welcome!</div>
+          <div class="mini">
+            <div><b id="miniGames">0</b><span>Games</span></div>
+            <div><b id="miniWins">0</b><span>Wins</span></div>
+            <div><b id="miniRate">0%</b><span>Win Rate</span></div>
+          </div>
         </div>
         <div class="profileBar">
           <div class="avatarBig">🧑</div>
@@ -1025,6 +1076,7 @@ function showTease(m){
 
 // ---------- mockup navigation ----------
 function homePanel(which){
+  if(which==='home'&&typeof updateWelcome==='function')updateWelcome();
   $('homeMain').classList.toggle('hidden',which!=='home');
   $('statsPanel').classList.toggle('hidden',which!=='stats');
   $('achievePanel').classList.toggle('hidden',which!=='achievements');
@@ -1048,6 +1100,17 @@ $('goJoinBtn').onclick=()=>{show('multiScreen');setTimeout(()=>$('codeInput').fo
 $('homeSettingsBtn').onclick=()=>homePanel('settings');
 $('homeAvatarBtn').onclick=()=>{homePanel('home');$('nameInput').focus()};
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>show(b.dataset.back));
+function updateWelcome(){
+  const n=$('nameInput').value.trim();
+  $('welcomeHi').textContent=n?('👋 Welcome, '+n+'!'):'👋 Welcome!';
+  let st={games:0,wins:0};
+  try{st=JSON.parse(localStorage.getItem('ludoStats')||'{"games":0,"wins":0}')}catch(e){}
+  $('miniGames').textContent=st.games||0;
+  $('miniWins').textContent=st.wins||0;
+  $('miniRate').textContent=(st.games?Math.round(st.wins/st.games*100):0)+'%';
+}
+$('nameInput').addEventListener('input',updateWelcome);
+updateWelcome();
 $('soundToggleBtn').onclick=()=>$('soundBtn').click();
 $('fullBtn').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
 $('gameMenuBtn').onclick=()=>{if(confirm('Leave the game and go home?'))$('leaveBtn').click()};
