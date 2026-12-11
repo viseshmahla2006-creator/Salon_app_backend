@@ -51,7 +51,9 @@ input:focus{border-color:#ffc371}
 .start-red{background:#ff5f6d}.start-green{background:#2fbf71}.start-yellow{background:#f7b731}.start-blue{background:#3b82f6}
 .center{background:conic-gradient(from 45deg,#2fbf71 0 25%,#f7b731 0 50%,#3b82f6 0 75%,#ff5f6d 0)}
 .spot{width:74%;height:74%;background:#e7eaf2;border-radius:50%}
-#pawns{position:absolute;inset:0;pointer-events:none}
+#pawns{position:absolute;inset:0;pointer-events:none;z-index:8}
+#gl3d{position:absolute;left:-6%;top:-8%;width:112%;height:116%;pointer-events:none;z-index:6}
+body.gl-on .pawn .pawnImg,body.gl-on .pawn .pawnShadow{opacity:0}
 .pawn{position:absolute;left:0;top:0;width:9.4%;height:9.4%;transition:transform .19s ease;pointer-events:auto;cursor:pointer;z-index:5}
 .pawn svg{width:100%;height:100%;overflow:visible;transform-origin:50% 92%}
 @keyframes idlebob{from{transform:translateY(0) scaleY(1)}to{transform:translateY(-3.5%) scaleY(1.02)}}
@@ -1067,7 +1069,7 @@ function renderPawns(instant){
     const cellKey=r.toFixed(1)+','+c.toFixed(1);
     occ[cellKey]=(occ[cellKey]||0)+1;
   }));
-  const seen={};
+  const seen={};const glList=[];
   room.game.players.forEach(p=>p.pawns.forEach((prog,i)=>{
     const key=p.color+'-'+i;
     let el=pawnEls[key];
@@ -1086,26 +1088,28 @@ function renderPawns(instant){
     if(el._tf!==tf){el._tf=tf;el.style.transform=tf}
     const movable=room.game.phase==='move'&&room.game.turnColor===myColor&&p.color===myColor&&room.game.moves.includes(i)&&!animating;
     if(el._mov!==!!movable){el._mov=!!movable;el.classList.toggle('movable',!!movable)}
+    glList.push({key,color:p.color,r:r+off[0],c:c+off[1],scale:n>1?.78:1,movable:!!movable,instant:!!instant});
   }));
+  L3D.sync(glList);
 }
 async function animateMove(ev){
   if(!ev||ev.type!=='moved'){renderPawns();return}
   animating=true;renderPawns();
   const key=ev.color+'-'+ev.pawn;
   const el=pawnEls[key];
-  if(ev.from===-1){displayPos[key]=0;sStep();renderPawns();await wait(300)}
+  if(ev.from===-1){displayPos[key]=0;sStep();renderPawns();L3D.setMode(key,'celebrate');await wait(300);L3D.setMode(key,'idle')}
   else{
-    el&&el.classList.add('walking');
+    el&&el.classList.add('walking');L3D.setMode(key,'walk');
     for(let p=ev.from+1;p<=ev.to;p++){
       const a=viewPoint(...posOf(ev.color,ev.pawn,p-1)),b=viewPoint(...posOf(ev.color,ev.pawn,p));
-      if(el){el.classList.toggle('walkL',b[1]<a[1]-.01);el.classList.toggle('walkR',b[1]>a[1]+.01)}
+      if(el){el.classList.toggle('walkL',b[1]<a[1]-.01);el.classList.toggle('walkR',b[1]>a[1]+.01)}L3D.face(key,b[1]-a[1]);
       displayPos[key]=p;sStep();renderPawns();await wait(190);
     }
-    el&&el.classList.remove('walking','walkL','walkR');
+    el&&el.classList.remove('walking','walkL','walkR');L3D.setMode(key,'idle');L3D.face(key,0);
   }
   if(ev.captured&&ev.captured.length){
     // KICK! attacker winds up and kicks, victim flies home in an arc
-    if(el)el.classList.add('kicking');
+    if(el)el.classList.add('kicking');L3D.setMode(key,'kick');
     beep(220,.18,'square',.1); // whoosh
     await wait(260);
     boomAt(ev.color,ev.to);sCapture();confetti(40); // impact
@@ -1113,7 +1117,7 @@ async function animateMove(ev){
     if(el)el.classList.remove('kicking');
     ev.captured.forEach(cp=>{
       const ck=cp.color+'-'+cp.pawn,cel=pawnEls[ck];
-      if(cel)cel.classList.add('flyhome');
+      if(cel)cel.classList.add('flyhome');L3D.fly(ck);
       displayPos[ck]=-1;renderPawns();
       setTimeout(()=>{
         if(!cel)return;
@@ -1124,8 +1128,8 @@ async function animateMove(ev){
     });
     await wait(1150);
   }
-  if(ev.pawnFinished){confetti(50);sEmote()}
-  if(ev.playerFinished){confetti(160);sWin()}
+  if(ev.pawnFinished){confetti(50);sEmote();L3D.setMode(key,'celebrate')}
+  if(ev.playerFinished){confetti(160);sWin();[0,1,2,3].forEach(i=>L3D.setMode(ev.color+'-'+i,'celebrate'))}
   animating=false;renderPawns();
 }
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -1242,7 +1246,7 @@ function render(event){
     return;
   }
   if(g0overCheck(event))return;
-  show('gameScreen');
+  show('gameScreen');L3D.load();
   playerRows($('gamePlayers'));
   const g=room.game;
   if(event&&event.type==='moved')animateMove(event);else renderPawns();
@@ -1491,6 +1495,179 @@ updateDiceSpots();
 if(urlCode&&localStorage.getItem('ludoRoom')===urlCode.toUpperCase()&&localStorage.getItem('ludoToken')){
   connect(()=>send({type:'join',code:urlCode.toUpperCase(),token:localStorage.getItem('ludoToken')}));
 }
+
+// ===== 3D characters (Three.js, MIT) — canvas overlay on board =====
+// DOM pawns stay as tap targets; if WebGL/Three fails, asset pawns show (fallback).
+const L3D=(()=>{
+  let ok=false,renderer=null,scene=null,camera=null,chars={},raf=0,lastT=0,fpsAcc=0,fpsN=0,pixRatio=1.5;
+  const COL3={red:[0xef3340,0xb91c2e],green:[0x22b45e,0x15803d],yellow:[0xf5b301,0xd97706],blue:[0x2f7df6,0x1d4ed8]};
+  let GEO=null,MAT=null,shirtMat={};
+  function buildChar(color){
+    const shirt=shirtMat[color],dark=shirtMat[color+'d'];
+    const root=new THREE.Group(),body=new THREE.Group();root.add(body);
+    const M=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x||0,y||0,z||0);return o};
+    const blob=M(GEO.blob,MAT.blob,0,.02,-.05);blob.rotation.x=-Math.PI/2;root.add(blob);
+    const ring=M(GEO.ring,MAT.ring,0,.03,-.02);ring.rotation.x=-Math.PI/2;ring.visible=false;root.add(ring);
+    function leg(s){const hip=new THREE.Group();hip.position.set(.21*s,.98,0);
+      hip.add(M(GEO.thigh,dark,0,-.27,0));
+      const knee=new THREE.Group();knee.position.set(0,-.52,0);
+      knee.add(M(GEO.shin,MAT.skin,0,-.24,0));
+      const shoe=M(GEO.shoe,shirt,0,-.46,.1);shoe.scale.set(.82,.52,1.35);
+      knee.add(shoe,M(GEO.sole,MAT.white,0,-.52,.11));
+      hip.add(knee);body.add(hip);return{hip,knee}}
+    const legL=leg(-1),legR=leg(1);
+    const torso=M(GEO.torso,shirt,0,1.42,0);torso.scale.set(1,1,.86);
+    const belly=M(GEO.belly,MAT.white,0,1.28,.2);belly.scale.set(.62,.78,.42);
+    body.add(torso,belly);
+    function arm(s){const sh=new THREE.Group();sh.position.set(.47*s,1.72,0);
+      sh.add(M(GEO.uarm,shirt,.05*s,-.27,0));
+      const el=new THREE.Group();el.position.set(.07*s,-.52,0);
+      el.add(M(GEO.farm,MAT.skin,0,-.23,0),M(GEO.hand,MAT.skin,0,-.5,.02));
+      sh.add(el);body.add(sh);return{sh,el}}
+    const armL=arm(-1),armR=arm(1);
+    const headG=new THREE.Group();headG.position.set(0,2.28,0);
+    const head=M(GEO.head,MAT.skin);head.scale.set(.96,1.04,.94);
+    const hair=M(GEO.hair,MAT.hair,0,.075,-.035);hair.rotation.x=-.18;
+    const cap=M(GEO.cap,shirt,0,.16,-.015);
+    const brim=M(GEO.brim,dark,0,.25,.43);brim.scale.set(1.05,1,1.25);
+    headG.add(head,hair,cap,brim);
+    [-1,1].forEach(s=>{headG.add(M(GEO.eye,MAT.black,.16*s,.03,.415));
+      const ch=M(GEO.cheek,MAT.cheek,.27*s,-.13,.36);ch.scale.set(1,.62,.35);headG.add(ch)});
+    const mouth=M(GEO.mouth,MAT.mouth,0,-.13,.425);mouth.rotation.z=Math.PI;headG.add(mouth);
+    body.add(headG);
+    return{root,body,headG,armL,armR,legL,legR,ring,blob,
+      x:0,y:0,tx:0,ty:0,scale:.53,tscale:.53,mode:'idle',t0:0,face:0,tface:0,fly:null,movable:false,phase:Math.random()*6.28};
+  }
+  const clamp01=v=>Math.max(0,Math.min(1,v)),ease=t=>t*t*(3-2*t);
+  function pose(ch,t){
+    const p={y:0,leanX:0,leanZ:0,spin:0,headZ:0,aLX:.08,aRX:.08,aLZ:-.18,aRZ:.18,eL:-.35,eR:-.35,lLX:0,lRX:0,kL:.08,kR:.08};
+    if(ch.mode==='walk'){const ph=t*10.5,s=Math.sin(ph),c=Math.cos(ph);
+      p.y=.07+.07*Math.abs(c);p.leanX=.12;p.leanZ=.05*s;
+      p.lLX=.8*s;p.lRX=-.8*s;p.kL=.18+1*Math.max(0,-c);p.kR=.18+1*Math.max(0,c);
+      p.aLX=-.75*s;p.aRX=.75*s;p.eL=-.55-.35*Math.max(0,s);p.eR=-.55-.35*Math.max(0,-s);p.headZ=-.04*s;
+    }else if(ch.mode==='kick'){const u=clamp01(t/.62);
+      const wind=ease(clamp01(u/.4)),strike=ease(clamp01((u-.4)/.3)),rec=ease(clamp01((u-.8)/.2));
+      const k=strike*(1-rec);
+      p.lRX=.55*wind*(1-strike)-1.8*k;p.kR=.25+1.15*wind*(1-strike)+.12*k;
+      p.lLX=.12*k;p.kL=.18+.3*k;p.leanX=-.16*wind*(1-strike)+.24*k;p.leanZ=-.14*k;
+      p.aLX=.7*k;p.aRX=-.75*k;p.aLZ=-.2-.55*k;p.aRZ=.2+.45*k;p.eR=-.3-.6*k;p.y=.18*k;
+    }else if(ch.mode==='celebrate'){const ph=t*6.2,j=Math.abs(Math.sin(ph));
+      p.y=.45*j;p.aLX=-2.75+.35*Math.sin(ph*2);p.aRX=-2.75-.35*Math.sin(ph*2);
+      p.aLZ=-.7;p.aRZ=.7;p.eL=p.eR=-.25;
+      p.lLX=.38*Math.sin(ph);p.lRX=-.38*Math.sin(ph);
+      p.kL=p.kR=.55*(1-j)+.15;p.leanZ=.09*Math.sin(ph*.5);
+    }else if(ch.mode==='fly'){p.aLX=p.aRX=-2.5;p.aLZ=-.8;p.aRZ=.8;p.eL=p.eR=-.2;
+      p.lLX=.7;p.lRX=-.55;p.kL=.8;p.kR=.45;p.leanX=.5;
+    }else{ // idle: cheap gentle bob only for movable/active, else near-static
+      const amp=ch.movable?1:.25,s=Math.sin(t*2.2+ch.phase);
+      p.y=.03*amp+.03*amp*s;p.aLX=.08+.08*amp*s;p.aRX=.08-.08*amp*s;
+      p.eL=-.35-.08*amp*s;p.eR=-.35+.08*amp*s;p.headZ=.04*amp*Math.sin(t*1.4+ch.phase);
+      if(ch.movable)p.y+=.09*Math.abs(Math.sin(t*5.5));
+    }
+    ch.body.position.y=p.y;ch.body.rotation.x=p.leanX;ch.body.rotation.z=p.leanZ;
+    ch.headG.rotation.z=p.headZ;
+    ch.armL.sh.rotation.set(p.aLX,0,p.aLZ);ch.armR.sh.rotation.set(p.aRX,0,p.aRZ);
+    ch.armL.el.rotation.x=p.eL;ch.armR.el.rotation.x=p.eR;
+    ch.legL.hip.rotation.x=p.lLX;ch.legR.hip.rotation.x=p.lRX;
+    ch.legL.knee.rotation.x=p.kL;ch.legR.knee.rotation.x=p.kR;
+    return p;
+  }
+  function frame(now){
+    raf=requestAnimationFrame(frame);
+    if(document.hidden||!ok)return;
+    const dt=Math.min(.05,(now-lastT)/1000||.016);lastT=now;
+    // FPS guard: drop pixel ratio if struggling
+    fpsAcc+=dt;fpsN++;
+    if(fpsN>=90){const avg=fpsAcc/fpsN;fpsAcc=0;fpsN=0;
+      if(avg>.034&&pixRatio>1){pixRatio=Math.max(1,pixRatio-.25);resize()}}
+    const t=now/1000;
+    Object.values(chars).forEach(ch=>{
+      if(ch.fly){const u=clamp01((now-ch.fly.t0)/950),e=ease(u);
+        ch.x=ch.fly.x+(ch.tx-ch.fly.x)*e;
+        ch.y=ch.fly.y+(ch.ty-ch.fly.y)*e+Math.sin(Math.PI*u)*2.6;
+        ch.root.rotation.y=Math.sin(Math.PI*u)*Math.PI*2;
+        if(u>=1){ch.fly=null;ch.mode='idle';ch.root.rotation.y=ch.face}
+      }else{
+        const k=1-Math.pow(.0001,dt); // fast smooth follow (walk steps)
+        ch.x+=(ch.tx-ch.x)*k;ch.y+=(ch.ty-ch.y)*k;
+        ch.face+=(ch.tface-ch.face)*Math.min(1,dt*10);
+        ch.root.rotation.y=ch.face;
+      }
+      ch.scale+=(ch.tscale-ch.scale)*Math.min(1,dt*12);
+      const p=pose(ch,ch.mode==='idle'?t:(now-ch.t0)/1000);
+      ch.root.position.set(ch.x,ch.y+(ch.fly?0:0),0);
+      ch.root.scale.setScalar(ch.scale);
+      ch.ring.visible=ch.movable;
+      if(ch.movable){const s=1+.18*Math.sin(t*6);ch.ring.scale.set(s,s,1)}
+      if((ch.mode==='kick'&&now-ch.t0>700)||(ch.mode==='celebrate'&&now-ch.t0>1600))ch.mode='idle';
+    });
+    renderer.render(scene,camera);
+  }
+  function resize(){
+    if(!ok)return;const cv=renderer.domElement,w=cv.clientWidth,h=cv.clientHeight;
+    if(!w||!h)return;
+    renderer.setPixelRatio(Math.min(devicePixelRatio||1,pixRatio));
+    renderer.setSize(w,h,false);
+  }
+  function init(){
+    if(ok||!window.THREE)return;
+    try{
+      const cv=document.createElement('canvas');cv.id='gl3d';
+      $('boardWrap').appendChild(cv);
+      renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+    }catch(e){return} // fallback: asset pawns stay visible
+    scene=new THREE.Scene();
+    camera=new THREE.OrthographicCamera(-8.4,8.4,8.7,-8.7,.1,60);
+    camera.position.set(0,0,30);camera.lookAt(0,0,0);
+    scene.add(new THREE.HemisphereLight(0xffffff,0x4c1d95,1.15));
+    const sun=new THREE.DirectionalLight(0xffffff,.85);sun.position.set(4,8,10);scene.add(sun);
+    GEO={head:new THREE.SphereGeometry(.46,20,16),hair:new THREE.SphereGeometry(.475,20,12,0,Math.PI*2,0,Math.PI*.52),
+      cap:new THREE.SphereGeometry(.49,20,10,0,Math.PI*2,0,Math.PI*.42),brim:new THREE.CylinderGeometry(.34,.38,.07,16),
+      eye:new THREE.SphereGeometry(.052,10,8),cheek:new THREE.SphereGeometry(.09,10,8),
+      mouth:new THREE.TorusGeometry(.13,.022,8,16,Math.PI),torso:new THREE.CapsuleGeometry(.43,.52,6,16),
+      belly:new THREE.SphereGeometry(.4,18,14),uarm:new THREE.CapsuleGeometry(.135,.34,4,10),
+      farm:new THREE.CapsuleGeometry(.115,.3,4,10),hand:new THREE.SphereGeometry(.145,12,10),
+      thigh:new THREE.CapsuleGeometry(.17,.34,4,12),shin:new THREE.CapsuleGeometry(.14,.32,4,10),
+      shoe:new THREE.SphereGeometry(.2,14,10),sole:new THREE.BoxGeometry(.26,.07,.44),
+      blob:new THREE.CircleGeometry(.52,20),ring:new THREE.RingGeometry(.55,.72,28)};
+    const L=c=>new THREE.MeshLambertMaterial({color:c});
+    MAT={skin:L(0xffc79a),hair:L(0x3a2418),black:L(0x17111f),white:L(0xffffff),
+      cheek:L(0xff9eb5),mouth:L(0x7c2d3e),
+      blob:new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.28}),
+      ring:new THREE.MeshBasicMaterial({color:0xffc371,transparent:true,opacity:.95,side:THREE.DoubleSide})};
+    Object.keys(COL3).forEach(c=>{shirtMat[c]=L(COL3[c][0]);shirtMat[c+'d']=L(COL3[c][1])});
+    ok=true;document.body.classList.add('gl-on');
+    resize();addEventListener('resize',resize);
+    if(window.ResizeObserver)new ResizeObserver(resize).observe($('boardWrap'));
+    lastT=performance.now();raf=requestAnimationFrame(frame);
+    renderPawns(true);
+  }
+  // list: [{key,color,r,c,scale,movable}] in display board coords (cells)
+  function sync(list){
+    if(!ok)return;
+    const seen={};
+    list.forEach(it=>{seen[it.key]=1;
+      let ch=chars[it.key];
+      if(!ch){ch=buildChar(it.color);chars[it.key]=ch;scene.add(ch.root);
+        ch.x=ch.tx=it.c-7.5;ch.y=ch.ty=7.5-it.r}
+      ch.tx=it.c-7.5;ch.ty=7.5-it.r;ch.tscale=.53*(it.scale||1);ch.movable=!!it.movable;
+      if(it.instant&&!ch.fly){ch.x=ch.tx;ch.y=ch.ty}
+    });
+    Object.keys(chars).forEach(k=>{if(!seen[k]){scene.remove(chars[k].root);delete chars[k]}});
+  }
+  function setMode(key,mode){const ch=chars[key];if(!ch)return;ch.mode=mode;ch.t0=performance.now()}
+  function face(key,dx){const ch=chars[key];if(!ch)return;
+    ch.tface=dx>.01?.55:dx<-.01?-.55:0}
+  function fly(key){const ch=chars[key];if(!ch)return;
+    ch.fly={x:ch.x,y:ch.y,t0:performance.now()};ch.mode='fly';ch.t0=performance.now()}
+  // lazy-load Three.js from own server (cached), only when game first opens
+  let loading=false;
+  function load(){if(ok||loading)return;loading=true;
+    const s=document.createElement('script');s.src='/ludo-assets/three.min.js';
+    s.onload=init;s.onerror=()=>{loading=false};document.head.appendChild(s)}
+  return{sync,setMode,face,fly,load,get ok(){return ok}};
+})();
+
 </script>
 </body>
 </html>
