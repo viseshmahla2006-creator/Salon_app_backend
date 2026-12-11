@@ -9,6 +9,7 @@ const DhunUser = require("../models/DhunUser");
 const { protect } = require("../middleware/auth");
 const { wrap, rateLimit, cleanEmail, isValidEmail, cleanText } = require("../utils/security");
 const email = require("../utils/email");
+const voice = require("../utils/voice");
 
 const router = express.Router();
 
@@ -20,6 +21,10 @@ const otpVerifyLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 20 });
 const adminLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 10 });
 const groupJoinIpLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 10 });
 const groupJoinAcctLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 10, keyFn: (req) => "acct:" + (req.user && req.user.id) });
+// Voice mic: per-user 60/hour (protects the shared Groq free quota),
+// plus a global daily guard inside the handler.
+const voiceUserLimiter = rateLimit({ windowMs: 60 * 60 * 1000, max: 60, keyFn: (req) => "voice:" + (req.user && req.user.id) });
+const voiceDailyGuard = voice.makeDailyGuard(voice.GLOBAL_DAILY_CAP);
 
 function generateToken(user) {
   return jwt.sign({ id: user._id, app: "dhun" }, process.env.JWT_SECRET, { expiresIn: "30d" });
@@ -629,5 +634,32 @@ router.post("/group/leave", protect, wrap(async (req, res) => {
   }
   res.json({ ok: true });
 }));
+
+// ---------- Voice mic (Groq Whisper proxy) ----------
+// App records a short command and uploads it here with its SONIQ
+// login token; we forward to Groq with the server-side key.
+// GROQ_API_KEY lives ONLY in Render env — never in the APK, never
+// logged, never returned. Missing key -> 503 voice_not_configured
+// so the app falls back to the phone recognizer.
+router.post("/voice/transcribe", protect, voiceUserLimiter,
+  express.raw({ type: () => true, limit: "2mb" }),
+  wrap(async (req, res) => {
+    if (!requireDhun(req, res)) return;
+    if (!process.env.GROQ_API_KEY) {
+      return res.status(503).json({ code: "voice_not_configured", message: "Voice service not configured" });
+    }
+    const audio = voice.extractAudio(req.body, req.headers["content-type"]);
+    if (!audio || audio.length < voice.MIN_AUDIO_BYTES) {
+      return res.status(400).json({ code: "audio_too_small", message: "Audio too short" });
+    }
+    if (audio.length > voice.MAX_AUDIO_BYTES) {
+      return res.status(413).json({ code: "audio_too_large", message: "Audio too large" });
+    }
+    if (!voiceDailyGuard.tryAcquire()) {
+      return res.status(503).json({ code: "voice_quota_guard", message: "Voice limit reached for today" });
+    }
+    const out = await voice.transcribe(audio, { apiKey: process.env.GROQ_API_KEY });
+    res.status(out.status).json(out.body);
+  }));
 
 module.exports = router;
