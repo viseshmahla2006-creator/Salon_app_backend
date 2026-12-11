@@ -286,7 +286,58 @@ input{font-size:16px}
 .navbtn{font-size:8px}
 .diceScene{--ds:42px}
 .diceSpot .avatar{width:33px;height:33px}
-}</style>
+}
+/* ===== Full-screen mobile fit: fill 100dvh, no empty gap below ===== */
+html{height:100%}
+body{min-height:100vh;min-height:100dvh}
+.wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+.panel{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+.hidden{display:none!important}
+/* Home fills height */
+.homeGrid{flex:1 1 auto;align-items:stretch;min-height:0}
+.sidebar{height:auto;align-self:stretch;justify-content:space-evenly}
+#homeScreen main{display:flex;flex-direction:column;min-height:0}
+#homeMain{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+.modeCards{flex:1 1 auto;align-items:stretch}
+.modeCard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.profileBar{margin-top:14px}
+#statsPanel,#achievePanel,#settingsPanel{flex:1 1 auto}
+#statsPanel .statGrid{margin-top:18px}
+.statBox{padding:26px 6px}
+/* Multiplayer / Computer / Lobby fill height */
+.twoCards{flex:1 1 auto;align-items:stretch}
+.bigCard{display:flex;flex-direction:column;justify-content:center}
+.compGrid{flex:1 1 auto;align-content:space-evenly}
+#lobbyPlayers{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+.lobbyBtns{margin-top:auto}
+#botBtn{margin-bottom:2px}
+/* Game: board sized to fit width AND height, controls visible without scroll */
+#gameScreen{overflow:hidden}
+#stage{width:min(100%,560px,calc(100dvh - 430px));min-width:min(100%,250px);margin:0 auto}
+#turnInfo{min-height:20px}
+#log{min-height:16px}
+#controls{margin:6px 0 2px}
+#rollBtn{padding:13px}
+.bar{padding:5px 2px}
+.chip{padding:7px 12px;font-size:14px}
+#gameScreen .card{margin:6px 0;padding:8px 10px!important}
+#chatLog{max-height:52px}
+@media(max-width:640px){
+.wrap{padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.modeCard svg{width:min(92px,100%)}
+.modeCard{font-size:14.5px}
+.navbtn{padding:12px 0}
+.diceRow{min-height:60px}
+#stage{width:min(100%,calc(100dvh - 424px));min-width:min(100%,240px)}
+}
+@media(max-height:700px){
+#stage{width:min(100%,calc(100dvh - 400px));min-width:min(100%,220px)}
+.diceRow{min-height:54px}
+#chatLog{max-height:38px}
+.chip{padding:6px 10px;font-size:13px}
+#rollBtn{padding:11px}
+}
+</style>
 </head>
 <body>
 <canvas id="confetti"></canvas>
