@@ -459,6 +459,124 @@ body{background:radial-gradient(700px 420px at 50% -8%,#6d28d9 0,transparent 60%
 #stage{width:min(100%,calc(100dvh - 468px))}
 }
 @media(max-height:700px){#stage{width:min(100%,calc(100dvh - 448px))}.wideCard{padding:11px 16px}.wideCard .wic{font-size:36px}}
+
+/* ===== EXACT mockup fidelity pass ===== */
+:root{--ink:#2a1660;--gold:#fbbf24;--purp:#7c3aed;--purp2:#a855f7}
+body{font-family:'Baloo 2','Fredoka','Nunito',ui-rounded,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+ background:
+ radial-gradient(2px 2px at 12% 18%,#fff9,transparent 60%),radial-gradient(2px 2px at 84% 12%,#fff8,transparent 60%),
+ radial-gradient(1.5px 1.5px at 68% 30%,#fde68acc,transparent 60%),radial-gradient(2px 2px at 28% 42%,#fff7,transparent 60%),
+ radial-gradient(1.5px 1.5px at 92% 48%,#fff8,transparent 60%),radial-gradient(2px 2px at 6% 62%,#fde68a99,transparent 60%),
+ radial-gradient(760px 460px at 50% -10%,#8b5cf6 0,transparent 62%),
+ linear-gradient(172deg,#3b1d8f 0%,#2a1660 34%,#4c1d95 68%,#6d28d9 100%)}
+.wrap{max-width:480px}
+.panel{background:
+ radial-gradient(340px 130px at 8% 104%,rgba(196,181,253,.55),transparent 70%),
+ radial-gradient(380px 150px at 55% 108%,rgba(167,139,250,.5),transparent 70%),
+ radial-gradient(320px 130px at 98% 104%,rgba(221,214,254,.5),transparent 70%),
+ radial-gradient(520px 300px at 50% -6%,rgba(139,92,246,.65),transparent 65%),
+ linear-gradient(172deg,#341a7d 0%,#241055 42%,#3b1d7e 78%,#5b21b6 100%);
+ border:2px solid rgba(196,181,253,.65);border-radius:30px;
+ box-shadow:0 26px 64px rgba(10,4,40,.65),inset 0 2px 0 rgba(255,255,255,.22),inset 0 -30px 60px rgba(167,139,250,.18)}
+.panel::before{content:"✦  ·  ✧     ♛      ✦        ·   ✧";position:absolute;top:64px;left:0;right:0;text-align:center;color:rgba(253,230,138,.4);font-size:15px;letter-spacing:14px;pointer-events:none;z-index:0}
+.panel::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-46px;height:110px;pointer-events:none;z-index:0;
+ background:radial-gradient(120px 52px at 18% 70%,rgba(237,233,254,.5),transparent 70%),radial-gradient(150px 60px at 48% 82%,rgba(221,214,254,.55),transparent 70%),radial-gradient(130px 54px at 80% 70%,rgba(237,233,254,.5),transparent 70%)}
+.panel>*{position:relative;z-index:1}
+h2{letter-spacing:.3px;text-shadow:0 3px 0 rgba(0,0,0,.28)}
+/* Home top + logo */
+.v2avatar{border:3px solid #fff;background:radial-gradient(circle at 35% 28%,#fde68a,#f472b6 72%);box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 0 3px rgba(196,181,253,.55)}
+.lvPill{background:linear-gradient(100deg,#1e0f4a,#3b1d7e);border:2px solid var(--gold);color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.4),inset 0 1px 0 #fff5}
+.roundBtn{background:rgba(30,15,74,.72);border:2px solid rgba(196,181,253,.6);box-shadow:0 8px 18px rgba(0,0,0,.4),inset 0 1px 0 #fff4}
+.crown{font-size:44px;margin-bottom:-20px;filter:drop-shadow(0 5px 0 rgba(180,83,9,.55)) drop-shadow(0 12px 16px rgba(0,0,0,.5))}
+.logo{font-size:clamp(66px,19vw,92px);letter-spacing:0;line-height:.98;font-weight:900;position:relative}
+.logo span{display:inline-block;-webkit-text-stroke:2.5px #fff;paint-order:stroke fill;
+ text-shadow:0 3px 0 #fff,0 7px 0 rgba(42,22,96,.55),0 16px 30px rgba(0,0,0,.55)}
+.logo span:nth-child(1){color:#ff6fae;transform:rotate(-4deg)}
+.logo span:nth-child(2){color:#ffb84d;transform:rotate(2deg) translateY(3px)}
+.logo span:nth-child(3){color:#4ade80;transform:rotate(-2deg)}
+.logo span:nth-child(4){color:#38bdf8;transform:rotate(3deg) translateY(2px)}
+.logo::before{content:"🎲";position:absolute;left:2%;top:16%;font-size:.42em;-webkit-text-stroke:0;text-shadow:0 10px 18px rgba(0,0,0,.5);transform:rotate(-16deg)}
+.logo::after{content:"🎲";position:absolute;right:2%;bottom:2%;font-size:.4em;-webkit-text-stroke:0;text-shadow:0 10px 18px rgba(0,0,0,.5);transform:rotate(18deg)}
+.tagline{color:#fff;font-size:16.5px;font-weight:800;text-shadow:0 3px 8px rgba(0,0,0,.55);margin:8px 0 18px}
+/* Wide cards glossy exact */
+.wideCards{gap:15px}
+.wideCard{border-radius:26px;padding:16px 20px;position:relative;overflow:hidden;
+ box-shadow:0 18px 36px rgba(8,3,34,.55),inset 0 3px 0 rgba(255,255,255,.65),inset 0 -8px 16px rgba(0,0,0,.18)}
+.wideCard::after{content:"";position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(180deg,rgba(255,255,255,.34),transparent);pointer-events:none}
+.wideCard b{font-size:22px;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.wideCard small{font-size:13.5px}
+.wideCard .chev{font-size:36px;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.wc-blue{background:linear-gradient(102deg,#7dd3fc 0%,#38bdf8 34%,#2563eb 100%)}
+.wc-orange{background:linear-gradient(102deg,#fde68a 0%,#fbbf24 38%,#f97316 100%);color:#3a2403}
+.wc-green{background:linear-gradient(102deg,#86efac 0%,#4ade80 36%,#16a34a 100%)}
+.wideCard .wic{font-size:50px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.welcomeStrip,.profileBar{background:rgba(24,10,64,.66);border:1.5px solid rgba(196,181,253,.5);border-radius:22px;box-shadow:inset 0 1px 0 #fff3,0 12px 26px rgba(0,0,0,.35)}
+.profileBar input{background:#fff;color:var(--ink);border:2px solid #c4b5fd;font-weight:800}
+.profileBar input::placeholder{color:#8b7bb8}
+.bottomNav{background:linear-gradient(180deg,#ffffff,#ede9fe);border-radius:24px 24px 20px 20px;box-shadow:0 -8px 28px rgba(10,4,40,.4),inset 0 2px 0 #fff;padding:9px 6px}
+.bottomNav button{color:#6d5aa8;font-size:12px}
+.bottomNav button.active{color:#fff;background:linear-gradient(120deg,var(--purp),var(--purp2));box-shadow:0 10px 22px rgba(124,58,237,.5)}
+/* Buttons pills */
+.btn{border-radius:99px;background:linear-gradient(100deg,#8b5cf6,#7c3aed 55%,#6d28d9);font-weight:900;letter-spacing:.2px;
+ box-shadow:0 14px 30px rgba(76,29,149,.6),inset 0 3px 0 rgba(255,255,255,.5),inset 0 -6px 12px rgba(0,0,0,.22)}
+.btn-light{background:linear-gradient(100deg,#ffffff,#e9e2ff);color:#4c1d95}
+.b-ghost{background:rgba(24,10,64,.55);border:1.5px solid rgba(196,181,253,.55)}
+.b-red{background:linear-gradient(100deg,#f87171,#dc2626)}
+.backBtn{background:rgba(30,15,74,.72);border:2px solid rgba(196,181,253,.55);border-radius:16px;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+/* Multiplayer light cards */
+.lightCard{background:linear-gradient(172deg,#ffffff 0%,#f1eaff 55%,#ddd0ff 100%);border:2px solid #fff;border-radius:30px;
+ box-shadow:0 22px 46px rgba(8,3,34,.55),inset 0 3px 0 #fff,inset 0 -12px 24px rgba(139,92,246,.22)}
+.lightCard h3{color:var(--ink);font-size:28px}
+.lightCard p{color:#5b4a8a}
+.lightCard input{border-radius:99px;border:2px solid #c4b5fd;background:#fff;box-shadow:inset 0 3px 8px rgba(76,29,149,.12)}
+.multiStack .friendsArt{width:196px;filter:drop-shadow(0 14px 18px rgba(76,29,149,.35))}
+/* Room created */
+.checkCircle{background:radial-gradient(circle at 34% 26%,#bbf7d0,#4ade80 42%,#16a34a 100%);border:5px solid #fff;
+ box-shadow:0 0 0 12px rgba(74,222,128,.28),0 24px 50px rgba(0,0,0,.55),inset 0 -12px 22px rgba(0,0,0,.2);font-weight:900}
+.ticket{background:linear-gradient(102deg,#fff7db,#fde68a 60%,#fcd34d);border:2.5px dashed #b45309;border-radius:22px;
+ box-shadow:0 18px 38px rgba(0,0,0,.45),inset 0 2px 0 #fff}
+.ticket .tid{color:#451a03}
+.diceMascot{filter:drop-shadow(0 16px 20px rgba(0,0,0,.5))}
+/* Lobby rows */
+.lobbyRow{background:linear-gradient(100deg,rgba(49,27,110,.92),rgba(30,15,74,.92));border:1.5px solid rgba(196,181,253,.5);border-radius:22px;
+ box-shadow:0 12px 26px rgba(0,0,0,.4),inset 0 1px 0 #fff3}
+.lobbyRow .vsAvatar{border-color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.45)}
+.readyTag{color:#4ade80}
+.inviteRow{border:2px dashed rgba(221,214,254,.75);border-radius:22px;background:rgba(76,29,149,.28)}
+.roomId{background:rgba(24,10,64,.72);border:1.5px solid rgba(196,181,253,.55);border-radius:99px;padding:8px 16px}
+/* Game */
+#board{border-radius:18px;box-shadow:0 22px 50px rgba(0,0,0,.65),inset 0 0 0 4px rgba(255,255,255,.85)}
+.base-red{background:linear-gradient(145deg,#ff8a94,#ef2d3f)}.base-green{background:linear-gradient(145deg,#5eead4,#16a34a)}
+.base-yellow{background:linear-gradient(145deg,#fde68a,#f59e0b)}.base-blue{background:linear-gradient(145deg,#7dd3fc,#2563eb)}
+.diceSpot .chipRow{background:linear-gradient(165deg,rgba(49,27,110,.95),rgba(24,10,64,.95));border:2px solid rgba(196,181,253,.6);border-radius:22px;box-shadow:0 14px 30px rgba(0,0,0,.5),inset 0 1px 0 #fff3}
+#bigDiceBtn{border:4px solid var(--gold);border-radius:28px;background:radial-gradient(circle at 34% 26%,#fff,#e7eaf2 72%);
+ box-shadow:0 0 0 7px rgba(251,191,36,.3),0 0 42px 12px rgba(251,191,36,.65),0 20px 40px rgba(0,0,0,.6),inset 0 3px 0 #fff}
+#turnInfo{font-weight:900;text-shadow:0 3px 8px rgba(0,0,0,.6)}
+/* Menu modal */
+.modalBack{background:rgba(16,6,48,.66)}
+.modalCard{background:linear-gradient(172deg,#4c1d95,#241055 70%);border:2px solid rgba(221,214,254,.7);border-radius:30px;
+ box-shadow:0 34px 80px rgba(0,0,0,.7),inset 0 2px 0 #fff4}
+.menuBtn{border-radius:99px;box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 3px 0 rgba(255,255,255,.5),inset 0 -6px 12px rgba(0,0,0,.2)}
+.mb-purple{background:linear-gradient(100deg,#8b5cf6,#7c3aed)}
+.mb-orange{background:linear-gradient(100deg,#fbbf24,#f97316)}
+.mb-blue{background:linear-gradient(100deg,#38bdf8,#2563eb)}
+.mb-dark{background:rgba(16,6,48,.85);border:1.5px solid rgba(196,181,253,.5)}
+/* Game over */
+.gameOverBanner{background:linear-gradient(100deg,#fde68a,#fbbf24 45%,#f59e0b);border:3px solid #fff3c4;border-radius:99px;color:#451a03;
+ box-shadow:0 20px 44px rgba(245,158,11,.5),inset 0 3px 0 #fff}
+.winnerAvatar{border:7px solid var(--gold);background:radial-gradient(circle at 36% 28%,#8b5cf6,#3b1d7e 74%);
+ box-shadow:0 0 0 10px rgba(251,191,36,.3),0 0 44px 8px rgba(251,191,36,.45),0 24px 50px rgba(0,0,0,.6)}
+.winnerPill{background:linear-gradient(100deg,#fde68a,#f59e0b);border:2px solid #fff3c4;box-shadow:0 12px 26px rgba(245,158,11,.5)}
+.rankRow{background:linear-gradient(100deg,rgba(49,27,110,.92),rgba(30,15,74,.92));border:1.5px solid rgba(196,181,253,.5);border-radius:20px;box-shadow:0 12px 26px rgba(0,0,0,.4)}
+/* Computer */
+.robotHero{filter:drop-shadow(0 22px 26px rgba(0,0,0,.55))}
+.seg button{border-radius:22px;background:linear-gradient(170deg,rgba(49,27,110,.9),rgba(24,10,64,.92));border:2px solid rgba(196,181,253,.5);
+ box-shadow:0 14px 30px rgba(0,0,0,.42),inset 0 2px 0 #fff3}
+.seg button.sel{border-color:var(--gold);background:linear-gradient(170deg,rgba(124,58,237,.85),rgba(76,29,149,.9));
+ box-shadow:0 0 0 3px rgba(251,191,36,.35),0 16px 34px rgba(0,0,0,.5)}
+.statBox,.histRow{background:linear-gradient(170deg,rgba(49,27,110,.9),rgba(24,10,64,.9));border:1.5px solid rgba(196,181,253,.45);border-radius:20px}
+.chip{border-radius:99px;background:rgba(76,29,149,.65);border:1.5px solid rgba(196,181,253,.55)}
+@media(max-width:640px){.logo{font-size:clamp(62px,18vw,80px)}.wideCard b{font-size:20px}}
 </style>
 </head>
 <body>
@@ -480,7 +598,7 @@ body{background:radial-gradient(700px 420px at 50% -8%,#6d28d9 0,transparent 60%
       <div class="wideCards">
         <button class="wideCard wc-blue" id="goComputerBtn"><svg viewBox="0 0 200 190" aria-label="Robot mascot"><ellipse cx="100" cy="172" rx="62" ry="13" fill="rgba(0,0,0,.35)"/><path d="M62 38 L74 14 L92 32 L104 10 L116 32 L132 15 L140 40 Z" fill="#fbbf24" stroke="#b45309" stroke-width="3"/><rect x="42" y="52" width="116" height="82" rx="38" fill="#f8fafc"/><rect x="42" y="52" width="116" height="82" rx="38" fill="none" stroke="#7c3aed" stroke-width="5"/><rect x="58" y="66" width="84" height="52" rx="25" fill="#111827"/><path d="M72 92 q10 -13 20 0 M108 92 q10 -13 20 0" stroke="#22d3ee" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M88 108 q12 9 24 0" stroke="#22d3ee" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="24" y="78" width="20" height="42" rx="10" fill="#7c3aed"/><rect x="156" y="78" width="20" height="42" rx="10" fill="#7c3aed"/><path d="M62 132 q38 22 76 0 l8 34 q-46 16 -92 0 Z" fill="#e2e8f0" stroke="#7c3aed" stroke-width="4"/><rect x="126" y="116" width="48" height="48" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="3" transform="rotate(10 150 140)"/><circle cx="140" cy="132" r="5" fill="#111827"/><circle cx="160" cy="140" r="5" fill="#111827"/><circle cx="146" cy="154" r="5" fill="#dc2626"/></svg><span><b>Play with Computer</b><small>Battle the robot</small></span><span class="chev">›</span></button>
         <button class="wideCard wc-orange" id="goFriendsBtn"><svg viewBox="0 0 200 150"><circle cx="68" cy="58" r="34" fill="#f2c79b"/><path d="M34 54 q4-38 36-36 q30 2 32 34 q-18-18-34-16 q-20 2-34 18" fill="#3f2a1d"/><circle cx="56" cy="60" r="4" fill="#111"/><circle cx="80" cy="60" r="4" fill="#111"/><path d="M58 76 q10 8 20 0" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M28 142 q8-44 40-44 q32 0 40 44Z" fill="#0ea5e9"/><circle cx="136" cy="62" r="32" fill="#f7d0ae"/><path d="M102 66 q-4-48 34-48 q40 0 34 52 l-12 34 q-4-34-22-36 q-20 2-24 36Z" fill="#5b341f"/><circle cx="124" cy="64" r="4" fill="#111"/><circle cx="148" cy="64" r="4" fill="#111"/><path d="M126 80 q10 8 20 0" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="112" cy="76" r="6" fill="#fda4af" opacity=".7"/><circle cx="160" cy="76" r="6" fill="#fda4af" opacity=".7"/><path d="M98 142 q8-40 38-40 q30 0 38 40Z" fill="#f9a8d4"/></svg><span><b>Play with Friends</b><small>Create a room</small></span><span class="chev">›</span></button>
-        <button class="wideCard wc-green" id="goJoinBtn"><span class="wic">🚪</span><span><b>Join Room</b><small>Enter room ID</small></span><span class="chev">›</span></button>
+        <button class="wideCard wc-green" id="goJoinBtn"><span class="wic">🟩🚪</span><span><b>Join Room</b><small>Enter room ID</small></span><span class="chev">›</span></button>
       </div>
       <div class="welcomeStrip">
         <div class="hi" id="welcomeHi">👋 Welcome!</div>
