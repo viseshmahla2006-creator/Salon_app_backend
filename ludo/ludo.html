@@ -615,6 +615,22 @@ h2{letter-spacing:.3px;text-shadow:0 3px 0 rgba(0,0,0,.28)}
  .wideCard svg{width:68px;height:60px}
  .wideCard b{font-size:17.5px}
 }
+
+/* ===== GAME: big board, no center dice/button ===== */
+#gameScreen{padding:10px 8px}
+#stage{width:min(100%,560px,calc(100dvh - 252px));min-width:min(100%,260px)}
+.diceRow{min-height:60px;padding:0}
+.diceSpot .avatar{width:36px;height:36px;font-size:17px}
+.diceScene{--ds:46px}
+.diceSpot .dname{font-size:12.5px;margin-top:1px}
+#turnInfo{font-size:16px;min-height:21px}
+#log{min-height:15px;font-size:13px}
+@media(max-height:700px){
+ #stage{width:min(100%,calc(100dvh - 238px))}
+ .diceRow{min-height:54px}
+ .diceScene{--ds:42px}
+ .diceSpot .avatar{width:32px;height:32px}
+}
 </style>
 </head>
 <body>
@@ -742,10 +758,6 @@ h2{letter-spacing:.3px;text-shadow:0 3px 0 rgba(0,0,0,.28)}
     <div class="diceRow bottom" id="diceRowBottom"></div>
   </div>
   <div id="log"></div>
-  <div class="bigDiceWrap">
-    <button id="bigDiceBtn" title="Roll dice"><span id="bigDiceFace"></span></button>
-    <div id="controls" style="margin:2px 0"><button class="btn b-orange" id="rollBtn" style="margin:0;padding:10px 26px">🎲 Roll Dice</button></div>
-  </div>
   <div id="teasePanel" class="hidden">
     <div class="bar" id="emoteBar"></div>
     <div class="bar" id="chatBar"></div>
@@ -1207,13 +1219,10 @@ function render(event){
   if(event&&event.type==='moved')animateMove(event);else renderPawns();
   updateDiceSpots();
   if(event&&event.dice&&(event.type==='rolled'||event.type==='no_move'||event.type==='three_sixes')){
-    rollDice3D(event.color||g.turnColor,event.dice);setBigDice(event.dice,true);
+    rollDice3D(event.color||g.turnColor,event.dice);
     if(!(event.color===myColor&&Date.now()-lastOwnDiceSound<1500))sDice();
   }
   const myTurn=g.turnColor===myColor&&!g.over;
-  $('rollBtn').disabled=!myTurn||g.phase!=='roll'||animating;
-  $('bigDiceBtn').disabled=$('rollBtn').disabled;
-  $('rollBtn').textContent=g.over?'🏁 Game Over':myTurn?(g.phase==='roll'?'🎲 Roll Dice':'👆 Tap a glowing human'):'⏳ Opponent turn…';
   if(g.over&&window._statRoom!==room.code+'_'+(g.winner||'')){window._statRoom=room.code+'_'+(g.winner||'');
     const st=JSON.parse(localStorage.getItem('ludoStats')||'{"games":0,"wins":0}');st.games++;
     const me=g.players.find(x=>x.color===myColor);if(me&&me.rank===1)st.wins++;
@@ -1222,7 +1231,7 @@ function render(event){
       hist.unshift({d:Date.now(),rank:me?me.rank:null,solo:!!room.solo,players:room.players.length});
       localStorage.setItem('ludoHistory',JSON.stringify(hist.slice(0,20)))}catch(e){}}
   const turnPlayer=room.players.find(p=>p.color===g.turnColor);
-  $('turnInfo').innerHTML=g.over?'🏆 Game over!':myTurn?'🟢 <span style="color:#ffc371">Your turn!</span>':turnPlayer&&turnPlayer.isBot?`🤖 ${escapeHtml(turnPlayer.name)} is thinking…`:`⏳ ${escapeHtml(turnPlayer?turnPlayer.name:'')} 's turn (${CNAMES[g.turnColor]})`;
+  $('turnInfo').innerHTML=g.over?'🏆 Game over!':myTurn?(g.phase==='roll'?'🟢 <span style="color:#ffc371">Your turn — tap your dice! 👇</span>':'👆 <span style="color:#ffc371">Tap a glowing human</span>'):turnPlayer&&turnPlayer.isBot?`🤖 ${escapeHtml(turnPlayer.name)} is thinking…`:`⏳ ${escapeHtml(turnPlayer?turnPlayer.name:'')} 's turn (${CNAMES[g.turnColor]})`;
   $('rematchBtn').textContent=room.solo?'🤖 Rematch vs Computer':'🔁 Rematch — Play Again';
   $('rematchBtn').classList.toggle('hidden',!(g.over&&room.hostId===myId));
   if(event)logEvent(event);
@@ -1297,7 +1306,6 @@ $('joinBtn').onclick=()=>{
 };
 $('startBtn').onclick=()=>send({type:'start'});
 $('botBtn').onclick=()=>send({type:'add_bot'});
-$('rollBtn').onclick=()=>{sDiceOwn();send({type:'roll'})};
 $('rematchBtn').onclick=()=>{displayPos={};send({type:'rematch'})};
 $('leaveBtn').onclick=()=>{
   if(confirm('Leave the game?')){send({type:'leave'});localStorage.removeItem('ludoToken');localStorage.removeItem('ludoRoom');room=null;roomCode=null;show('homeScreen')}
@@ -1436,13 +1444,6 @@ $('playAgainBtn').onclick=()=>{
   if(room&&room.hostId===myId){displayPos={};overShownKey='';send({type:'rematch'})}
   else toast('Waiting for the host to start again…')};
 $('backHomeBtn').onclick=()=>{send({type:'leave'});localStorage.removeItem('ludoToken');localStorage.removeItem('ludoRoom');room=null;roomCode=null;overShownKey='';show('homeScreen');homePanel('home')};
-function setBigDice(v,animate){
-  const f=$('bigDiceFace');if(!f||!v)return;
-  f.innerHTML=[0,1,2,3,4,5,6,7,8].map(i=>PIPS[v].includes(i)?`<i class="${v===1?'pip-red':''}"></i>`:'<i class="off"></i>').join('');
-  if(animate){const b=$('bigDiceBtn');b.classList.remove('rollingBig');void b.offsetWidth;b.classList.add('rollingBig')}
-}
-setBigDice(6,false);
-$('bigDiceBtn').onclick=()=>{if(!$('bigDiceBtn').disabled){sDiceOwn();send({type:'roll'})}};
 // lobby waiting timer
 let lobbySince=Date.now();
 setInterval(()=>{const t=$('lobbyTimer');if(!t||$('lobbyScreen').classList.contains('hidden'))return;
