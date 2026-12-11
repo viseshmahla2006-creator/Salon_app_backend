@@ -219,7 +219,74 @@ input{background:rgba(8,4,30,.75);border-color:rgba(167,139,250,.4);border-radiu
 .statBox{background:rgba(24,12,64,.75);border:1px solid rgba(167,139,250,.4);border-radius:18px;padding:18px 6px}
 .statBox b{font-size:32px;display:block}
 @media(max-width:640px){.homeGrid{grid-template-columns:66px 1fr;gap:10px}.navbtn{font-size:10px;padding:9px 2px}.navbtn i{font-size:18px}.twoCards{grid-template-columns:1fr}.compGrid{grid-template-columns:1fr}.lobbyBtns{grid-template-columns:1fr}.modeCards{gap:9px}.panel{padding:14px}.profileBar{flex-wrap:wrap}}
-.diceSpot[data-color="red"] .pdots i{background:#ff5f6d}.diceSpot[data-color="green"] .pdots i{background:#2fbf71}.diceSpot[data-color="yellow"] .pdots i{background:#f7b731}.diceSpot[data-color="blue"] .pdots i{background:#3b82f6}</style>
+.diceSpot[data-color="red"] .pdots i{background:#ff5f6d}.diceSpot[data-color="green"] .pdots i{background:#2fbf71}.diceSpot[data-color="yellow"] .pdots i{background:#f7b731}.diceSpot[data-color="blue"] .pdots i{background:#3b82f6}
+/* ===== Phone responsive: no screen cut (360-430px) ===== */
+html,body{overflow-x:hidden;max-width:100%}
+img,svg{max-width:100%}
+.wrap{width:100%}
+.homeGrid>*,.modeCards>*,.twoCards>*,.compGrid>*,.lobbyBtns>*,.statGrid>*{min-width:0}
+.modeCards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.modeCard{min-width:0;overflow:hidden}
+main{min-width:0}
+@media(max-width:640px){
+.wrap{padding:8px 8px 28px}
+.panel{padding:12px 10px;border-radius:20px}
+#homeScreen main{padding-top:32px}
+.homeGrid{grid-template-columns:56px minmax(0,1fr);gap:8px}
+.sidebar{padding:8px 3px;border-radius:16px}
+.navbtn{font-size:8.5px;letter-spacing:-.4px;padding:8px 0;overflow:hidden;white-space:nowrap}
+.navbtn i{font-size:17px}
+.crown{font-size:24px;margin-bottom:-8px}
+.logo{font-size:clamp(38px,12.5vw,52px);white-space:nowrap}
+.tagline{font-size:13px;margin-bottom:12px;white-space:nowrap}
+.modeCards{gap:7px}
+.modeCard{padding:12px 3px 11px;font-size:13.5px;border-radius:16px}
+.modeCard svg{width:min(74px,100%);margin-bottom:7px}
+.profileBar{flex-wrap:wrap;gap:9px;padding:10px}
+.avatarBig{width:46px;height:46px;font-size:24px}
+.profileBar input{flex:1 1 calc(100% - 60px);min-width:0;font-size:15px;padding:11px}
+.profileBar .colors{flex:1 1 100%;width:100%;margin-top:0}
+.profileBar .cdot{flex:1 1 0;height:42px;width:auto!important;min-width:0}
+.topIcons{top:10px;right:10px;gap:7px}
+.roundBtn{width:38px;height:38px;font-size:17px}
+.screenHead{flex-wrap:wrap;gap:9px;margin-bottom:12px}
+.screenHead h2{font-size:21px;min-width:0}
+.backBtn{width:40px;height:40px}
+.roomId{margin-left:0;font-size:14px}
+.twoCards,.compGrid{grid-template-columns:minmax(0,1fr);gap:12px}
+.bigCard{padding:18px 14px}.bigCard h3{font-size:22px}.bigCard .ic{font-size:42px}
+.vsWrap{gap:8px;padding:14px 0 4px}
+.vsPlayer{min-width:0;flex:1 1 100px}
+.vsAvatar{width:92px;height:92px;font-size:46px}
+.vsName{font-size:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vsText{font-size:38px}
+.lobbyBtns{grid-template-columns:minmax(0,1fr);gap:2px}
+.robotHero{width:min(210px,62vw)}
+.readyCard{padding:16px}
+.statGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.statBox{padding:14px 4px}.statBox b{font-size:24px}
+#gameScreen .panel{padding:10px}
+.diceRow{min-height:64px}
+.diceSpot{width:49%}
+.diceSpot .chipRow{gap:5px;padding:5px 7px;max-width:100%}
+.diceSpot.right .chipRow{padding:5px 7px}
+.diceSpot .avatar{width:36px;height:36px;font-size:16px}
+.diceScene{--ds:46px}
+.chatBubble{max-width:min(170px,44vw)}
+.code-big{font-size:32px;letter-spacing:5px}
+.btn{font-size:16px;padding:14px 10px}
+input{font-size:16px}
+.seg button{min-width:0;font-size:14px}
+}
+@media(max-width:380px){
+.homeGrid{grid-template-columns:52px minmax(0,1fr)}
+.modeCard{font-size:12.5px}
+.logo{font-size:38px}
+.tagline{font-size:12px}
+.navbtn{font-size:8px}
+.diceScene{--ds:42px}
+.diceSpot .avatar{width:33px;height:33px}
+}</style>
 </head>
 <body>
 <canvas id="confetti"></canvas>
