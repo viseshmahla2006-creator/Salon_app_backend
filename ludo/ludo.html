@@ -52,7 +52,7 @@ input:focus{border-color:#ffc371}
 .center{background:conic-gradient(from 45deg,#2fbf71 0 25%,#f7b731 0 50%,#3b82f6 0 75%,#ff5f6d 0)}
 .spot{width:74%;height:74%;background:radial-gradient(circle at 35% 30%,#ffffff,#dfe3ee);border-radius:50%;box-shadow:inset 0 3px 6px rgba(0,0,0,.22),0 1px 0 rgba(255,255,255,.6)}
 #pawns{position:absolute;inset:0;pointer-events:none}
-.pawn{position:absolute;width:8.4%;height:8.4%;margin-left:-4.2%;margin-top:-5.6%;transition:left .22s ease,top .22s ease;pointer-events:auto;cursor:pointer;z-index:5;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+.pawn{position:absolute;width:9.4%;height:9.4%;margin-left:-4.7%;margin-top:-6.3%;transition:left .22s ease,top .22s ease;pointer-events:auto;cursor:pointer;z-index:5;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
 .pawn svg{width:100%;height:100%;overflow:visible;animation:idlebob 1.5s ease-in-out infinite alternate;transform-origin:50% 92%}
 @keyframes idlebob{from{transform:translateY(0) scaleY(1)}to{transform:translateY(-3.5%) scaleY(1.02)}}
 .pawn svg .limb{transform-box:fill-box;transform-origin:50% 4%}
@@ -62,11 +62,18 @@ input:focus{border-color:#ffc371}
 .pawn.movable::after{content:'';position:absolute;inset:-18%;border:3px solid #ffc371;border-radius:50%;animation:pulse .55s infinite alternate}
 @keyframes bounce{from{transform:translateY(0) scale(1)}to{transform:translateY(-14%) scale(1.12)}}
 @keyframes pulse{from{opacity:.4;transform:scale(.92)}to{opacity:1;transform:scale(1.05)}}
-.pawn.walking svg{animation:walkbob .16s ease-in-out infinite alternate}
-@keyframes walkbob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-7%) rotate(3deg)}}
-.pawn.walking svg .legL,.pawn.walking svg .armR{animation:swing .16s ease-in-out infinite alternate}
-.pawn.walking svg .legR,.pawn.walking svg .armL{animation:swing .16s ease-in-out infinite alternate-reverse}
-@keyframes swing{from{transform:rotate(-36deg)}to{transform:rotate(36deg)}}
+.pawn.walking{z-index:14;filter:drop-shadow(0 7px 5px rgba(0,0,0,.5))}
+.pawn.walking svg{animation:walkbob .15s ease-in-out infinite alternate}
+@keyframes walkbob{0%{transform:translateY(0) rotate(-6deg) scale(1.06,.96)}50%{transform:translateY(-13%) rotate(0) scale(1.1,1.05)}100%{transform:translateY(0) rotate(6deg) scale(1.06,.96)}}
+.pawn.walking.walkL svg{animation-name:walkbobL}
+.pawn.walking.walkR svg{animation-name:walkbobR}
+@keyframes walkbobL{0%{transform:translateY(0) rotate(-11deg) scale(1.06,.96)}50%{transform:translateY(-13%) rotate(-5deg) scale(1.1,1.05)}100%{transform:translateY(0) rotate(1deg) scale(1.06,.96)}}
+@keyframes walkbobR{0%{transform:translateY(0) rotate(-1deg) scale(1.06,.96)}50%{transform:translateY(-13%) rotate(5deg) scale(1.1,1.05)}100%{transform:translateY(0) rotate(11deg) scale(1.06,.96)}}
+.pawn.walking svg .legL,.pawn.walking svg .armR{animation:swing .15s ease-in-out infinite alternate}
+.pawn.walking svg .legR,.pawn.walking svg .armL{animation:swing .15s ease-in-out infinite alternate-reverse}
+@keyframes swing{from{transform:rotate(-54deg)}to{transform:rotate(54deg)}}
+.pawn.walking svg .shadowEl{animation:shadowWalk .15s ease-in-out infinite alternate}
+@keyframes shadowWalk{from{transform:scaleX(1.18);opacity:.42}to{transform:scaleX(.62);opacity:.2}}
 .pawn.walking svg .shadowEl{animation:shadowPulse .16s ease-in-out infinite alternate}
 .pawn.flyhome{transition:left .8s cubic-bezier(.3,-.4,.6,1),top .8s cubic-bezier(.3,-.4,.6,1);z-index:20}
 .pawn.flyhome{transition:left .95s cubic-bezier(.25,.7,.35,1),top .95s cubic-bezier(.55,-.55,.45,1.25)}
@@ -99,16 +106,30 @@ input:focus{border-color:#ffc371}
 .diceSpot .ring{display:none}
 .diceSpot.active .chipRow{border-color:#ffc371;animation:spotGlow .7s ease-in-out infinite alternate}
 @keyframes spotGlow{from{box-shadow:0 0 4px 1px rgba(255,255,255,.35)}to{box-shadow:0 0 18px 5px rgba(255,211,113,.95)}}
+.chatBubble{position:absolute;bottom:calc(100% + 6px);left:2px;max-width:190px;background:#fff;color:#17203a;font-size:14px;font-weight:800;padding:8px 12px;border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.45);opacity:0;transform:translateY(8px) scale(.85);transform-origin:bottom left;transition:opacity .22s,transform .22s;pointer-events:none;z-index:60;white-space:normal;word-break:break-word}
+.diceSpot.right .chatBubble{left:auto;right:2px;transform-origin:bottom right}
+.chatBubble::after{content:'';position:absolute;top:100%;left:26px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
+.diceSpot.right .chatBubble::after{left:auto;right:26px}
+.chatBubble.show{opacity:1;transform:translateY(0) scale(1)}
+.senderEmote{position:absolute;bottom:calc(100% + 2px);left:16px;font-size:46px;z-index:61;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.45));animation:senderPop 2s ease-out forwards}
+.diceSpot.right .senderEmote{left:auto;right:16px}
+@keyframes senderPop{0%{transform:translateY(10px) scale(.3) rotate(-14deg);opacity:0}14%{transform:translateY(-6px) scale(1.35) rotate(7deg);opacity:1}30%{transform:translateY(-16px) scale(1.1) rotate(-4deg)}70%{transform:translateY(-52px) scale(1.05);opacity:1}100%{transform:translateY(-92px) scale(.95);opacity:0}}
 .diceSpot .dname{margin-top:3px;font-size:13px;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.65);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .diceSpot .arrow{position:absolute;top:-16px;font-size:18px;opacity:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
 .diceSpot.bottomSpot .arrow{top:auto;bottom:-18px}
 .diceSpot.active .arrow{opacity:1;animation:arrowBounce .45s ease-in-out infinite alternate}
 @keyframes arrowBounce{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
-.diceScene{--ds:52px;position:relative;width:var(--ds);height:var(--ds);perspective:calc(var(--ds)*4.2);opacity:.45;transform:scale(.86);filter:grayscale(.5);transition:opacity .3s,transform .3s,filter .3s;flex:none}
+.diceScene{--ds:58px;position:relative;width:var(--ds);height:var(--ds);perspective:calc(var(--ds)*4.2);opacity:.45;transform:scale(.86);filter:grayscale(.5);transition:opacity .3s,transform .3s,filter .3s;flex:none}
 .diceSpot.active .diceScene{opacity:1;transform:scale(1.05);filter:none}
 .diceSpot.mine.active .diceScene{pointer-events:auto;cursor:pointer}
 .cube{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
-.cube.settle{transition:transform .85s cubic-bezier(.16,.84,.3,1.12)}
+.cube.settle{transition:transform .92s cubic-bezier(.14,.82,.24,1.06)}
+.diceSpot.rolling{z-index:40}
+.diceSpot.rolling .diceScene{opacity:1;filter:none;animation:diceJump .92s cubic-bezier(.3,.7,.4,1)}
+@keyframes diceJump{0%{transform:translateY(0) scale(1.05) rotate(0)}18%{transform:translateY(-26px) scale(1.34) rotate(-9deg)}38%{transform:translateY(2px) scale(1.18) rotate(7deg)}55%{transform:translateY(-16px) scale(1.3) rotate(-5deg)}72%{transform:translateY(1px) scale(1.12) rotate(3deg)}86%{transform:translateY(-6px) scale(1.08) rotate(-1deg)}100%{transform:translateY(0) scale(1.05) rotate(0)}}
+.diceSpot.rolling .diceShadow{animation:shadowJump .92s ease-in-out}
+@keyframes shadowJump{0%,100%{transform:scaleX(1);opacity:1}18%,55%{transform:scaleX(.55);opacity:.45}38%,72%{transform:scaleX(1.15);opacity:1}}
+.diceSpot.rolling .chipRow{border-color:#ffc371;box-shadow:0 0 20px 6px rgba(255,211,113,.9)}
 .face{position:absolute;inset:0;border-radius:18%;background:linear-gradient(145deg,#ffffff,#d9dee9);box-shadow:inset 0 0 0 2px rgba(0,0,0,.1),inset 0 -6px 10px rgba(0,0,0,.14),inset 0 5px 8px rgba(255,255,255,.95);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:13%;backface-visibility:hidden}
 .face i{border-radius:50%;background:radial-gradient(circle at 35% 30%,#555,#0a0a12);box-shadow:inset 0 2px 3px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.7);align-self:center;justify-self:center;width:88%;height:88%}
 .face i.off{background:transparent;box-shadow:none}
@@ -236,7 +257,7 @@ input:focus{border-color:#ffc371}
     <button class="btn b-green hidden" id="rematchBtn">🔁 Rematch — Play Again</button>
   </div>
 </div>
-<div id="spotBank" class="hidden"><div class="diceSpot " data-color="red"><div class="arrow">👇</div><div class="chipRow"><div class="avatar"></div><div class="diceScene"><div class="diceShadow"></div><div class="cube"></div></div></div><div class="dname"></div></div><div class="diceSpot " data-color="green"><div class="arrow">👇</div><div class="chipRow"><div class="avatar"></div><div class="diceScene"><div class="diceShadow"></div><div class="cube"></div></div></div><div class="dname"></div></div><div class="diceSpot " data-color="yellow"><div class="arrow">👇</div><div class="chipRow"><div class="avatar"></div><div class="diceScene"><div class="diceShadow"></div><div class="cube"></div></div></div><div class="dname"></div></div><div class="diceSpot " data-color="blue"><div class="arrow">👇</div><div class="chipRow"><div class="avatar"></div><div class="diceScene"><div class="diceShadow"></div><div class="cube"></div></div></div><div class="dname"></div></div></div>
+<div id="spotBank" class="hidden"><div class="diceSpot " data-color="red"><div class="arrow">👇</div><div class="chipRow"><div class="avatar"></div><div class="diceScene"><div class="diceShadow"></div><div class="cube"></div></div></div><div class="dname"></div><div class="chatBubble"></div></div><div class="diceSpot " data-color="green"><div class="arrow">👇</div><div class="chipRow"><div class="avatar"></div><div class="diceScene"><div class="diceShadow"></div><div class="cube"></div></div></div><div class="dname"></div><div class="chatBubble"></div></div><div class="diceSpot " data-color="yellow"><div class="arrow">👇</div><div class="chipRow"><div class="avatar"></div><div class="diceScene"><div class="diceShadow"></div><div class="cube"></div></div></div><div class="dname"></div><div class="chatBubble"></div></div><div class="diceSpot " data-color="blue"><div class="arrow">👇</div><div class="chipRow"><div class="avatar"></div><div class="diceScene"><div class="diceShadow"></div><div class="cube"></div></div></div><div class="dname"></div><div class="chatBubble"></div></div></div>
 <div id="toast"></div>
 
 <script>
@@ -288,7 +309,12 @@ function rollDice3D(color,value){
   const fwd=(cur,target)=>cur+720+(((target-cur)%360)+360)%360;
   st.rx=fwd(st.rx,tx);st.ry=fwd(st.ry,ty);st.value=value;
   cube.classList.add('settle');
+  spot.classList.remove('rolling');void spot.offsetWidth; // restart jump animation
+  spot.classList.add('rolling');
+  void cube.offsetWidth; // force reflow so tumble transition runs
   cube.style.transform=`rotateX(${st.rx}deg) rotateY(${st.ry}deg)`;
+  clearTimeout(spot._rollH);
+  spot._rollH=setTimeout(()=>spot.classList.remove('rolling'),960);
 }
 function updateDiceSpots(){
   const rows={0:$('diceRowTop'),1:$('diceRowBottom')};
@@ -307,7 +333,7 @@ function updateDiceSpots(){
     av.style.background=COLORS[color];
     av.textContent=player?(player.isBot?'🤖':(player.name||'?').trim().charAt(0).toUpperCase()):'';
     spot.querySelector('.dname').textContent=player?(color===myColor?'You':player.name):'';
-    rows[corner.row].appendChild(spot); // left spot first, right spot second
+    if(spot.parentElement!==rows[corner.row])rows[corner.row].appendChild(spot); // only move when row changes; re-inserting kills dice transition
     spot.style.order=corner.col;
   });
 }
@@ -381,9 +407,11 @@ function humanSVG(color,idx){
   <ellipse cx="13.8" cy="38" rx="3.2" ry="1.7" fill="#111827"/><ellipse cx="26.2" cy="38" rx="3.2" ry="1.7" fill="#111827"/>
   <path class="limb armL" d="M14.5 17 L9 24.5" stroke="url(#${gid}s)" stroke-width="4.2" stroke-linecap="round" fill="none"/>
   <path class="limb armR" d="M25.5 17 L31 24.5" stroke="url(#${gid}s)" stroke-width="4.2" stroke-linecap="round" fill="none"/>
-  <rect x="13.5" y="14.5" width="13" height="12" rx="4.5" fill="url(#${gid}t)"/>
+  <rect x="13.5" y="14.5" width="13" height="12" rx="4.5" fill="url(#${gid}t)" stroke="${dark}" stroke-width=".8"/>
+  <path d="M22.5 14.5h1.5a2.5 2.5 0 0 1 2.5 2.5v6.5a2.5 2.5 0 0 1-2.5 2.5h-1.5z" fill="#000" opacity=".18"/>
   <rect x="15.5" y="16" width="4" height="8.5" rx="2" fill="#fff" opacity=".28"/>
-  <circle cx="20" cy="8.5" r="7.2" fill="url(#${gid}s)"/>
+  <circle cx="20" cy="8.5" r="7.2" fill="url(#${gid}s)" stroke="${skinLo}" stroke-width=".7"/>
+  <path d="M24.6 3.4a7.2 7.2 0 0 1 0 10.2 8.6 8.6 0 0 0 0-10.2z" fill="#000" opacity=".13"/>
   <ellipse cx="17.4" cy="5.6" rx="3" ry="1.8" fill="#fff" opacity=".4"/>
   <path d="M12.8 8.2a7.2 7.2 0 0 1 14.4 0l-.4-2.6a7.2 5.4 0 0 0-13.6 0z" fill="${hair}"/>
   <circle cx="17.4" cy="9" r="1.15" fill="#1a120b"/><circle cx="22.6" cy="9" r="1.15" fill="#1a120b"/>
@@ -437,8 +465,12 @@ async function animateMove(ev){
   if(ev.from===-1){displayPos[key]=0;sStep();renderPawns();await wait(300)}
   else{
     el&&el.classList.add('walking');
-    for(let p=ev.from+1;p<=ev.to;p++){displayPos[key]=p;sStep();renderPawns();await wait(210)}
-    el&&el.classList.remove('walking');
+    for(let p=ev.from+1;p<=ev.to;p++){
+      const a=viewPoint(...posOf(ev.color,ev.pawn,p-1)),b=viewPoint(...posOf(ev.color,ev.pawn,p));
+      if(el){el.classList.toggle('walkL',b[1]<a[1]-.01);el.classList.toggle('walkR',b[1]>a[1]+.01)}
+      displayPos[key]=p;sStep();renderPawns();await wait(205);
+    }
+    el&&el.classList.remove('walking','walkL','walkR');
   }
   if(ev.captured&&ev.captured.length){
     // KICK! attacker winds up and kicks, victim flies home in an arc
@@ -673,7 +705,23 @@ function showTease(m){
       boom.style.left=((to[1]+.5)/15*100)+'%';boom.style.top=((to[0]+.5)/15*100)+'%';
       $('fx').appendChild(boom);sCapture();setTimeout(()=>boom.remove(),850);
     },720);
-  }else{
+  }
+  // emoji + chat bubble come from the SENDER's board corner chip
+  const spot=m.color?document.querySelector('.diceSpot[data-color="'+m.color+'"]'):null;
+  if(spot&&spot.classList.contains('shown')){
+    if(m.type==='emote'){
+      const f=document.createElement('div');f.className='senderEmote';f.textContent=m.emote;
+      spot.appendChild(f);setTimeout(()=>f.remove(),2050);
+    }
+    if(m.type==='chat'||m.type==='bomb'){
+      const bub=spot.querySelector('.chatBubble');
+      if(bub){
+        bub.textContent=m.type==='bomb'?'💣 Bomb!':m.text;
+        bub.classList.remove('show');void bub.offsetWidth;bub.classList.add('show');
+        clearTimeout(bub._h);bub._h=setTimeout(()=>bub.classList.remove('show'),3000);
+      }
+    }
+  }else if(m.type!=='bomb'){
     const f=document.createElement('div');f.className='float-emote';
     f.textContent=m.type==='emote'?m.emote:'💬';
     f.style.left=(15+Math.random()*65)+'%';f.style.top='55%';
