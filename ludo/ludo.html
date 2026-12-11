@@ -157,105 +157,190 @@ input:focus{border-color:#ffc371}
 .topbar{display:flex;justify-content:space-between;align-items:center}
 .iconbtn{background:rgba(255,255,255,.13);border:0;color:#fff;border-radius:12px;padding:9px 13px;font-size:16px;cursor:pointer;font-weight:800}
 .rank{font-size:20px;font-weight:900;text-align:center;margin:6px 0}
-</style>
+
+/* ===== Mockup redesign: dark purple premium ===== */
+body{background:radial-gradient(900px 600px at 20% -10%,#4c1d95 0,transparent 60%),radial-gradient(800px 500px at 110% 10%,#312e81 0,transparent 55%),linear-gradient(160deg,#150a33,#1e0f4a 55%,#12082e)}
+.wrap{max-width:980px;padding:14px 14px 40px}
+.panel{background:linear-gradient(165deg,rgba(76,29,149,.55),rgba(30,16,74,.85));border:1.5px solid rgba(167,139,250,.45);border-radius:26px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12);position:relative;overflow:hidden}
+.panel:before{content:'★  ✦   ★';position:absolute;top:10px;right:22px;color:rgba(255,209,102,.35);letter-spacing:26px;font-size:15px;pointer-events:none}
+.logo{font-size:clamp(52px,11vw,84px);font-weight:900;text-align:center;line-height:1;margin:6px 0 0;letter-spacing:1px}
+.logo span:nth-child(1){color:#ff7eb6}.logo span:nth-child(2){color:#ffb84d}.logo span:nth-child(3){color:#4ade80}.logo span:nth-child(4){color:#38bdf8}
+.logo{text-shadow:0 4px 0 rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.5)}
+.crown{font-size:34px;text-align:center;display:block;margin-bottom:-14px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+.tagline{text-align:center;font-weight:700;opacity:.92;margin:6px 0 16px}
+.homeGrid{display:grid;grid-template-columns:104px 1fr;gap:16px}
+.sidebar{display:flex;flex-direction:column;gap:6px;background:rgba(10,6,36,.55);border:1px solid rgba(167,139,250,.3);border-radius:20px;padding:12px 8px;height:fit-content}
+.navbtn{background:none;border:0;color:#e9e4ff;font-weight:700;font-size:13px;padding:11px 4px;border-radius:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.navbtn i{font-style:normal;font-size:21px}
+.navbtn.active{background:linear-gradient(90deg,#7c3aed,#a855f7);color:#fff;box-shadow:0 8px 20px rgba(124,58,237,.5)}
+.modeCards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.modeCard{border:0;border-radius:22px;padding:18px 10px 16px;color:#fff;cursor:pointer;font-size:clamp(16px,3.4vw,22px);font-weight:900;line-height:1.2;box-shadow:0 16px 34px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.35);transition:transform .12s}
+.modeCard:active{transform:scale(.96)}
+.modeCard svg{width:min(110px,24vw);height:auto;display:block;margin:0 auto 10px}
+.mc-blue{background:linear-gradient(165deg,#38bdf8,#2563eb)}.mc-green{background:linear-gradient(165deg,#4ade80,#16a34a)}.mc-purple{background:linear-gradient(165deg,#c084fc,#7c3aed)}
+.profileBar{display:flex;gap:12px;align-items:center;margin:16px 0 4px;background:rgba(10,6,36,.5);border:1px solid rgba(167,139,250,.35);border-radius:18px;padding:12px}
+.profileBar input{flex:1;min-width:0}
+.avatarBig{width:56px;height:56px;border-radius:50%;background:linear-gradient(145deg,#fbbf24,#f472b6);display:flex;align-items:center;justify-content:center;font-size:30px;border:3px solid #fff;flex:none}
+.topIcons{position:absolute;top:14px;right:16px;display:flex;gap:10px;z-index:3}
+.roundBtn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer}
+.screenHead{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.backBtn{width:44px;height:44px;border-radius:14px;border:1px solid rgba(167,139,250,.5);background:rgba(124,58,237,.35);color:#fff;font-size:22px;cursor:pointer;flex:none}
+.screenHead h2{margin:0;font-size:clamp(22px,5vw,30px)}
+.twoCards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bigCard{background:rgba(24,12,64,.72);border:1.5px solid rgba(167,139,250,.45);border-radius:22px;padding:22px 18px;text-align:center}
+.bigCard .ic{font-size:52px}.bigCard h3{font-size:25px;margin:8px 0 4px}.bigCard p{opacity:.85;margin:0 0 14px}
+.btn{border-radius:16px;background:linear-gradient(90deg,#7c3aed,#a855f7);box-shadow:0 10px 24px rgba(124,58,237,.45)}
+.b-green{background:linear-gradient(90deg,#16a34a,#4ade80)}.b-red{background:linear-gradient(90deg,#dc2626,#f87171)}
+.b-wa{background:linear-gradient(90deg,#7c3aed,#a855f7);color:#fff}
+input{background:rgba(8,4,30,.75);border-color:rgba(167,139,250,.4);border-radius:14px}
+.vsWrap{display:flex;align-items:center;justify-content:center;gap:clamp(12px,6vw,70px);padding:22px 0 8px;flex-wrap:wrap}
+.vsPlayer{text-align:center;min-width:130px}
+.vsAvatar{width:clamp(96px,24vw,138px);height:clamp(96px,24vw,138px);border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:clamp(48px,12vw,70px);border:5px solid #38bdf8;background:linear-gradient(160deg,#312e81,#7c3aed);box-shadow:0 0 0 6px rgba(56,189,248,.2),0 18px 36px rgba(0,0,0,.5)}
+.vsName{font-size:23px;font-weight:900;margin-top:10px}.vsSub{opacity:.9;font-weight:700}
+.vsText{font-size:clamp(44px,11vw,72px);font-weight:900;font-style:italic;color:#fbbf24;text-shadow:0 4px 0 #92400e,0 12px 30px rgba(251,191,36,.45)}
+.lobbyBtns{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:12px;margin-top:16px}
+.roomId{margin-left:auto;font-weight:800;background:rgba(8,4,30,.6);padding:9px 13px;border-radius:12px;border:1px solid rgba(167,139,250,.4)}
+.waiting{text-align:center;opacity:.9;font-weight:700}
+.compGrid{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center}
+.robotHero{width:min(280px,52vw);height:auto;display:block;margin:auto}
+.diffCards{display:flex;gap:10px}.diffCards button{flex:1}
+.seg button{border-radius:16px;padding:14px 4px;background:rgba(24,12,64,.8)}
+.seg button.sel{border-color:#c084fc;background:rgba(124,58,237,.5)}
+.readyCard{background:rgba(24,12,64,.72);border:1.5px solid rgba(167,139,250,.45);border-radius:22px;padding:20px;text-align:center}
+#gameScreen .panel{padding:14px}
+#stage{max-width:560px}
+.diceSpot .chipRow{background:linear-gradient(165deg,rgba(49,46,129,.92),rgba(24,12,64,.94));border-color:rgba(167,139,250,.55);border-radius:20px;padding:8px 12px}
+.diceSpot .avatar{width:46px;height:46px}
+.pdots{display:flex;gap:4px;margin-top:2px}.pdots i{width:11px;height:11px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8)}
+#gamePlayers{display:none}
+#turnInfo{font-size:18px}
+.chip{background:rgba(124,58,237,.35);border-color:rgba(167,139,250,.5)}
+.statGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
+.statBox{background:rgba(24,12,64,.75);border:1px solid rgba(167,139,250,.4);border-radius:18px;padding:18px 6px}
+.statBox b{font-size:32px;display:block}
+@media(max-width:640px){.homeGrid{grid-template-columns:66px 1fr;gap:10px}.navbtn{font-size:10px;padding:9px 2px}.navbtn i{font-size:18px}.twoCards{grid-template-columns:1fr}.compGrid{grid-template-columns:1fr}.lobbyBtns{grid-template-columns:1fr}.modeCards{gap:9px}.panel{padding:14px}.profileBar{flex-wrap:wrap}}
+.diceSpot[data-color="red"] .pdots i{background:#ff5f6d}.diceSpot[data-color="green"] .pdots i{background:#2fbf71}.diceSpot[data-color="yellow"] .pdots i{background:#f7b731}.diceSpot[data-color="blue"] .pdots i{background:#3b82f6}</style>
 </head>
 <body>
 <canvas id="confetti"></canvas>
 <div class="wrap">
-  <div class="topbar">
-    <button class="iconbtn" id="soundBtn">🔊 Sound</button>
-    <button class="iconbtn hidden" id="leaveBtn">🚪 Leave</button>
-  </div>
-  <h1>🎲 Ludo <span class="h">Humans</span></h1>
-  <p class="sub">No tokens — <b>humans</b> will run! Create a room and play with friends 🏃💣</p>
 
-  <!-- HOME -->
-  <div id="homeScreen">
-    <div class="card">
-      <label>Your name</label>
-      <input id="nameInput" maxlength="16" placeholder="Example: Visesh">
-      <label>Choose your color</label>
-      <div class="colors" id="colorPick">
-        <div class="cdot sel" data-c="red" style="background:#ff5f6d">🧑</div>
-        <div class="cdot" data-c="green" style="background:#2fbf71">🧑</div>
-        <div class="cdot" data-c="yellow" style="background:#f7b731">🧑</div>
-        <div class="cdot" data-c="blue" style="background:#3b82f6">🧑</div>
+<!-- HOME -->
+<div id="homeScreen" class="panel">
+  <div class="topIcons"><button class="roundBtn" id="homeSettingsBtn" title="Settings">⚙️</button><button class="roundBtn" id="homeAvatarBtn" title="Profile">🧑</button></div>
+  <div class="homeGrid">
+    <nav class="sidebar">
+      <button class="navbtn active" data-nav="home"><i>🏠</i>Home</button>
+      <button class="navbtn" data-nav="stats"><i>📊</i>Stats</button>
+      <button class="navbtn" data-nav="achievements"><i>🏆</i>Achievements</button>
+      <button class="navbtn" data-nav="settings"><i>⚙️</i>Settings</button>
+      <button class="navbtn" data-nav="exit"><i>⏻</i>Exit</button>
+    </nav>
+    <main>
+      <span class="crown">👑</span>
+      <div class="logo">🎲 <span>L</span><span>u</span><span>d</span><span>o</span> 🎲</div>
+      <p class="tagline">Play • Connect • Enjoy</p>
+      <div id="homeMain">
+        <div class="modeCards">
+          <button class="modeCard mc-blue" id="goComputerBtn"><svg viewBox="0 0 200 190" aria-label="Robot mascot"><ellipse cx="100" cy="172" rx="62" ry="13" fill="rgba(0,0,0,.35)"/><path d="M62 38 L74 14 L92 32 L104 10 L116 32 L132 15 L140 40 Z" fill="#fbbf24" stroke="#b45309" stroke-width="3"/><rect x="42" y="52" width="116" height="82" rx="38" fill="#f8fafc"/><rect x="42" y="52" width="116" height="82" rx="38" fill="none" stroke="#7c3aed" stroke-width="5"/><rect x="58" y="66" width="84" height="52" rx="25" fill="#111827"/><path d="M72 92 q10 -13 20 0 M108 92 q10 -13 20 0" stroke="#22d3ee" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M88 108 q12 9 24 0" stroke="#22d3ee" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="24" y="78" width="20" height="42" rx="10" fill="#7c3aed"/><rect x="156" y="78" width="20" height="42" rx="10" fill="#7c3aed"/><path d="M62 132 q38 22 76 0 l8 34 q-46 16 -92 0 Z" fill="#e2e8f0" stroke="#7c3aed" stroke-width="4"/><rect x="126" y="116" width="48" height="48" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="3" transform="rotate(10 150 140)"/><circle cx="140" cy="132" r="5" fill="#111827"/><circle cx="160" cy="140" r="5" fill="#111827"/><circle cx="146" cy="154" r="5" fill="#dc2626"/></svg>Play with<br>Computer</button>
+          <button class="modeCard mc-green" id="goFriendsBtn"><svg viewBox="0 0 200 150"><circle cx="68" cy="58" r="34" fill="#f2c79b"/><path d="M34 54 q4-38 36-36 q30 2 32 34 q-18-18-34-16 q-20 2-34 18" fill="#3f2a1d"/><circle cx="56" cy="60" r="4" fill="#111"/><circle cx="80" cy="60" r="4" fill="#111"/><path d="M58 76 q10 8 20 0" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M28 142 q8-44 40-44 q32 0 40 44Z" fill="#0ea5e9"/><circle cx="136" cy="62" r="32" fill="#f7d0ae"/><path d="M102 66 q-4-48 34-48 q40 0 34 52 l-12 34 q-4-34-22-36 q-20 2-24 36Z" fill="#5b341f"/><circle cx="124" cy="64" r="4" fill="#111"/><circle cx="148" cy="64" r="4" fill="#111"/><path d="M126 80 q10 8 20 0" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="112" cy="76" r="6" fill="#fda4af" opacity=".7"/><circle cx="160" cy="76" r="6" fill="#fda4af" opacity=".7"/><path d="M98 142 q8-40 38-40 q30 0 38 40Z" fill="#f9a8d4"/></svg>Play with<br>Friends</button>
+          <button class="modeCard mc-purple" id="goJoinBtn"><svg viewBox="0 0 200 150"><circle cx="100" cy="48" r="27" fill="#e9e4ff"/><path d="M58 138 q6-52 42-52 q36 0 42 52Z" fill="#e9e4ff"/><circle cx="42" cy="66" r="21" fill="#c4b5fd"/><path d="M8 138 q5-42 34-42 q27 0 32 42Z" fill="#c4b5fd"/><circle cx="158" cy="66" r="21" fill="#c4b5fd"/><path d="M126 138 q5-42 32-42 q29 0 34 42Z" fill="#c4b5fd"/></svg>Join<br>Room</button>
+        </div>
+        <div class="profileBar">
+          <div class="avatarBig">🧑</div>
+          <input id="nameInput" maxlength="16" placeholder="Your name — Example: Visesh">
+          <div class="colors" id="colorPick" style="flex:none">
+            <div class="cdot sel" data-c="red" style="background:#ff5f6d;width:42px">🧑</div>
+            <div class="cdot" data-c="green" style="background:#2fbf71;width:42px">🧑</div>
+            <div class="cdot" data-c="yellow" style="background:#f7b731;width:42px">🧑</div>
+            <div class="cdot" data-c="blue" style="background:#3b82f6;width:42px">🧑</div>
+          </div>
+        </div>
       </div>
-      <button class="btn b-green" id="createBtn">🏠 Create Room</button>
-    </div>
-    <div class="card">
-      <div style="font-size:19px;font-weight:900;text-align:center">🤖 Computer Battle</div>
-      <label>How many computer players?</label>
-      <div class="seg" id="botCountPick">
-        <button data-bots="1">1 Computer</button>
-        <button data-bots="2" class="sel">2 Computer</button>
-        <button data-bots="3">3 Computer</button>
-      </div>
-      <label>Computer difficulty</label>
-      <div class="seg" id="difficultyPick">
-        <button data-diff="easy">😊 Easy</button>
-        <button data-diff="normal" class="sel">🔥 Normal</button>
-        <button data-diff="hard">⚡ Hard</button>
-      </div>
-      <button class="btn b-computer" id="soloBtn">🤖 Play vs Computer</button>
-      <p class="solo-note">No code needed — tap and the game starts instantly!</p>
-    </div>
-    <div class="card">
-      <label>Friend's room code</label>
-      <input id="codeInput" maxlength="6" placeholder="ABC123" style="text-transform:uppercase;letter-spacing:4px;text-align:center;font-weight:900">
-      <button class="btn b-orange" id="joinBtn">🚀 Join Room</button>
-    </div>
-    <div class="card" style="font-size:14px;line-height:1.65">
-      <b>How to play</b><br>
-      🤖 Playing alone? Tap <b>Play vs Computer</b> for an instant battle<br>
-      1️⃣ Create a room and send the code to friends on WhatsApp<br>
-      2️⃣ 2–4 friends join, the host taps <b>Start Game</b><br>
-      3️⃣ Roll the dice and tap a glowing human<br>
-      4️⃣ Land on an opponent = 💥 <b>bomb blast, send them home!</b><br>
-      ⭐ Nobody can capture you on a safe cell. Roll a 6 for an extra turn!
-    </div>
-  </div>
-
-  <!-- LOBBY -->
-  <div id="lobbyScreen" class="hidden">
-    <div class="card">
-      <div style="text-align:center;opacity:.85">Room Code — send it to your friends</div>
-      <div class="code-big" id="roomCode">------</div>
-      <button class="btn b-wa" id="shareBtn">💬 Send to friends on WhatsApp</button>
-      <button class="btn b-ghost" id="copyBtn">📋 Copy Link</button>
-      <div class="plist" id="lobbyPlayers"></div>
-      <button class="btn b-ghost" id="botBtn">🤖 Add Bot (computer player)</button>
-      <button class="btn b-green" id="startBtn">▶️ Start Game</button>
-      <p id="lobbyHint" style="text-align:center;opacity:.85;font-size:14px"></p>
-    </div>
-  </div>
-
-  <!-- GAME -->
-  <div id="gameScreen" class="hidden">
-    <div class="plist" id="gamePlayers"></div>
-    <div id="turnInfo"></div>
-    <div id="stage">
-      <div class="diceRow top" id="diceRowTop"></div>
-      <div id="boardWrap">
-        <div id="board"></div>
-        <div id="pawns"></div>
-        <div id="fx"></div>
-      </div>
-      <div class="diceRow bottom" id="diceRowBottom"></div>
-    </div>
-    <div id="log"></div>
-    <div id="controls">
-      <button class="btn b-orange" id="rollBtn" style="margin:0">🎲 Roll Dice</button>
-    </div>
-    <div class="bar" id="emoteBar"></div>
-    <div class="bar" id="chatBar"></div>
-    <div class="card" style="padding:12px">
-      <div id="chatLog"></div>
-    </div>
-    <button class="btn b-green hidden" id="rematchBtn">🔁 Rematch — Play Again</button>
+      <div id="statsPanel" class="hidden"><h2>📊 Stats</h2><div class="statGrid">
+        <div class="statBox"><b id="statGames">0</b>Games</div><div class="statBox"><b id="statWins">0</b>Wins</div><div class="statBox"><b id="statRate">0%</b>Win Rate</div></div></div>
+      <div id="achievePanel" class="hidden"><h2>🏆 Achievements</h2><div id="achieveList"></div></div>
+      <div id="settingsPanel" class="hidden"><h2>⚙️ Settings</h2>
+        <button class="btn" id="soundToggleBtn">🔊 Sound: On</button>
+        <p style="opacity:.85">Sound, dice and game effects are controlled here.</p></div>
+    </main>
   </div>
 </div>
-<div id="spotBank" class="hidden"><div class="diceSpot " data-color="red"><div class="arrow">👇</div><div class="chipRow"><div class="avatar"></div><div class="diceScene"><div class="diceShadow"></div><div class="cube"></div></div></div><div class="dname"></div><div class="chatBubble"></div></div><div class="diceSpot " data-color="green"><div class="arrow">👇</div><div class="chipRow"><div class="avatar"></div><div class="diceScene"><div class="diceShadow"></div><div class="cube"></div></div></div><div class="dname"></div><div class="chatBubble"></div></div><div class="diceSpot " data-color="yellow"><div class="arrow">👇</div><div class="chipRow"><div class="avatar"></div><div class="diceScene"><div class="diceShadow"></div><div class="cube"></div></div></div><div class="dname"></div><div class="chatBubble"></div></div><div class="diceSpot " data-color="blue"><div class="arrow">👇</div><div class="chipRow"><div class="avatar"></div><div class="diceScene"><div class="diceShadow"></div><div class="cube"></div></div></div><div class="dname"></div><div class="chatBubble"></div></div></div>
+
+<!-- MULTIPLAYER -->
+<div id="multiScreen" class="panel hidden">
+  <div class="screenHead"><button class="backBtn" data-back="homeScreen">←</button><h2>Multiplayer</h2></div>
+  <div class="twoCards">
+    <div class="bigCard"><div class="ic">👑</div><h3>Create Room</h3><p>Start a new room and invite your friend</p>
+      <input id="roomNameInput" maxlength="24" placeholder="Room Name (Optional)">
+      <button class="btn" id="createBtn">👑 Create Room</button></div>
+    <div class="bigCard"><div class="ic">🔍</div><h3>Join Room</h3><p>Enter room ID to join</p>
+      <input id="codeInput" maxlength="6" placeholder="Room ID" style="text-transform:uppercase;letter-spacing:4px;text-align:center;font-weight:900">
+      <button class="btn" id="joinBtn">Join Room &nbsp;›</button></div>
+  </div>
+</div>
+
+<!-- PLAY WITH COMPUTER -->
+<div id="computerScreen" class="panel hidden">
+  <div class="screenHead"><button class="backBtn" data-back="homeScreen">←</button><h2>Play with Computer</h2></div>
+  <div class="compGrid">
+    <div><label style="font-size:17px;font-weight:800;opacity:1">Choose Difficulty:</label>
+      <div class="seg diffCards" id="difficultyPick">
+        <button data-diff="easy">😊<br>Easy</button>
+        <button data-diff="normal" class="sel">🙂<br>Medium</button>
+        <button data-diff="hard">😎<br>Hard</button>
+      </div>
+      <label style="font-size:16px;font-weight:800;opacity:1;margin-top:18px">Computer players:</label>
+      <div class="seg" id="botCountPick">
+        <button data-bots="1">1</button><button data-bots="2" class="sel">2</button><button data-bots="3">3</button>
+      </div>
+    </div>
+    <div class="robotHero"><svg viewBox="0 0 200 190" aria-label="Robot mascot"><ellipse cx="100" cy="172" rx="62" ry="13" fill="rgba(0,0,0,.35)"/><path d="M62 38 L74 14 L92 32 L104 10 L116 32 L132 15 L140 40 Z" fill="#fbbf24" stroke="#b45309" stroke-width="3"/><rect x="42" y="52" width="116" height="82" rx="38" fill="#f8fafc"/><rect x="42" y="52" width="116" height="82" rx="38" fill="none" stroke="#7c3aed" stroke-width="5"/><rect x="58" y="66" width="84" height="52" rx="25" fill="#111827"/><path d="M72 92 q10 -13 20 0 M108 92 q10 -13 20 0" stroke="#22d3ee" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M88 108 q12 9 24 0" stroke="#22d3ee" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="24" y="78" width="20" height="42" rx="10" fill="#7c3aed"/><rect x="156" y="78" width="20" height="42" rx="10" fill="#7c3aed"/><path d="M62 132 q38 22 76 0 l8 34 q-46 16 -92 0 Z" fill="#e2e8f0" stroke="#7c3aed" stroke-width="4"/><rect x="126" y="116" width="48" height="48" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="3" transform="rotate(10 150 140)"/><circle cx="140" cy="132" r="5" fill="#111827"/><circle cx="160" cy="140" r="5" fill="#111827"/><circle cx="146" cy="154" r="5" fill="#dc2626"/></svg></div>
+    <div class="readyCard"><h3 style="font-size:26px;margin:4px 0">Ready to Play?</h3>
+      <p>Beat the computer and become the Ludo Champion!</p>
+      <button class="btn" id="soloBtn">▶&nbsp; Start Game</button></div>
+  </div>
+</div>
+
+<!-- LOBBY -->
+<div id="lobbyScreen" class="panel hidden">
+  <div class="screenHead"><button class="backBtn" id="lobbyBackBtn">←</button><h2>Room Lobby</h2>
+    <span class="roomId">Room ID: <span id="roomCode">------</span> <button class="roundBtn" id="copyBtn" style="width:34px;height:34px;font-size:15px" title="Copy link">📋</button></span></div>
+  <div id="lobbyPlayers"></div>
+  <p class="waiting" id="lobbyHint"></p>
+  <div class="lobbyBtns">
+    <button class="btn b-red" id="leaveBtn">🚪 Leave Room</button>
+    <button class="btn" id="shareBtn">👥 Invite Friend</button>
+    <button class="btn" id="startBtn">▶ Start Game</button>
+  </div>
+  <button class="btn b-ghost" id="botBtn">🤖 Add Bot (computer player)</button>
+</div>
+
+<!-- GAME -->
+<div id="gameScreen" class="panel hidden">
+  <div class="screenHead" style="margin-bottom:4px">
+    <button class="backBtn" id="gameMenuBtn">☰</button><h2>Ludo</h2>
+    <span style="margin-left:auto;display:flex;gap:10px">
+      <button class="roundBtn" id="soundBtn" title="Sound">🔊</button>
+      <button class="roundBtn" id="fullBtn" title="Fullscreen">⛶</button>
+    </span>
+  </div>
+  <div class="plist" id="gamePlayers"></div>
+  <div id="turnInfo"></div>
+  <div id="stage">
+    <div class="diceRow top" id="diceRowTop"></div>
+    <div id="boardWrap"><div id="board"></div><div id="pawns"></div><div id="fx"></div></div>
+    <div class="diceRow bottom" id="diceRowBottom"></div>
+  </div>
+  <div id="log"></div>
+  <div id="controls"><button class="btn b-orange" id="rollBtn" style="margin:0">🎲 Roll Dice</button></div>
+  <div class="bar" id="emoteBar"></div>
+  <div class="bar" id="chatBar"></div>
+  <div class="card" style="padding:12px;background:rgba(24,12,64,.7)"><div id="chatLog"></div></div>
+  <button class="btn b-green hidden" id="rematchBtn">🔁 Rematch — Play Again</button>
+</div>
+</div>
+<div id="spotBank" class="hidden"><div class="diceSpot " data-color="red"><div class="arrow">👇</div><div class="chipRow"><div class="avatar"></div><div class="diceScene"><div class="diceShadow"></div><div class="cube"></div></div></div><div class="pdots"><i></i><i></i><i></i><i></i></div><div class="dname"></div><div class="chatBubble"></div></div><div class="diceSpot " data-color="green"><div class="arrow">👇</div><div class="chipRow"><div class="avatar"></div><div class="diceScene"><div class="diceShadow"></div><div class="cube"></div></div></div><div class="pdots"><i></i><i></i><i></i><i></i></div><div class="dname"></div><div class="chatBubble"></div></div><div class="diceSpot " data-color="yellow"><div class="arrow">👇</div><div class="chipRow"><div class="avatar"></div><div class="diceScene"><div class="diceShadow"></div><div class="cube"></div></div></div><div class="pdots"><i></i><i></i><i></i><i></i></div><div class="dname"></div><div class="chatBubble"></div></div><div class="diceSpot " data-color="blue"><div class="arrow">👇</div><div class="chipRow"><div class="avatar"></div><div class="diceScene"><div class="diceShadow"></div><div class="cube"></div></div></div><div class="pdots"><i></i><i></i><i></i><i></i></div><div class="dname"></div><div class="chatBubble"></div></div></div>
 <div id="toast"></div>
 
 <script>
@@ -428,7 +513,7 @@ const sCapture=()=>{beep(150,.5,'sawtooth',.25);beep(80,.6,'square',.2,.05);beep
 const sWin=()=>{[523,659,784,1046].forEach((f,i)=>beep(f,.35,'triangle',.18,i*.16))};
 const sEmote=()=>beep(880,.15,'triangle',.12);
 document.addEventListener('pointerdown',()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();loadDiceBufs()}catch(e){}},{once:true});
-$('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊 Sound':'🔇 Mute'};
+$('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊':'🔇';const st2=$('soundToggleBtn');if(st2)st2.textContent=soundOn?'🔊 Sound: On':'🔇 Sound: Off'};
 
 // ---------- board ----------
 function buildBoard(){
@@ -606,8 +691,7 @@ $('nameInput').value=localStorage.getItem('ludoName')||'';
 const urlCode=new URLSearchParams(location.search).get('room');
 if(urlCode)$('codeInput').value=urlCode.toUpperCase();
 
-function show(id){['homeScreen','lobbyScreen','gameScreen'].forEach(s=>$(s).classList.toggle('hidden',s!==id));
-  $('leaveBtn').classList.toggle('hidden',id==='homeScreen')}
+function show(id){['homeScreen','multiScreen','computerScreen','lobbyScreen','gameScreen'].forEach(s=>$(s).classList.toggle('hidden',s!==id));window.scrollTo(0,0)}
 function playerRows(el){
   const html=room.players.map(p=>{
     const gp=room.game?room.game.players.find(g=>g.color===p.color):null;
@@ -620,6 +704,18 @@ function playerRows(el){
   }).join('');
   if(el._html!==html){el._html=html;el.innerHTML=html}
 }
+
+function renderLobby(){
+  const ps=room.players;
+  const card=p=>`<div class="vsPlayer"><div class="vsAvatar" style="border-color:${COLORS[p.color]}">${p.isBot?'🤖':'🧑'}</div>
+    <div class="vsName">${escapeHtml(p.name)}</div>
+    <div class="vsSub">${p.id===room.hostId?'👑 Host':(p.connected||p.isBot)?'<span style="color:#4ade80">●</span> Ready':'📴 Offline'}</div></div>`;
+  let html;
+  if(ps.length===2)html=`<div class="vsWrap">${card(ps[0])}<div class="vsText">VS</div>${card(ps[1])}</div>`;
+  else if(ps.length===1)html=`<div class="vsWrap">${card(ps[0])}<div class="vsText">VS</div><div class="vsPlayer"><div class="vsAvatar" style="border-color:#a78bfa;opacity:.65">❓</div><div class="vsName">Waiting…</div><div class="vsSub">Invite a friend</div></div></div>`;
+  else html=`<div class="vsWrap">${ps.map(card).join('')}</div>`;
+  const el=$('lobbyPlayers');if(el._html!==html){el._html=html;el.innerHTML=html}
+}
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function render(event){
@@ -628,7 +724,7 @@ function render(event){
   if(!room.started){
     show('lobbyScreen');
     $('roomCode').textContent=room.code;
-    playerRows($('lobbyPlayers'));
+    renderLobby();
     const isHost=room.hostId===myId;
     $('startBtn').disabled=!isHost||room.players.length<2;
     $('botBtn').disabled=!isHost||room.players.length>=4;
@@ -649,6 +745,10 @@ function render(event){
   const myTurn=g.turnColor===myColor&&!g.over;
   $('rollBtn').disabled=!myTurn||g.phase!=='roll'||animating;
   $('rollBtn').textContent=g.over?'🏁 Game Over':myTurn?(g.phase==='roll'?'🎲 Roll Dice':'👆 Tap a glowing human'):'⏳ Opponent turn…';
+  if(g.over&&window._statRoom!==room.code+'_'+(g.winner||'')){window._statRoom=room.code+'_'+(g.winner||'');
+    const st=JSON.parse(localStorage.getItem('ludoStats')||'{"games":0,"wins":0}');st.games++;
+    const me=g.players.find(x=>x.color===myColor);if(me&&me.rank===1)st.wins++;
+    localStorage.setItem('ludoStats',JSON.stringify(st));}
   const turnPlayer=room.players.find(p=>p.color===g.turnColor);
   $('turnInfo').innerHTML=g.over?'🏆 Game over!':myTurn?'🟢 <span style="color:#ffc371">Your turn!</span>':turnPlayer&&turnPlayer.isBot?`🤖 ${escapeHtml(turnPlayer.name)} is thinking…`:`⏳ ${escapeHtml(turnPlayer?turnPlayer.name:'')} 's turn (${CNAMES[g.turnColor]})`;
   $('rematchBtn').textContent=room.solo?'🤖 Rematch vs Computer':'🔁 Rematch — Play Again';
@@ -803,6 +903,38 @@ function showTease(m){
     $('fx').appendChild(f);setTimeout(()=>f.remove(),1850);
   }
 }
+
+
+// ---------- mockup navigation ----------
+function homePanel(which){
+  $('homeMain').classList.toggle('hidden',which!=='home');
+  $('statsPanel').classList.toggle('hidden',which!=='stats');
+  $('achievePanel').classList.toggle('hidden',which!=='achievements');
+  $('settingsPanel').classList.toggle('hidden',which!=='settings');
+  document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===which));
+  if(which==='stats'||which==='achievements'){
+    const st=JSON.parse(localStorage.getItem('ludoStats')||'{"games":0,"wins":0}');
+    $('statGames').textContent=st.games;$('statWins').textContent=st.wins;
+    $('statRate').textContent=(st.games?Math.round(st.wins/st.games*100):0)+'%';
+    const ach=[['🎮 First Game',st.games>=1],['🏆 First Win',st.wins>=1],['🔥 5 Games',st.games>=5],['👑 5 Wins',st.wins>=5],['💎 10 Wins',st.wins>=10]];
+    $('achieveList').innerHTML=ach.map(a=>`<div class="prow" style="opacity:${a[1]?1:.45}"><span>${a[0]}</span><span class="badge">${a[1]?'Unlocked ✓':'Locked'}</span></div>`).join('');
+  }
+}
+document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{
+  if(b.dataset.nav==='exit'){if(confirm('Exit to home?')){show('homeScreen');homePanel('home')}return}
+  homePanel(b.dataset.nav);
+});
+$('goComputerBtn').onclick=()=>show('computerScreen');
+$('goFriendsBtn').onclick=()=>show('multiScreen');
+$('goJoinBtn').onclick=()=>{show('multiScreen');setTimeout(()=>$('codeInput').focus(),80)};
+$('homeSettingsBtn').onclick=()=>homePanel('settings');
+$('homeAvatarBtn').onclick=()=>{homePanel('home');$('nameInput').focus()};
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>show(b.dataset.back));
+$('soundToggleBtn').onclick=()=>$('soundBtn').click();
+$('fullBtn').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+$('gameMenuBtn').onclick=()=>{if(confirm('Leave the game and go home?'))$('leaveBtn').click()};
+$('lobbyBackBtn').onclick=()=>$('leaveBtn').click();
+if(urlCode)show('multiScreen');
 
 buildBoard();builtK=viewK();
 buildDice();
