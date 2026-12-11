@@ -1031,10 +1031,117 @@ function sDice(){
   }catch(e){}
 }
 function sDiceOwn(){lastOwnDiceSound=Date.now();sDice()}
-const sStep=()=>beep(600,.06,'sine',.06);
-const sCapture=()=>{beep(150,.5,'sawtooth',.25);beep(80,.6,'square',.2,.05);beep(900,.3,'sawtooth',.12,.1)};
-const sWin=()=>{[523,659,784,1046].forEach((f,i)=>beep(f,.35,'triangle',.18,i*.16))};
-const sEmote=()=>beep(880,.15,'triangle',.12);
+// ---------- MEME sound effects (100% original WebAudio synth, no ripped clips) ----------
+// Meme feel recreated from scratch: deep boom, bonk, fall whistle, sad wah-wah,
+// air-horn blast, boing, tiptoe pops, fanfare + cheer. No copyrighted recordings.
+let masterOut=null;
+function acOut(){
+  AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  if(AC.state==='suspended')AC.resume();
+  if(!masterOut){
+    const comp=AC.createDynamicsCompressor();
+    comp.threshold.value=-18;comp.ratio.value=6;comp.attack.value=.003;comp.release.value=.18;
+    const g=AC.createGain();g.gain.value=.9;
+    g.connect(comp).connect(AC.destination);masterOut=g;
+  }
+  return masterOut;
+}
+function mTone(f0,f1,dur,type,vol,when=0){
+  if(!soundOn)return;
+  try{
+    const out=acOut(),t=AC.currentTime+when;
+    const o=AC.createOscillator(),g=AC.createGain();
+    o.type=type;o.frequency.setValueAtTime(Math.max(20,f0),t);
+    if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(vol,t+.012);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g).connect(out);o.start(t);o.stop(t+dur+.03);
+  }catch(e){}
+}
+function mNoise(dur,vol,when=0,fType='lowpass',f0=800,f1=null){
+  if(!soundOn)return;
+  try{
+    const out=acOut(),t=AC.currentTime+when;
+    if(!noiseBuf){
+      noiseBuf=AC.createBuffer(1,AC.sampleRate*.3,AC.sampleRate);
+      const d=noiseBuf.getChannelData(0);
+      for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,.4);
+    }
+    const src=AC.createBufferSource();src.buffer=noiseBuf;src.loop=true;
+    const f=AC.createBiquadFilter();f.type=fType;f.frequency.setValueAtTime(f0,t);
+    if(f1)f.frequency.exponentialRampToValueAtTime(f1,t+dur);
+    const g=AC.createGain();
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(vol,t+.015);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    src.connect(f).connect(g).connect(out);src.start(t,Math.random()*.15);src.stop(t+dur+.03);
+  }catch(e){}
+}
+// walk: cartoon tiptoe pops, alternate pitch, rate-limited, low volume
+let lastStepSnd=0,stepFlip=false;
+const sStep=()=>{
+  const now=Date.now();if(now-lastStepSnd<130)return;lastStepSnd=now;
+  stepFlip=!stepFlip;
+  mTone(stepFlip?520:430,stepFlip?880:720,.09,'sine',.07);
+};
+// entry from base: pop + boing
+const sEntry=()=>{
+  mTone(300,900,.12,'sine',.22);
+  mTone(180,520,.28,'triangle',.2,.07);
+  mTone(520,260,.22,'triangle',.14,.3);
+};
+// kick whoosh (wind-up)
+const sWhoosh=()=>{mNoise(.24,.16,0,'bandpass',500,2600)};
+// kick impact: deep meme BOOM + bonk
+const sCapture=()=>{
+  mTone(160,38,.55,'sine',.85);           // deep boom body
+  mNoise(.4,.5,0,'lowpass',500,90);       // boom rumble
+  mTone(420,140,.16,'square',.18,.01);    // bonk
+  mTone(1250,900,.1,'triangle',.1,.02);   // bonk ring
+};
+// captured victim flies home: cartoon fall whistle down
+const sFly=()=>{mTone(1500,300,.75,'sine',.13,.05)};
+// landing at home: thud + sad wah-wah (two descending wahs)
+const sLandSad=()=>{
+  mTone(140,55,.22,'sine',.5);mNoise(.18,.3,0,'lowpass',400,100);
+  [0,.3].forEach((w,i)=>{
+    const f=i?330:392;
+    mTone(f,f*.82,.26,'sawtooth',.07,.14+w);
+    mTone(f/2,f*.41,.26,'triangle',.09,.14+w);
+  });
+};
+// six rolled: synth air-horn blast (detuned saws + noise breath), short
+let lastHorn=0;
+const sSix=()=>{
+  const now=Date.now();if(now-lastHorn<1200)return;lastHorn=now;
+  [466,494,587].forEach(f=>mTone(f,f*.985,.5,'sawtooth',.09,.62));
+  mNoise(.5,.05,.62,'bandpass',1200,900);
+  mTone(932,920,.34,'square',.035,.62);
+};
+// three sixes / no move: sad wah
+const sSad=()=>{[392,370,349,311].forEach((f,i)=>mTone(f,f*.9,.24,'sawtooth',.06,i*.2))};
+// pawn reaches home: happy pop arpeggio
+const sHome=()=>{[659,784,988,1319].forEach((f,i)=>mTone(f,f,.16,'triangle',.14,i*.07));mNoise(.12,.08,0,'highpass',3000)};
+// win: fanfare + crowd cheer (filtered noise swell) + confetti pops
+let lastWinSnd=0;
+const sWin=()=>{
+  const now=Date.now();if(now-lastWinSnd<2500)return;lastWinSnd=now;
+  [523,659,784,1046,784,1046].forEach((f,i)=>{
+    mTone(f,f,.34,'sawtooth',.07,i*.15);
+    mTone(f/2,f/2,.34,'triangle',.11,i*.15);
+  });
+  mNoise(1.4,.14,.1,'bandpass',900,1400);       // cheer swell
+  [0,.18,.36,.55].forEach(w=>mNoise(.06,.16,w,'highpass',2500)); // confetti pops
+};
+// bomb: cartoon falling whistle while flying, blast on impact
+const sBombFly=()=>{mTone(1800,500,.68,'sine',.09)};
+const sBombBlast=()=>{
+  mTone(130,32,.7,'sine',.9);mNoise(.6,.55,0,'lowpass',700,70);
+  mTone(300,90,.2,'square',.15,.01);
+};
+// emote/chat: cute pop, random pitch
+const sEmote=()=>{const f=700+Math.random()*500;mTone(f,f*1.6,.11,'sine',.13)};
 document.addEventListener('pointerdown',()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();loadDiceBufs()}catch(e){}},{once:true});
 $('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊':'🔇';const st2=$('soundToggleBtn');if(st2)st2.textContent=soundOn?'🔊 Sound: On':'🔇 Sound: Off'};
 
@@ -1141,7 +1248,7 @@ async function animateMove(ev){
   animating=true;renderPawns();
   const key=ev.color+'-'+ev.pawn;
   const el=pawnEls[key];
-  if(ev.from===-1){displayPos[key]=0;sStep();renderPawns();L3D.setMode(key,'celebrate');await wait(300);L3D.setMode(key,'idle')}
+  if(ev.from===-1){displayPos[key]=0;sEntry();renderPawns();L3D.setMode(key,'celebrate');await wait(300);L3D.setMode(key,'idle')}
   else{
     el&&el.classList.add('walking');L3D.setMode(key,'walk');
     for(let p=ev.from+1;p<=ev.to;p++){
@@ -1154,25 +1261,25 @@ async function animateMove(ev){
   if(ev.captured&&ev.captured.length){
     // KICK! attacker winds up and kicks, victim flies home in an arc
     if(el)el.classList.add('kicking');L3D.setMode(key,'kick');
-    beep(220,.18,'square',.1); // whoosh
+    sWhoosh(); // meme whoosh
     await wait(260);
     boomAt(ev.color,ev.to);sCapture();confetti(40); // impact
     await wait(180);
     if(el)el.classList.remove('kicking');
     ev.captured.forEach(cp=>{
       const ck=cp.color+'-'+cp.pawn,cel=pawnEls[ck];
-      if(cel)cel.classList.add('flyhome');L3D.fly(ck);
+      if(cel)cel.classList.add('flyhome');L3D.fly(ck);sFly();
       displayPos[ck]=-1;renderPawns();
       setTimeout(()=>{
         if(!cel)return;
         cel.classList.remove('flyhome');cel.classList.add('landed');
-        dustAt(cp.color,cp.pawn);beep(180,.16,'sine',.14);
+        dustAt(cp.color,cp.pawn);sLandSad();
         setTimeout(()=>cel.classList.remove('landed'),480);
       },960);
     });
     await wait(1150);
   }
-  if(ev.pawnFinished){confetti(50);sEmote();L3D.setMode(key,'celebrate')}
+  if(ev.pawnFinished){confetti(50);sHome();L3D.setMode(key,'celebrate')}
   if(ev.playerFinished){confetti(160);sWin();[0,1,2,3].forEach(i=>L3D.setMode(ev.color+'-'+i,'celebrate'))}
   animating=false;renderPawns();
 }
@@ -1298,6 +1405,8 @@ function render(event){
   if(event&&event.dice&&(event.type==='rolled'||event.type==='no_move'||event.type==='three_sixes')){
     rollDice3D(event.color||g.turnColor,event.dice);
     if(!(event.color===myColor&&Date.now()-lastOwnDiceSound<1500))sDice();
+    if(event.type==='rolled'&&event.dice===6)sSix();
+    else if(event.type==='three_sixes')sSad();
   }
   const myTurn=g.turnColor===myColor&&!g.over;
   if(g.over&&window._statRoom!==room.code+'_'+(g.winner||'')){window._statRoom=room.code+'_'+(g.winner||'');
@@ -1417,7 +1526,7 @@ $('bombBtn').onclick=()=>{
   send({type:'bomb',target:target?target.color:''});
 };
 function showTease(m){
-  sEmote();
+  if(m.type==='bomb')sBombFly();else sEmote();
   const log=$('chatLog');
   const label=m.type==='bomb'?`💣 ${m.from} threw a bomb!`:m.type==='emote'?`${m.emote} ${m.from}`:`💬 ${m.from}: ${m.text}`;
   const d=document.createElement('div');d.textContent=label;log.appendChild(d);
@@ -1435,7 +1544,7 @@ function showTease(m){
     setTimeout(()=>{b.remove();
       const boom=document.createElement('div');boom.className='boom';boom.textContent='💥';
       boom.style.left=((to[1]+.5)/15*100)+'%';boom.style.top=((to[0]+.5)/15*100)+'%';
-      $('fx').appendChild(boom);sCapture();setTimeout(()=>boom.remove(),850);
+      $('fx').appendChild(boom);sBombBlast();setTimeout(()=>boom.remove(),850);
     },720);
   }
   // emoji + chat bubble come from the SENDER's board corner chip
