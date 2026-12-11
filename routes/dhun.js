@@ -21,9 +21,10 @@ const otpVerifyLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 20 });
 const adminLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 10 });
 const groupJoinIpLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 10 });
 const groupJoinAcctLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 10, keyFn: (req) => "acct:" + (req.user && req.user.id) });
-// Voice mic: per-user 60/hour (protects the shared Groq free quota),
+// Voice mic: per-user 240/hour (v2.93 continuous session; global
+// daily guard in utils/voice.js still caps total under Groq free),
 // plus a global daily guard inside the handler.
-const voiceUserLimiter = rateLimit({ windowMs: 60 * 60 * 1000, max: 60, keyFn: (req) => "voice:" + (req.user && req.user.id) });
+const voiceUserLimiter = rateLimit({ windowMs: 60 * 60 * 1000, max: 240, keyFn: (req) => "voice:" + (req.user && req.user.id) });
 const voiceDailyGuard = voice.makeDailyGuard(voice.GLOBAL_DAILY_CAP);
 
 function generateToken(user) {
