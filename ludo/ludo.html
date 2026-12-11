@@ -79,7 +79,7 @@ input:focus{border-color:#ffc371}
 #chatLog{max-height:110px;overflow-y:auto;font-size:14px;display:flex;flex-direction:column;gap:4px}
 #chatLog div{background:rgba(0,0,0,.22);padding:6px 10px;border-radius:10px}
 .hidden{display:none!important}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#111827;color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;transition:transform .3s;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.5);max-width:92vw;text-align:center}
+#toast{pointer-events:none;position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#111827;color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;transition:transform .3s;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.5);max-width:92vw;text-align:center}
 #toast.show{transform:translateX(-50%) translateY(0)}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:90}
 .topbar{display:flex;justify-content:space-between;align-items:center}
@@ -382,10 +382,10 @@ function render(event){
   }
   const myTurn=g.turnColor===myColor&&!g.over;
   $('rollBtn').disabled=!myTurn||g.phase!=='roll'||animating;
-  $('rollBtn').textContent=g.over?'🏁 Game Over':myTurn?(g.phase==='roll'?'🎲 Roll Dice':'👆 Tap a glowing human'):'⏳ Opponent's turn…';
+  $('rollBtn').textContent=g.over?'🏁 Game Over':myTurn?(g.phase==='roll'?'🎲 Roll Dice':'👆 Tap a glowing human'):'⏳ Opponent turn…';
   const turnPlayer=room.players.find(p=>p.color===g.turnColor);
   $('turnInfo').innerHTML=g.over?'🏆 Game over!':myTurn?'🟢 <span style="color:#ffc371">Your turn!</span>':turnPlayer&&turnPlayer.isBot?`🤖 ${escapeHtml(turnPlayer.name)} is thinking…`:`⏳ ${escapeHtml(turnPlayer?turnPlayer.name:'')} 's turn (${CNAMES[g.turnColor]})`;
-  $('rematchBtn').textContent=room.solo?'🤖 Computer se Rematch — Dobara Battle':'🔁 Rematch — Play Again';
+  $('rematchBtn').textContent=room.solo?'🤖 Rematch vs Computer':'🔁 Rematch — Play Again';
   $('rematchBtn').classList.toggle('hidden',!(g.over&&room.hostId===myId));
   if(event)logEvent(event);
 }
@@ -409,9 +409,11 @@ function logEvent(ev){
 // ---------- network ----------
 function connect(cb){
   if(ws&&ws.readyState===1)return cb();
+  toast('⏳ Connecting…');
   const proto=location.protocol==='https:'?'wss:':'ws:';
   ws=new WebSocket(`${proto}//${location.host}/ludo-ws`);
-  ws.onopen=cb;
+  ws.onopen=()=>{toast('✅ Connected');cb()};
+  ws.onerror=()=>toast('⚠️ Connection failed — check internet and tap again');
   ws.onmessage=e=>{
     const m=JSON.parse(e.data);
     if(m.type==='joined'){
@@ -479,7 +481,7 @@ $('copyBtn').onclick=async()=>{
 
 // ---------- teasing ----------
 const EMOTES=['😂','😡','😭','🕺','👎','🔥','😎','🤣'];
-const PHRASES=['Wow! 😍','Go home! 💥','My turn! 🎲','Watch out! 👀','What a move! 🔥',"Don't cry! 😂",'I will win! 🏆','Let's go! 🥳'];
+const PHRASES=['Wow! 😍','Go home! 💥','My turn! 🎲','Watch out! 👀','What a move! 🔥',"Don't cry! 😂",'I will win! 🏆',"Let's go! 🥳"];
 $('emoteBar').innerHTML=EMOTES.map(e=>`<button class="chip" data-emote="${e}">${e}</button>`).join('')
   +'<button class="chip" id="bombBtn">💣 Throw Bomb</button>';
 $('chatBar').innerHTML=PHRASES.map(p=>`<button class="chip" data-chat="${p}">${p}</button>`).join('');
