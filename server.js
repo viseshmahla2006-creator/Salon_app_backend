@@ -14,6 +14,8 @@ const bookingRoutes = require("./routes/bookings");
 const couponRoutes = require("./routes/coupons");
 const socialRoutes = require("./routes/social");
 const ttsRoutes = require("./routes/tts");
+const http = require("http");
+const { attachLudo } = require("./ludo/server");
 
 const app = express();
 
@@ -32,6 +34,7 @@ connectDB();
 
 app.get("/", (req, res) => res.send("Salon Booking API is running ✅"));
 app.get("/health", (req, res) => res.json({ ok: true })); // ping this from UptimeRobot to avoid cold starts
+app.get("/ludo", (req, res) => res.sendFile(path.join(__dirname, "ludo", "ludo.html"))); // Ludo Humans multiplayer game
 app.get("/sorry", (req, res) => res.sendFile(path.join(__dirname, "sorry.html")));
 app.get("/busy", (req, res) => res.sendFile(path.join(__dirname, "busy.html")));
 app.get("/devi", (req, res) => res.sendFile(path.join(__dirname, "devi.html")));
@@ -88,4 +91,6 @@ app.use((err, req, res, next) => {
 process.on("unhandledRejection", (err) => console.error("UNHANDLED REJECTION", err));
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`🚀 Server is running on port ${PORT}`));
+const httpServer = http.createServer(app);
+attachLudo(httpServer); // WebSocket rooms at /ludo-ws
+httpServer.listen(PORT, () => console.log(`🚀 Server is running on port ${PORT}`));
