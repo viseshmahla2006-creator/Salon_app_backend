@@ -13,7 +13,7 @@ body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;b
 h1{font-size:30px;margin:8px 0 2px;text-align:center;letter-spacing:.5px}
 h1 .h{background:linear-gradient(90deg,#ff5f6d,#ffc371,#3ddc84,#4facfe);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{text-align:center;opacity:.85;margin:0 0 14px;font-size:14px}
-.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px;margin:12px 0;backdrop-filter:blur(6px)}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px;margin:12px 0;}
 label{font-size:13px;opacity:.85;display:block;margin:10px 0 4px}
 input{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:#fff;font-size:17px;outline:none}
 input:focus{border-color:#ffc371}
@@ -45,24 +45,25 @@ input:focus{border-color:#ffc371}
 .diceRow{display:flex;justify-content:space-between;align-items:flex-end;min-height:78px;padding:0 2px}
 .diceRow.bottom{align-items:flex-start}
 #board{position:absolute;inset:0;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 0 0 3px rgba(0,0,0,.08)}
-.cell{border:.5px solid #d8d8e0;background:linear-gradient(145deg,#ffffff,#eceef4);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 3px rgba(0,0,0,.07);position:relative;display:flex;align-items:center;justify-content:center;font-size:clamp(8px,2.4vw,13px);color:#888}
+.cell{border:.5px solid #d8d8e0;background:#f4f5f9;position:relative;display:flex;align-items:center;justify-content:center;font-size:clamp(8px,2.4vw,13px);color:#888}
 .base-red{background:linear-gradient(145deg,#ff8a94,#e63e4e)}.base-green{background:linear-gradient(145deg,#4fe08f,#1d9e57)}.base-yellow{background:linear-gradient(145deg,#ffd166,#e89b0c)}.base-blue{background:linear-gradient(145deg,#63a4ff,#2563eb)}
 .home-red{background:#ffb3ba}.home-green{background:#a7e8c5}.home-yellow{background:#ffe1a8}.home-blue{background:#b3d4ff}
 .start-red{background:#ff5f6d}.start-green{background:#2fbf71}.start-yellow{background:#f7b731}.start-blue{background:#3b82f6}
 .center{background:conic-gradient(from 45deg,#2fbf71 0 25%,#f7b731 0 50%,#3b82f6 0 75%,#ff5f6d 0)}
-.spot{width:74%;height:74%;background:radial-gradient(circle at 35% 30%,#ffffff,#dfe3ee);border-radius:50%;box-shadow:inset 0 3px 6px rgba(0,0,0,.22),0 1px 0 rgba(255,255,255,.6)}
+.spot{width:74%;height:74%;background:#e7eaf2;border-radius:50%}
 #pawns{position:absolute;inset:0;pointer-events:none}
-.pawn{position:absolute;width:9.4%;height:9.4%;margin-left:-4.7%;margin-top:-6.3%;transition:left .22s ease,top .22s ease;pointer-events:auto;cursor:pointer;z-index:5;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
-.pawn svg{width:100%;height:100%;overflow:visible;animation:idlebob 1.5s ease-in-out infinite alternate;transform-origin:50% 92%}
+.pawn{position:absolute;left:0;top:0;width:9.4%;height:9.4%;transition:transform .19s ease;pointer-events:auto;cursor:pointer;z-index:5}
+.pawn svg{width:100%;height:100%;overflow:visible;transform-origin:50% 92%}
 @keyframes idlebob{from{transform:translateY(0) scaleY(1)}to{transform:translateY(-3.5%) scaleY(1.02)}}
 .pawn svg .limb{transform-box:fill-box;transform-origin:50% 4%}
-.pawn svg .shadowEl{transform-box:fill-box;transform-origin:50% 50%;animation:shadowPulse 1.5s ease-in-out infinite alternate}
+.pawn svg .shadowEl{transform-box:fill-box;transform-origin:50% 50%;opacity:.3}
 @keyframes shadowPulse{from{transform:scaleX(1);opacity:.34}to{transform:scaleX(.86);opacity:.26}}
-.pawn.movable{animation:bounce .55s infinite alternate;z-index:9}
+.pawn.movable{z-index:9}
+.pawn.movable svg{animation:bounce .55s ease-in-out infinite alternate}
 .pawn.movable::after{content:'';position:absolute;inset:-18%;border:3px solid #ffc371;border-radius:50%;animation:pulse .55s infinite alternate}
 @keyframes bounce{from{transform:translateY(0) scale(1)}to{transform:translateY(-14%) scale(1.12)}}
 @keyframes pulse{from{opacity:.4;transform:scale(.92)}to{opacity:1;transform:scale(1.05)}}
-.pawn.walking{z-index:14;filter:drop-shadow(0 7px 5px rgba(0,0,0,.5))}
+.pawn.walking{z-index:14;will-change:transform}
 .pawn.walking svg{animation:walkbob .15s ease-in-out infinite alternate}
 @keyframes walkbob{0%{transform:translateY(0) rotate(-6deg) scale(1.06,.96)}50%{transform:translateY(-13%) rotate(0) scale(1.1,1.05)}100%{transform:translateY(0) rotate(6deg) scale(1.06,.96)}}
 .pawn.walking.walkL svg{animation-name:walkbobL}
@@ -74,9 +75,7 @@ input:focus{border-color:#ffc371}
 @keyframes swing{from{transform:rotate(-54deg)}to{transform:rotate(54deg)}}
 .pawn.walking svg .shadowEl{animation:shadowWalk .15s ease-in-out infinite alternate}
 @keyframes shadowWalk{from{transform:scaleX(1.18);opacity:.42}to{transform:scaleX(.62);opacity:.2}}
-.pawn.walking svg .shadowEl{animation:shadowPulse .16s ease-in-out infinite alternate}
-.pawn.flyhome{transition:left .8s cubic-bezier(.3,-.4,.6,1),top .8s cubic-bezier(.3,-.4,.6,1);z-index:20}
-.pawn.flyhome{transition:left .95s cubic-bezier(.25,.7,.35,1),top .95s cubic-bezier(.55,-.55,.45,1.25)}
+.pawn.flyhome{transition:transform .95s cubic-bezier(.3,.6,.4,1);z-index:20;will-change:transform}
 .pawn.flyhome svg{animation:flyspin .95s ease-in-out}
 @keyframes flyspin{0%{transform:translateY(0) rotate(0) scale(1)}30%{transform:translateY(-46%) rotate(150deg) scale(1.5)}62%{transform:translateY(-58%) rotate(260deg) scale(1.35)}85%{transform:translateY(4%) rotate(345deg) scale(.94)}100%{transform:translateY(0) rotate(360deg) scale(1)}}
 .pawn.landed svg{animation:landbounce .45s ease-out}
@@ -93,7 +92,7 @@ input:focus{border-color:#ffc371}
 #fx{position:absolute;inset:0;pointer-events:none;z-index:30;overflow:visible}
 .boom{position:absolute;font-size:44px;transform:translate(-50%,-50%);animation:boom .8s forwards}
 @keyframes boom{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}60%{transform:translate(-50%,-50%) scale(1.6);opacity:1}100%{transform:translate(-50%,-50%) scale(2.1);opacity:0}}
-.bombfly{position:absolute;font-size:30px;z-index:31;transition:left .7s ease-in,top .7s ease-in;transform:translate(-50%,-50%)}
+.bombfly{position:absolute;left:0;top:0;font-size:30px;z-index:31;transition:transform .7s ease-in;will-change:transform}
 .float-emote{position:absolute;font-size:38px;animation:floatUp 1.8s forwards;z-index:32;pointer-events:none}
 @keyframes floatUp{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1;transform:translateY(-10px) scale(1.15)}100%{transform:translateY(-90px) scale(1);opacity:0}}
 /* Dice spots OUTSIDE board beside each base (Ludo King style) */
@@ -104,28 +103,27 @@ input:focus{border-color:#ffc371}
 .diceSpot.right .chipRow{flex-direction:row-reverse;padding:6px 6px 6px 10px}
 .diceSpot .avatar{width:40px;height:40px;border-radius:50%;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);flex:none;box-shadow:0 4px 10px rgba(0,0,0,.4)}
 .diceSpot .ring{display:none}
-.diceSpot.active .chipRow{border-color:#ffc371;animation:spotGlow .7s ease-in-out infinite alternate}
-@keyframes spotGlow{from{box-shadow:0 0 4px 1px rgba(255,255,255,.35)}to{box-shadow:0 0 18px 5px rgba(255,211,113,.95)}}
+.diceSpot.active .chipRow{border-color:#ffc371;box-shadow:0 0 14px 3px rgba(255,211,113,.8)}
 .chatBubble{position:absolute;bottom:calc(100% + 6px);left:2px;max-width:190px;background:#fff;color:#17203a;font-size:14px;font-weight:800;padding:8px 12px;border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.45);opacity:0;transform:translateY(8px) scale(.85);transform-origin:bottom left;transition:opacity .22s,transform .22s;pointer-events:none;z-index:60;white-space:normal;word-break:break-word}
 .diceSpot.right .chatBubble{left:auto;right:2px;transform-origin:bottom right}
 .chatBubble::after{content:'';position:absolute;top:100%;left:26px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
 .diceSpot.right .chatBubble::after{left:auto;right:26px}
 .chatBubble.show{opacity:1;transform:translateY(0) scale(1)}
-.senderEmote{position:absolute;bottom:calc(100% + 2px);left:16px;font-size:46px;z-index:61;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.45));animation:senderPop 2s ease-out forwards}
+.senderEmote{position:absolute;bottom:calc(100% + 2px);left:16px;font-size:46px;z-index:61;pointer-events:none;animation:senderPop 2s ease-out forwards}
 .diceSpot.right .senderEmote{left:auto;right:16px}
 @keyframes senderPop{0%{transform:translateY(10px) scale(.3) rotate(-14deg);opacity:0}14%{transform:translateY(-6px) scale(1.35) rotate(7deg);opacity:1}30%{transform:translateY(-16px) scale(1.1) rotate(-4deg)}70%{transform:translateY(-52px) scale(1.05);opacity:1}100%{transform:translateY(-92px) scale(.95);opacity:0}}
 .diceSpot .dname{margin-top:3px;font-size:13px;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.65);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.diceSpot .arrow{position:absolute;top:-16px;font-size:18px;opacity:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.diceSpot .arrow{position:absolute;top:-16px;font-size:18px;opacity:0}
 .diceSpot.bottomSpot .arrow{top:auto;bottom:-18px}
 .diceSpot.active .arrow{opacity:1;animation:arrowBounce .45s ease-in-out infinite alternate}
 @keyframes arrowBounce{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
-.diceScene{--ds:58px;position:relative;width:var(--ds);height:var(--ds);perspective:calc(var(--ds)*4.2);opacity:.45;transform:scale(.86);filter:grayscale(.5);transition:opacity .3s,transform .3s,filter .3s;flex:none}
-.diceSpot.active .diceScene{opacity:1;transform:scale(1.05);filter:none}
+.diceScene{--ds:58px;position:relative;width:var(--ds);height:var(--ds);perspective:calc(var(--ds)*4.2);opacity:.5;transform:scale(.86);transition:opacity .3s,transform .3s;flex:none}
+.diceSpot.active .diceScene{opacity:1;transform:scale(1.05)}
 .diceSpot.mine.active .diceScene{pointer-events:auto;cursor:pointer}
-.cube{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.cube{position:absolute;inset:0;transform-style:preserve-3d}
 .cube.settle{transition:transform .92s cubic-bezier(.14,.82,.24,1.06)}
 .diceSpot.rolling{z-index:40}
-.diceSpot.rolling .diceScene{opacity:1;filter:none;animation:diceJump .92s cubic-bezier(.3,.7,.4,1)}
+.diceSpot.rolling .diceScene{opacity:1;animation:diceJump .92s cubic-bezier(.3,.7,.4,1);will-change:transform}
 @keyframes diceJump{0%{transform:translateY(0) scale(1.05) rotate(0)}18%{transform:translateY(-26px) scale(1.34) rotate(-9deg)}38%{transform:translateY(2px) scale(1.18) rotate(7deg)}55%{transform:translateY(-16px) scale(1.3) rotate(-5deg)}72%{transform:translateY(1px) scale(1.12) rotate(3deg)}86%{transform:translateY(-6px) scale(1.08) rotate(-1deg)}100%{transform:translateY(0) scale(1.05) rotate(0)}}
 .diceSpot.rolling .diceShadow{animation:shadowJump .92s ease-in-out}
 @keyframes shadowJump{0%,100%{transform:scaleX(1);opacity:1}18%,55%{transform:scaleX(.55);opacity:.45}38%,72%{transform:scaleX(1.15);opacity:1}}
@@ -297,7 +295,7 @@ function buildDice(){
     diceState[color]={rx:0,ry:180,value:6};
     cube.style.transform='rotateX(0deg) rotateY(180deg)';
     spot.querySelector('.diceScene').onclick=()=>{
-      if(room&&room.game&&room.game.turnColor===myColor&&room.game.phase==='roll'&&!animating){sDice();send({type:'roll'})}
+      if(room&&room.game&&room.game.turnColor===myColor&&room.game.phase==='roll'&&!animating){sDiceOwn();send({type:'roll'})}
     };
   });
 }
@@ -316,9 +314,11 @@ function rollDice3D(color,value){
   clearTimeout(spot._rollH);
   spot._rollH=setTimeout(()=>spot.classList.remove('rolling'),960);
 }
+let spotEls=null;
 function updateDiceSpots(){
   const rows={0:$('diceRowTop'),1:$('diceRowBottom')};
-  document.querySelectorAll('.diceSpot').forEach(spot=>{
+  if(!spotEls)spotEls=[...document.querySelectorAll('.diceSpot')];
+  spotEls.forEach(spot=>{
     const color=spot.dataset.color;
     const player=room?room.players.find(p=>p.color===color):null;
     const active=!!(room&&room.game&&!room.game.over&&room.game.turnColor===color);
@@ -328,11 +328,12 @@ function updateDiceSpots(){
     spot.classList.toggle('shown',!!player);
     spot.classList.toggle('right',corner.col===1);
     spot.classList.toggle('bottomSpot',corner.row===1);
-    spot.querySelector('.arrow').textContent=corner.row===1?'👆':'👇';
-    const av=spot.querySelector('.avatar');
-    av.style.background=COLORS[color];
-    av.textContent=player?(player.isBot?'🤖':(player.name||'?').trim().charAt(0).toUpperCase()):'';
-    spot.querySelector('.dname').textContent=player?(color===myColor?'You':player.name):'';
+    const arrow=corner.row===1?'👆':'👇';
+    if(spot._arrow!==arrow){spot._arrow=arrow;spot.querySelector('.arrow').textContent=arrow}
+    const avText=player?(player.isBot?'🤖':(player.name||'?').trim().charAt(0).toUpperCase()):'';
+    if(spot._av!==avText){spot._av=avText;const av=spot.querySelector('.avatar');av.style.background=COLORS[color];av.textContent=avText}
+    const dname=player?(color===myColor?'You':player.name):'';
+    if(spot._dn!==dname){spot._dn=dname;spot.querySelector('.dname').textContent=dname}
     if(spot.parentElement!==rows[corner.row])rows[corner.row].appendChild(spot); // only move when row changes; re-inserting kills dice transition
     spot.style.order=corner.col;
   });
@@ -347,6 +348,7 @@ function beep(freq,dur,type='sine',vol=.15,when=0){
   if(!soundOn)return;
   try{
     AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended')AC.resume();
     const o=AC.createOscillator(),g=AC.createGain();
     o.type=type;o.frequency.value=freq;
     g.gain.setValueAtTime(vol,AC.currentTime+when);
@@ -355,7 +357,45 @@ function beep(freq,dur,type='sine',vol=.15,when=0){
     o.start(AC.currentTime+when);o.stop(AC.currentTime+when+dur);
   }catch(e){}
 }
-const sDice=()=>{beep(300,.08,'square',.08);beep(500,.08,'square',.08,.09);beep(700,.1,'square',.08,.18)};
+// Original dice rattle (synthesized, no audio file): shake clicks while the
+// cube tumbles + bounce thocks synced to the .92s diceJump animation.
+let noiseBuf=null,lastOwnDiceSound=0;
+function diceClick(when,vol,freq){
+  const src=AC.createBufferSource();src.buffer=noiseBuf;
+  src.playbackRate.value=.85+Math.random()*.5;
+  const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=freq;f.Q.value=1.1;
+  const g=AC.createGain();const t=AC.currentTime+when;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.055);
+  src.connect(f).connect(g).connect(AC.destination);
+  src.start(t,Math.random()*.2);src.stop(t+.07);
+}
+function diceThock(when,vol){
+  const t=AC.currentTime+when;
+  const o=AC.createOscillator(),g=AC.createGain();
+  o.type='sine';o.frequency.setValueAtTime(210,t);
+  o.frequency.exponentialRampToValueAtTime(85,t+.09);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.11);
+  o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.12);
+  diceClick(when,vol*.7,2400);
+}
+function sDice(){
+  if(!soundOn)return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended')AC.resume();
+    if(!noiseBuf){
+      noiseBuf=AC.createBuffer(1,AC.sampleRate*.3,AC.sampleRate);
+      const d=noiseBuf.getChannelData(0);
+      for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,.4);
+    }
+    // shake/rattle while tumbling (denser + louder at first, settling down)
+    [0,.07,.14,.21,.29,.38,.47].forEach((w,i)=>diceClick(w,.34-i*.028,2900-i*160));
+    // bounce thocks where the diceJump keyframes land (38% / 72% / settle)
+    diceThock(.35,.5);diceThock(.66,.4);diceThock(.88,.55);
+    diceClick(.8,.12,1900);
+  }catch(e){}
+}
+function sDiceOwn(){lastOwnDiceSound=Date.now();sDice()}
 const sStep=()=>beep(600,.06,'sine',.06);
 const sCapture=()=>{beep(150,.5,'sawtooth',.25);beep(80,.6,'square',.2,.05);beep(900,.3,'sawtooth',.12,.1)};
 const sWin=()=>{[523,659,784,1046].forEach((f,i)=>beep(f,.35,'triangle',.18,i*.16))};
@@ -450,11 +490,12 @@ function renderPawns(instant){
     const cellKey=r.toFixed(1)+','+c.toFixed(1);
     const n=occ[cellKey],k=(seen[cellKey]=(seen[cellKey]||0)+1)-1;
     const off=n>1?[(k%2-.5)*.55,(Math.floor(k/2)-.5)*.55]:[0,0];
-    el.style.left=((c+off[1])/15*100)+'%';
-    el.style.top=((r+off[0])/15*100)+'%';
-    el.style.transform=n>1?'scale(.78)':'';
+    // transform-only positioning (no layout thrash); % is relative to pawn size
+    const tx=((c+off[1])/15*100)/9.4*100,ty=((r+off[0])/15*100)/9.4*100;
+    const tf=`translate3d(${tx.toFixed(2)}%,${ty.toFixed(2)}%,0) translate(-50%,-67%)${n>1?' scale(.78)':''}`;
+    if(el._tf!==tf){el._tf=tf;el.style.transform=tf}
     const movable=room.game.phase==='move'&&room.game.turnColor===myColor&&p.color===myColor&&room.game.moves.includes(i)&&!animating;
-    el.classList.toggle('movable',!!movable);
+    if(el._mov!==!!movable){el._mov=!!movable;el.classList.toggle('movable',!!movable)}
   }));
 }
 async function animateMove(ev){
@@ -468,7 +509,7 @@ async function animateMove(ev){
     for(let p=ev.from+1;p<=ev.to;p++){
       const a=viewPoint(...posOf(ev.color,ev.pawn,p-1)),b=viewPoint(...posOf(ev.color,ev.pawn,p));
       if(el){el.classList.toggle('walkL',b[1]<a[1]-.01);el.classList.toggle('walkR',b[1]>a[1]+.01)}
-      displayPos[key]=p;sStep();renderPawns();await wait(205);
+      displayPos[key]=p;sStep();renderPawns();await wait(190);
     }
     el&&el.classList.remove('walking','walkL','walkR');
   }
@@ -512,15 +553,18 @@ function dustAt(color,idx){
     $('fx').appendChild(d);setTimeout(()=>d.remove(),720);
   });
 }
+let confettiRaf=0;
 function confetti(n){
+  n=Math.min(n,90);
   const cv=$('confetti'),ctx=cv.getContext('2d');
-  cv.width=innerWidth;cv.height=innerHeight;
+  if(cv.width!==innerWidth||cv.height!==innerHeight){cv.width=innerWidth;cv.height=innerHeight}
+  cancelAnimationFrame(confettiRaf);
   const parts=Array.from({length:n},()=>({x:Math.random()*cv.width,y:-20-Math.random()*150,v:2+Math.random()*3,s:5+Math.random()*7,c:['#ff5f6d','#ffc371','#3ddc84','#4facfe','#c084fc'][Math.floor(Math.random()*5)],r:Math.random()*Math.PI}));
   let t=0;
   (function frame(){
     ctx.clearRect(0,0,cv.width,cv.height);t++;
-    parts.forEach(p=>{p.y+=p.v;p.r+=.08;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);ctx.restore()});
-    if(t<110)requestAnimationFrame(frame);else ctx.clearRect(0,0,cv.width,cv.height);
+    parts.forEach(p=>{p.y+=p.v;p.r+=.08;const cs=Math.cos(p.r)*p.s;p.x+=Math.sin(p.r)*1.2;ctx.fillStyle=p.c;ctx.fillRect(p.x-cs/2,p.y-p.s*.3,Math.max(1,Math.abs(cs)),p.s*.6)});
+    if(t<85)confettiRaf=requestAnimationFrame(frame);else ctx.clearRect(0,0,cv.width,cv.height);
   })();
 }
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
@@ -537,7 +581,7 @@ if(urlCode)$('codeInput').value=urlCode.toUpperCase();
 function show(id){['homeScreen','lobbyScreen','gameScreen'].forEach(s=>$(s).classList.toggle('hidden',s!==id));
   $('leaveBtn').classList.toggle('hidden',id==='homeScreen')}
 function playerRows(el){
-  el.innerHTML=room.players.map(p=>{
+  const html=room.players.map(p=>{
     const gp=room.game?room.game.players.find(g=>g.color===p.color):null;
     const isTurn=room.game&&!room.game.over&&room.game.turnColor===p.color;
     const rank=gp&&gp.rank?`🏆 #${gp.rank}`:'';
@@ -546,6 +590,7 @@ function playerRows(el){
       <span class="${p.connected||p.isBot?'':'off'}">${escapeHtml(p.name)}${p.id===myId?' (you)':''}</span>
       <span class="badge">${rank||(room.game?`🏠 ${done}/4`:CNAMES[p.color])}${p.id===room.hostId?' 👑':''}${!p.connected&&!p.isBot?' 📴':''}</span></div>`;
   }).join('');
+  if(el._html!==html){el._html=html;el.innerHTML=html}
 }
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -570,7 +615,8 @@ function render(event){
   if(event&&event.type==='moved')animateMove(event);else renderPawns();
   updateDiceSpots();
   if(event&&event.dice&&(event.type==='rolled'||event.type==='no_move'||event.type==='three_sixes')){
-    rollDice3D(event.color||g.turnColor,event.dice);sDice();
+    rollDice3D(event.color||g.turnColor,event.dice);
+    if(!(event.color===myColor&&Date.now()-lastOwnDiceSound<1500))sDice();
   }
   const myTurn=g.turnColor===myColor&&!g.over;
   $('rollBtn').disabled=!myTurn||g.phase!=='roll'||animating;
@@ -651,7 +697,7 @@ $('joinBtn').onclick=()=>{
 };
 $('startBtn').onclick=()=>send({type:'start'});
 $('botBtn').onclick=()=>send({type:'add_bot'});
-$('rollBtn').onclick=()=>{sDice();send({type:'roll'})};
+$('rollBtn').onclick=()=>{sDiceOwn();send({type:'roll'})};
 $('rematchBtn').onclick=()=>{displayPos={};send({type:'rematch'})};
 $('leaveBtn').onclick=()=>{
   if(confirm('Leave the game?')){send({type:'leave'});localStorage.removeItem('ludoToken');localStorage.removeItem('ludoRoom');room=null;roomCode=null;show('homeScreen')}
@@ -697,9 +743,10 @@ function showTease(m){
     const fromC=BASE[m.color][0],toC=m.target&&BASE[m.target]?BASE[m.target][0]:[7,7];
     const from=viewPoint(fromC[0]+.5,fromC[1]+.5).map(v=>v-.5),to=viewPoint(toC[0]+.5,toC[1]+.5).map(v=>v-.5);
     const b=document.createElement('div');b.className='bombfly';b.textContent='💣';
-    b.style.left=((from[1]+.5)/15*100)+'%';b.style.top=((from[0]+.5)/15*100)+'%';
+    const bw=$('boardWrap').clientWidth,bh=$('boardWrap').clientHeight;
+    b.style.transform=`translate(${(from[1]+.5)/15*bw}px,${(from[0]+.5)/15*bh}px) translate(-50%,-50%)`;
     $('fx').appendChild(b);
-    requestAnimationFrame(()=>{b.style.left=((to[1]+.5)/15*100)+'%';b.style.top=((to[0]+.5)/15*100)+'%'});
+    requestAnimationFrame(()=>{b.style.transform=`translate(${(to[1]+.5)/15*bw}px,${(to[0]+.5)/15*bh}px) translate(-50%,-50%)`});
     setTimeout(()=>{b.remove();
       const boom=document.createElement('div');boom.className='boom';boom.textContent='💥';
       boom.style.left=((to[1]+.5)/15*100)+'%';boom.style.top=((to[0]+.5)/15*100)+'%';
