@@ -35,6 +35,7 @@ connectDB();
 app.get("/", (req, res) => res.send("Salon Booking API is running ✅"));
 app.get("/health", (req, res) => res.json({ ok: true })); // ping this from UptimeRobot to avoid cold starts
 app.get("/ludo", (req, res) => res.sendFile(path.join(__dirname, "ludo", "ludo.html"))); // Ludo Humans multiplayer game
+app.get("/ludo-assets/:file", (req, res) => { if (!/^(robot|boy-girl|human-red|human-green|human-yellow|human-blue)\.webp$/.test(req.params.file)) return res.status(404).send("Not found"); res.setHeader("Cache-Control", "public, max-age=604800, immutable"); res.setHeader("Content-Type", "image/webp"); try { res.send(Buffer.from(fs.readFileSync(path.join(__dirname, "ludo", "assets", req.params.file.replace(/\.webp$/, ".txt")), "utf8"), "base64")); } catch (e) { res.status(404).send("Not found"); } });
 app.get("/sorry", (req, res) => res.sendFile(path.join(__dirname, "sorry.html")));
 app.get("/busy", (req, res) => res.sendFile(path.join(__dirname, "busy.html")));
 app.get("/devi", (req, res) => res.sendFile(path.join(__dirname, "devi.html")));
