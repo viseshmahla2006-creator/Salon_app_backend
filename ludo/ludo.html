@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Ludo Humans 🎲 Doston ke saath khelo</title>
+<title>Ludo Humans 🎲 Play with friends</title>
 <meta property="og:title" content="Ludo Humans 🎲">
-<meta property="og:description" content="Doston ke saath room bana ke Ludo khelo — humans, bombs aur full masti!">
+<meta property="og:description" content="Create a room and play Ludo with friends — humans, bombs and full fun!">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:linear-gradient(160deg,#1a1033,#2d1b69 55%,#0f2a5c);color:#fff;min-height:100vh}
@@ -27,6 +27,11 @@ input:focus{border-color:#ffc371}
 .colors{display:flex;gap:10px;margin-top:6px}
 .cdot{flex:1;height:46px;border-radius:12px;border:3px solid transparent;cursor:pointer;font-size:22px;display:flex;align-items:center;justify-content:center}
 .cdot.sel{border-color:#fff;transform:scale(1.05)}
+.seg{display:flex;gap:8px;margin-top:6px}
+.seg button{flex:1;padding:12px 4px;border-radius:12px;border:2px solid rgba(255,255,255,.22);background:rgba(0,0,0,.28);color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+.seg button.sel{border-color:#ffc371;background:rgba(255,195,113,.22);transform:scale(1.03)}
+.b-computer{background:linear-gradient(90deg,#7c3aed,#ec4899);font-size:19px;padding:17px;box-shadow:0 8px 24px rgba(236,72,153,.35)}
+.solo-note{text-align:center;opacity:.88;font-size:13px;margin:8px 0 0}
 .code-big{font-size:40px;font-weight:900;letter-spacing:8px;text-align:center;margin:6px 0}
 .plist{display:flex;flex-direction:column;gap:8px;margin:10px 0}
 .prow{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.25);padding:10px 12px;border-radius:12px;font-weight:700}
@@ -90,47 +95,65 @@ input:focus{border-color:#ffc371}
     <button class="iconbtn hidden" id="leaveBtn">🚪 Leave</button>
   </div>
   <h1>🎲 Ludo <span class="h">Humans</span></h1>
-  <p class="sub">Gotiyan nahi, <b>insaan</b> daudenge! Doston ke saath room bana ke khelo 🏃💣</p>
+  <p class="sub">No tokens — <b>humans</b> will run! Create a room and play with friends 🏃💣</p>
 
   <!-- HOME -->
   <div id="homeScreen">
     <div class="card">
-      <label>Tumhara naam</label>
-      <input id="nameInput" maxlength="16" placeholder="Jaise: Visesh">
-      <label>Apna rang chuno</label>
+      <label>Your name</label>
+      <input id="nameInput" maxlength="16" placeholder="Example: Visesh">
+      <label>Choose your color</label>
       <div class="colors" id="colorPick">
         <div class="cdot sel" data-c="red" style="background:#ff5f6d">🧑</div>
         <div class="cdot" data-c="green" style="background:#2fbf71">🧑</div>
         <div class="cdot" data-c="yellow" style="background:#f7b731">🧑</div>
         <div class="cdot" data-c="blue" style="background:#3b82f6">🧑</div>
       </div>
-      <button class="btn b-green" id="createBtn">🏠 Room Banao (Create)</button>
+      <button class="btn b-green" id="createBtn">🏠 Create Room</button>
     </div>
     <div class="card">
-      <label>Friend ka room code</label>
+      <div style="font-size:19px;font-weight:900;text-align:center">🤖 Computer Battle</div>
+      <label>How many computer players?</label>
+      <div class="seg" id="botCountPick">
+        <button data-bots="1">1 Computer</button>
+        <button data-bots="2" class="sel">2 Computer</button>
+        <button data-bots="3">3 Computer</button>
+      </div>
+      <label>Computer difficulty</label>
+      <div class="seg" id="difficultyPick">
+        <button data-diff="easy">😊 Easy</button>
+        <button data-diff="normal" class="sel">🔥 Normal</button>
+        <button data-diff="hard">⚡ Hard</button>
+      </div>
+      <button class="btn b-computer" id="soloBtn">🤖 Play vs Computer</button>
+      <p class="solo-note">No code needed — tap and the game starts instantly!</p>
+    </div>
+    <div class="card">
+      <label>Friend's room code</label>
       <input id="codeInput" maxlength="6" placeholder="ABC123" style="text-transform:uppercase;letter-spacing:4px;text-align:center;font-weight:900">
-      <button class="btn b-orange" id="joinBtn">🚀 Room Join Karo</button>
+      <button class="btn b-orange" id="joinBtn">🚀 Join Room</button>
     </div>
     <div class="card" style="font-size:14px;line-height:1.65">
-      <b>Kaise khelein?</b><br>
-      1️⃣ Room banao, code doston ko WhatsApp par bhejo<br>
-      2️⃣ 2–4 dost join karein, host <b>Game Shuru</b> dabaye<br>
-      3️⃣ Dice phenko, chamakte hue insaan ko tap karo<br>
-      4️⃣ Dusre ke insaan par pahuncho = 💥 <b>bomb blast, ghar bhej do!</b><br>
-      ⭐ Safe jagah par koi nahi maar sakta. 6 aane par ek aur baari!
+      <b>How to play</b><br>
+      🤖 Playing alone? Tap <b>Play vs Computer</b> for an instant battle<br>
+      1️⃣ Create a room and send the code to friends on WhatsApp<br>
+      2️⃣ 2–4 friends join, the host taps <b>Start Game</b><br>
+      3️⃣ Roll the dice and tap a glowing human<br>
+      4️⃣ Land on an opponent = 💥 <b>bomb blast, send them home!</b><br>
+      ⭐ Nobody can capture you on a safe cell. Roll a 6 for an extra turn!
     </div>
   </div>
 
   <!-- LOBBY -->
   <div id="lobbyScreen" class="hidden">
     <div class="card">
-      <div style="text-align:center;opacity:.85">Room Code — doston ko bhejo</div>
+      <div style="text-align:center;opacity:.85">Room Code — send it to your friends</div>
       <div class="code-big" id="roomCode">------</div>
-      <button class="btn b-wa" id="shareBtn">💬 WhatsApp par doston ko bhejo</button>
-      <button class="btn b-ghost" id="copyBtn">📋 Link Copy Karo</button>
+      <button class="btn b-wa" id="shareBtn">💬 Send to friends on WhatsApp</button>
+      <button class="btn b-ghost" id="copyBtn">📋 Copy Link</button>
       <div class="plist" id="lobbyPlayers"></div>
-      <button class="btn b-ghost" id="botBtn">🤖 Bot Add Karo (computer player)</button>
-      <button class="btn b-green" id="startBtn">▶️ Game Shuru Karo</button>
+      <button class="btn b-ghost" id="botBtn">🤖 Add Bot (computer player)</button>
+      <button class="btn b-green" id="startBtn">▶️ Start Game</button>
       <p id="lobbyHint" style="text-align:center;opacity:.85;font-size:14px"></p>
     </div>
   </div>
@@ -147,14 +170,14 @@ input:focus{border-color:#ffc371}
     <div id="log"></div>
     <div id="controls">
       <div id="dice">🎲</div>
-      <button class="btn b-orange" id="rollBtn" style="margin:0">🎲 Dice Phenko</button>
+      <button class="btn b-orange" id="rollBtn" style="margin:0">🎲 Roll Dice</button>
     </div>
     <div class="bar" id="emoteBar"></div>
     <div class="bar" id="chatBar"></div>
     <div class="card" style="padding:12px">
       <div id="chatLog"></div>
     </div>
-    <button class="btn b-green hidden" id="rematchBtn">🔁 Rematch — Dobara Khelo</button>
+    <button class="btn b-green hidden" id="rematchBtn">🔁 Rematch — Play Again</button>
   </div>
 </div>
 <div id="toast"></div>
@@ -162,7 +185,7 @@ input:focus{border-color:#ffc371}
 <script>
 const $=id=>document.getElementById(id);
 const COLORS={red:'#ff5f6d',green:'#2fbf71',yellow:'#f7b731',blue:'#3b82f6'};
-const CNAMES={red:'Laal',green:'Hara',yellow:'Peela',blue:'Neela'};
+const CNAMES={red:'Red',green:'Green',yellow:'Yellow',blue:'Blue'};
 const OFFSET={red:0,green:13,yellow:26,blue:39};
 const TRACK=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
 const HOMECOL={red:[[7,1],[7,2],[7,3],[7,4],[7,5]],green:[[1,7],[2,7],[3,7],[4,7],[5,7]],yellow:[[7,13],[7,12],[7,11],[7,10],[7,9]],blue:[[13,7],[12,7],[11,7],[10,7],[9,7]]};
@@ -170,6 +193,7 @@ const BASE={red:[[1.7,1.7],[1.7,3.7],[3.7,1.7],[3.7,3.7]],green:[[1.7,10.7],[1.7
 const SAFE=new Set([0,8,13,21,26,34,39,47]);
 const FACES=['⚀','⚁','⚂','⚃','⚄','⚅'];
 let ws=null,myId=null,myColor=null,roomCode=null,room=null,selColor='red',soundOn=true,animating=false;
+let selBots=2,selDifficulty='normal';
 let pawnEls={},displayPos={}; // key color-i -> progress shown
 
 // ---------- sound (WebAudio, no files) ----------
@@ -326,7 +350,7 @@ function playerRows(el){
     const rank=gp&&gp.rank?`🏆 #${gp.rank}`:'';
     const done=gp?gp.pawns.filter(x=>x===56).length:0;
     return `<div class="prow ${isTurn?'turn':''}"><div class="dot" style="background:${COLORS[p.color]}"></div>
-      <span class="${p.connected||p.isBot?'':'off'}">${p.isBot?'🤖 ':''}${escapeHtml(p.name)}${p.id===myId?' (tum)':''}</span>
+      <span class="${p.connected||p.isBot?'':'off'}">${escapeHtml(p.name)}${p.id===myId?' (you)':''}</span>
       <span class="badge">${rank||(room.game?`🏠 ${done}/4`:CNAMES[p.color])}${p.id===room.hostId?' 👑':''}${!p.connected&&!p.isBot?' 📴':''}</span></div>`;
   }).join('');
 }
@@ -342,8 +366,8 @@ function render(event){
     $('startBtn').disabled=!isHost||room.players.length<2;
     $('botBtn').disabled=!isHost||room.players.length>=4;
     $('lobbyHint').textContent=isHost
-      ?(room.players.length<2?'Ek dost ko bulao ya bot add karo, fir game shuru karo':'Sab aa gaye? Game shuru karo! 🎉')
-      :'Host ke game shuru karne ka wait karo… ⏳';
+      ?(room.players.length<2?'Invite a friend or add a bot, then start the game':'Everyone in? Start the game! 🎉')
+      :'Waiting for the host to start the game… ⏳';
     return;
   }
   show('gameScreen');
@@ -358,26 +382,27 @@ function render(event){
   }
   const myTurn=g.turnColor===myColor&&!g.over;
   $('rollBtn').disabled=!myTurn||g.phase!=='roll'||animating;
-  $('rollBtn').textContent=g.over?'🏁 Game Khatam':myTurn?(g.phase==='roll'?'🎲 Dice Phenko':'👆 Chamakte insaan ko tap karo'):'⏳ Dusre ki baari…';
+  $('rollBtn').textContent=g.over?'🏁 Game Over':myTurn?(g.phase==='roll'?'🎲 Roll Dice':'👆 Tap a glowing human'):'⏳ Opponent's turn…';
   const turnPlayer=room.players.find(p=>p.color===g.turnColor);
-  $('turnInfo').innerHTML=g.over?'🏆 Game khatam!':myTurn?'🟢 <span style="color:#ffc371">Tumhari baari!</span>':`⏳ ${escapeHtml(turnPlayer?turnPlayer.name:'')} ki baari (${CNAMES[g.turnColor]})`;
+  $('turnInfo').innerHTML=g.over?'🏆 Game over!':myTurn?'🟢 <span style="color:#ffc371">Your turn!</span>':turnPlayer&&turnPlayer.isBot?`🤖 ${escapeHtml(turnPlayer.name)} is thinking…`:`⏳ ${escapeHtml(turnPlayer?turnPlayer.name:'')} 's turn (${CNAMES[g.turnColor]})`;
+  $('rematchBtn').textContent=room.solo?'🤖 Computer se Rematch — Dobara Battle':'🔁 Rematch — Play Again';
   $('rematchBtn').classList.toggle('hidden',!(g.over&&room.hostId===myId));
   if(event)logEvent(event);
 }
 function logEvent(ev){
   const name=c=>{const p=room.players.find(x=>x.color===c);return p?p.name:CNAMES[c]};
   let m='';
-  if(ev.type==='rolled')m=`🎲 ${name(ev.color)} ko ${ev.dice} aaya`;
-  else if(ev.type==='no_move')m=`😅 ${name(ev.color)} ko ${ev.dice} — koi chaal nahi`;
-  else if(ev.type==='three_sixes')m=`🚫 ${name(ev.color)} ke teen 6! Baari gayi`;
+  if(ev.type==='rolled')m=`🎲 ${name(ev.color)} rolled ${ev.dice}`;
+  else if(ev.type==='no_move')m=`😅 ${name(ev.color)} rolled ${ev.dice} — no move possible`;
+  else if(ev.type==='three_sixes')m=`🚫 ${name(ev.color)} rolled three 6s! Turn skipped`;
   else if(ev.type==='moved'){
-    m=ev.captured&&ev.captured.length?`💥 ${name(ev.color)} ne ${ev.captured.map(c=>name(c.color)).join(', ')} ko ghar bhej diya!`
-      :ev.pawnFinished?`🏠 ${name(ev.color)} ka insaan ghar pahuncha!`
-      :`🏃 ${name(ev.color)} ${ev.dice} kadam chala`;
-    if(ev.playerFinished)m+=` 🏆 ${name(ev.color)} #${ev.rank} par jeeta!`;
+    m=ev.captured&&ev.captured.length?`💥 ${name(ev.color)} sent ${ev.captured.map(c=>name(c.color)).join(', ')} home!`
+      :ev.pawnFinished?`🏠 ${name(ev.color)} got a human home!`
+      :`🏃 ${name(ev.color)} moved ${ev.dice} steps`;
+    if(ev.playerFinished)m+=` 🏆 ${name(ev.color)} finished #${ev.rank}!`;
   }
-  else if(ev.type==='forfeit')m=`🚪 ${ev.name} game chhod gaya`;
-  else if(ev.type==='started')m='🎉 Game shuru! Laal pehle chalega';
+  else if(ev.type==='forfeit')m=`🚪 ${ev.name} left the game`;
+  else if(ev.type==='started')m='🎉 Game started! Red moves first';
   if(m)$('log').textContent=m;
 }
 
@@ -401,7 +426,7 @@ function connect(cb){
   };
   ws.onclose=()=>{
     if(roomCode&&localStorage.getItem('ludoToken')){
-      toast('📴 Connection gaya — dobara jud raha hai…');
+      toast('📴 Connection lost — reconnecting…');
       setTimeout(()=>connect(()=>send({type:'join',code:roomCode,token:localStorage.getItem('ludoToken')})),1500);
     }
   };
@@ -411,10 +436,22 @@ function myName(){
   const n=$('nameInput').value.trim()||'Player';
   localStorage.setItem('ludoName',n);return n;
 }
+document.querySelectorAll('#botCountPick button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#botCountPick button').forEach(x=>x.classList.remove('sel'));
+  b.classList.add('sel');selBots=Number(b.dataset.bots);
+});
+document.querySelectorAll('#difficultyPick button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#difficultyPick button').forEach(x=>x.classList.remove('sel'));
+  b.classList.add('sel');selDifficulty=b.dataset.diff;
+});
+$('soloBtn').onclick=()=>{
+  displayPos={};pawnEls={};$('pawns').innerHTML='';$('chatLog').innerHTML='';
+  connect(()=>send({type:'create_solo',name:myName(),color:selColor,bots:selBots,difficulty:selDifficulty}));
+};
 $('createBtn').onclick=()=>connect(()=>send({type:'create',name:myName(),color:selColor}));
 $('joinBtn').onclick=()=>{
   const code=$('codeInput').value.trim().toUpperCase();
-  if(code.length!==6)return toast('6 wala room code daalo');
+  if(code.length!==6)return toast('Enter the 6-character room code');
   connect(()=>send({type:'join',code,name:myName(),color:selColor,
     token:localStorage.getItem('ludoRoom')===code?localStorage.getItem('ludoToken'):undefined}));
 };
@@ -423,7 +460,7 @@ $('botBtn').onclick=()=>send({type:'add_bot'});
 $('rollBtn').onclick=()=>{sDice();send({type:'roll'})};
 $('rematchBtn').onclick=()=>{displayPos={};send({type:'rematch'})};
 $('leaveBtn').onclick=()=>{
-  if(confirm('Game chhod dein?')){send({type:'leave'});localStorage.removeItem('ludoToken');localStorage.removeItem('ludoRoom');room=null;roomCode=null;show('homeScreen')}
+  if(confirm('Leave the game?')){send({type:'leave'});localStorage.removeItem('ludoToken');localStorage.removeItem('ludoRoom');room=null;roomCode=null;show('homeScreen')}
 };
 function onPawnTap(color,idx){
   if(color!==myColor||!room||!room.game)return;
@@ -432,19 +469,19 @@ function onPawnTap(color,idx){
 }
 const shareLink=()=>location.origin+'/ludo?room='+roomCode;
 $('shareBtn').onclick=()=>{
-  const text=`🎲 Ludo Humans khelo mere saath! Room code: ${roomCode}\n${shareLink()}`;
+  const text=`🎲 Play Ludo Humans with me! Room code: ${roomCode}\n${shareLink()}`;
   window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
 };
 $('copyBtn').onclick=async()=>{
-  try{await navigator.clipboard.writeText(shareLink());toast('📋 Link copy ho gaya!')}
+  try{await navigator.clipboard.writeText(shareLink());toast('📋 Link copied!')}
   catch(e){toast(shareLink())}
 };
 
 // ---------- teasing ----------
 const EMOTES=['😂','😡','😭','🕺','👎','🔥','😎','🤣'];
-const PHRASES=['Arre wah! 😍','Ghar ja! 💥','Meri baari! 🎲','Bach ke rehna! 👀','Kya chaal hai! 🔥','Rona mat! 😂','Main jeetunga! 🏆','Oye hoye! 🥳'];
+const PHRASES=['Wow! 😍','Go home! 💥','My turn! 🎲','Watch out! 👀','What a move! 🔥',"Don't cry! 😂",'I will win! 🏆','Let's go! 🥳'];
 $('emoteBar').innerHTML=EMOTES.map(e=>`<button class="chip" data-emote="${e}">${e}</button>`).join('')
-  +'<button class="chip" id="bombBtn">💣 Bomb Phenko</button>';
+  +'<button class="chip" id="bombBtn">💣 Throw Bomb</button>';
 $('chatBar').innerHTML=PHRASES.map(p=>`<button class="chip" data-chat="${p}">${p}</button>`).join('');
 document.querySelectorAll('[data-emote]').forEach(b=>b.onclick=()=>send({type:'emote',emote:b.dataset.emote}));
 document.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>send({type:'chat',text:b.dataset.chat}));
@@ -457,7 +494,7 @@ $('bombBtn').onclick=()=>{
 function showTease(m){
   sEmote();
   const log=$('chatLog');
-  const label=m.type==='bomb'?`💣 ${m.from} ne bomb phenka!`:m.type==='emote'?`${m.emote} ${m.from}`:`💬 ${m.from}: ${m.text}`;
+  const label=m.type==='bomb'?`💣 ${m.from} threw a bomb!`:m.type==='emote'?`${m.emote} ${m.from}`:`💬 ${m.from}: ${m.text}`;
   const d=document.createElement('div');d.textContent=label;log.appendChild(d);
   log.scrollTop=log.scrollHeight;
   while(log.children.length>30)log.firstChild.remove();

@@ -159,44 +159,75 @@ function forfeit(game, playerIdx) {
   if (game.turn === playerIdx) nextTurn(game);
 }
 
-// Simple bot: prefer capture > finish > leave base > move furthest > safe landing
-function botChoose(game, playerIdx, dice) {
+// Bot difficulty: aasan = mostly random/weak, normal = capture-aware,
+// tez = capture + safe + escape-danger + finish, almost no randomness.
+const BOT_DIFFICULTIES = ["easy", "normal", "hard"];
+function normalizeDifficulty(d) {
+  const v = String(d || "normal").toLowerCase();
+  if (v === "easy" || v === "aasan") return "easy";
+  if (v === "hard" || v === "tez" || v === "fast") return "hard";
+  return "normal";
+}
+
+function threatsAt(game, playerIdx, cell) {
+  let n = 0;
+  if (cell < 0 || SAFE_CELLS.has(cell)) return 0;
+  for (let d = 1; d <= 6; d++) {
+    const behind = (cell - d + 52) % 52;
+    game.players.forEach((opp, oi) => {
+      if (oi === playerIdx || opp.finished || opp.forfeited) return;
+      opp.pawns.forEach((prog) => {
+        if (globalCell(opp.color, prog) === behind) n++;
+      });
+    });
+  }
+  return n;
+}
+
+function botChoose(game, playerIdx, dice, difficulty, rand) {
   const moves = movablePawns(game, playerIdx, dice);
   if (!moves.length) return -1;
+  const level = normalizeDifficulty(difficulty);
+  const random = typeof rand === "function" ? rand : Math.random;
+  // Aasan bot galti karta hai: zyada tar random chaal.
+  if (level === "easy" && random() < 0.72) {
+    return moves[Math.min(moves.length - 1, Math.floor(random() * moves.length))];
+  }
   const player = game.players[playerIdx];
+  const W = level === "hard"
+    ? { base: 48, finish: 95, safe: 38, capture: 130, danger: 26, escape: 42, home: 28, jitter: 2 }
+    : level === "easy"
+      ? { base: 8, finish: 18, safe: 3, capture: 12, danger: 0, escape: 0, home: 4, jitter: 22 }
+      : { base: 30, finish: 60, safe: 15, capture: 80, danger: 10, escape: 12, home: 10, jitter: 6 };
   let best = moves[0], bestScore = -1e9;
   for (const i of moves) {
     const from = player.pawns[i];
     const to = from === -1 ? 0 : from + dice;
-    let score = to;
-    if (from === -1) score += 30;
-    if (to === FINISH) score += 60;
+    let score = to + random() * W.jitter;
+    if (from === -1) score += W.base;
+    if (to === FINISH) score += W.finish;
+    if (to >= 51 && to < FINISH) score += W.home;
     const cell = globalCell(player.color, to);
-    if (cell >= 0 && SAFE_CELLS.has(cell)) score += 15;
+    if (cell >= 0 && SAFE_CELLS.has(cell)) score += W.safe;
     if (cell >= 0 && !SAFE_CELLS.has(cell)) {
       game.players.forEach((opp, oi) => {
-        if (oi === playerIdx) return;
+        if (oi === playerIdx || opp.finished || opp.forfeited) return;
         opp.pawns.forEach((prog) => {
-          if (globalCell(opp.color, prog) === cell) score += 80;
+          if (globalCell(opp.color, prog) === cell) score += W.capture;
         });
       });
-      // danger: opponent within 6 behind
-      for (let d = 1; d <= 6; d++) {
-        const behind = (cell - d + 52) % 52;
-        game.players.forEach((opp, oi) => {
-          if (oi === playerIdx) return;
-          opp.pawns.forEach((prog) => {
-            if (globalCell(opp.color, prog) === behind) score -= 10;
-          });
-        });
-      }
+      score -= threatsAt(game, playerIdx, cell) * W.danger;
     }
+    // Khatre me khade insaan ko bhagana tez bot ki pehchan hai.
+    const fromCell = globalCell(player.color, from);
+    if (fromCell >= 0 && threatsAt(game, playerIdx, fromCell) > 0) score += W.escape;
     if (score > bestScore) { bestScore = score; best = i; }
   }
   return best;
 }
 
 module.exports = {
-  COLORS, START_OFFSET, SAFE_CELLS, FINISH,
+  COLORS, START_OFFSET, SAFE_CELLS, FINISH, BOT_DIFFICULTIES,
   globalCell, createGame, movablePawns, rollDice, movePawn, forfeit, botChoose,
+  normalizeDifficulty, threatsAt,
 };

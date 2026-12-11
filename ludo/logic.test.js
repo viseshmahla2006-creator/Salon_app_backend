@@ -84,6 +84,37 @@ t("bot prefers capture", () => {
   assert.strictEqual(L.botChoose(g, 0, 3), 0);
 });
 
+t("easy bot mostly random, hard bot captures", () => {
+  const g = L.createGame(["red", "green"]);
+  g.players[0].pawns = [11, 20, -1, -1];
+  g.players[1].pawns = [1, -1, -1, -1];
+  // rand pehle 0.1 (<0.72 random), fir index ke liye 0.99 -> aakhri move
+  const vals = [0.1, 0.99]; let i = 0;
+  assert.strictEqual(L.botChoose(g, 0, 3, "easy", () => vals[i++]), 1, "random chaal, capture miss");
+  assert.strictEqual(L.botChoose(g, 0, 3, "hard", () => 0), 0, "tez capture karega");
+  assert.strictEqual(L.botChoose(g, 0, 3, "normal", () => 0), 0);
+});
+
+t("hard bot prefers safe cells and escapes danger", () => {
+  const g = L.createGame(["red", "green"]);
+  // red pawn0: 5 -> 8 (safe star); pawn1: 20 -> 23 (khatra: green global 20 peeche)
+  g.players[0].pawns = [5, 20, -1, -1];
+  g.players[1].pawns = [7, -1, -1, -1]; // green global 20
+  assert.strictEqual(L.botChoose(g, 0, 3, "hard", () => 0), 0, "safe cell jeetega");
+  // khatre wala pawn: red 20 par green peeche hai, dusra pawn base me hai (dice 3, base nahi khulta)
+  const g2 = L.createGame(["red", "green"]);
+  g2.players[0].pawns = [20, 30, -1, -1];
+  g2.players[1].pawns = [4, -1, -1, -1]; // green global 17, red pawn0 (20) khatre me
+  assert.strictEqual(L.botChoose(g2, 0, 3, "hard", () => 0), 0, "khatre se bhagega");
+});
+
+t("difficulty names normalize", () => {
+  assert.strictEqual(L.normalizeDifficulty("aasan"), "easy");
+  assert.strictEqual(L.normalizeDifficulty("TEZ"), "hard");
+  assert.strictEqual(L.normalizeDifficulty("kuchbhi"), "normal");
+  assert.strictEqual(L.normalizeDifficulty(undefined), "normal");
+});
+
 t("forfeit ends 2p game", () => {
   const g = L.createGame(["red", "green"]);
   L.forfeit(g, 1);

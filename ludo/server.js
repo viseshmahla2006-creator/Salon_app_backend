@@ -19,13 +19,34 @@ function makeCode() {
 const token = () => crypto.randomBytes(12).toString("hex");
 const rng = () => crypto.randomInt(1, 7);
 
+const BOT_NAMES = ["Robo Buddy", "Computer Friend", "Machine King"];
+const BOT_PACE = { // [roll delay, move delay] — visible pace, never sluggish
+  easy: [1150, 1000], normal: [850, 760], hard: [580, 540],
+};
+const BOT_TEASE = {
+  capture: [
+    { type: "chat", text: "Go home! 💥" }, { type: "emote", emote: "😂" },
+    { type: "chat", text: "Bomb blast! 💣" }, { type: "emote", emote: "🔥" },
+  ],
+  captured: [
+    { type: "emote", emote: "😭" }, { type: "chat", text: "Oh no! 😡" },
+    { type: "chat", text: "I will take revenge! 👀" },
+  ],
+  six: [{ type: "emote", emote: "😎" }, { type: "chat", text: "I rolled a six! 🎲" }],
+  finish: [{ type: "emote", emote: "🕺" }, { type: "chat", text: "One human reached home! 🏠" }],
+};
+
 function publicRoom(room) {
   return {
     code: room.code,
     started: room.started,
     hostId: room.hostId,
+    mode: room.mode || "multi",
+    solo: room.mode === "solo",
+    difficulty: room.difficulty || "normal",
     players: room.players.map((p) => ({
       id: p.id, name: p.name, color: p.color, isBot: !!p.isBot,
+      difficulty: p.isBot ? (p.difficulty || room.difficulty || "normal") : undefined,
       connected: !!p.ws, forfeited: !!p.forfeited,
     })),
     game: room.game ? {
@@ -56,13 +77,34 @@ function clearTimer(room) {
   if (room.timer) { clearTimeout(room.timer); room.timer = null; }
 }
 
+function botTease(room, bot, kind, probability) {
+  if (!bot || !bot.isBot) return;
+  const now = Date.now();
+  if (bot.lastTease && now - bot.lastTease < 8000) return;
+  if (Math.random() > (probability == null ? 0.55 : probability)) return;
+  bot.lastTease = now;
+  const options = BOT_TEASE[kind] || [];
+  if (!options.length) return;
+  const pick = options[crypto.randomInt(options.length)];
+  setTimeout(() => {
+    if (!rooms.has(room.code)) return;
+    broadcast(room, {
+      type: pick.type, from: bot.name, color: bot.color,
+      emote: pick.emote || "", text: pick.text || "", target: "",
+    });
+  }, 650);
+}
+
 function scheduleTurn(room) {
   clearTimer(room);
   if (!room.game || room.game.over) return;
   const cur = room.players[room.game.turn];
   if (!cur) return;
+  // In solo mode, pause if the human disconnects; bots must not play alone.
+  if (room.mode === "solo" && !room.players.some((p) => !p.isBot && p.ws)) return;
   if (cur.isBot) {
-    room.timer = setTimeout(() => botAct(room), 900);
+    const pace = BOT_PACE[cur.difficulty || room.difficulty || "normal"] || BOT_PACE.normal;
+    room.timer = setTimeout(() => botAct(room), pace[0]);
     return;
   }
   const ms = room.game.phase === "move" ? MOVE_MS : TURN_MS;
@@ -85,22 +127,45 @@ function scheduleTurn(room) {
 
 function botAct(room) {
   if (!room.game || room.game.over) return;
+  if (room.mode === "solo" && !room.players.some((p) => !p.isBot && p.ws)) return;
   const idx = room.game.turn;
+  const bot = room.players[idx];
+  if (!bot || !bot.isBot) return;
   if (room.game.phase === "roll") {
     const ev = L.rollDice(room.game, rng);
     sendState(room, ev);
+    if (ev.dice === 6) botTease(room, bot, "six", 0.3);
     if (room.game.phase === "move" && room.game.turn === idx) {
+      const pace = BOT_PACE[bot.difficulty || room.difficulty || "normal"] || BOT_PACE.normal;
       room.timer = setTimeout(() => {
-        if (!room.game || room.game.over || room.game.phase !== "move") return;
-        const pick = L.botChoose(room.game, idx, room.game.dice);
+        if (!room.game || room.game.over || room.game.phase !== "move" || room.game.turn !== idx) return;
+        const pick = L.botChoose(room.game, idx, room.game.dice, bot.difficulty || room.difficulty);
         const ev2 = L.movePawn(room.game, pick);
         sendState(room, ev2);
+        if (ev2.captured && ev2.captured.length) botTease(room, bot, "capture", 0.75);
+        else if (ev2.pawnFinished) botTease(room, bot, "finish", 0.6);
         scheduleTurn(room);
-      }, 800);
+      }, pace[1]);
       return;
     }
     scheduleTurn(room);
   }
+}
+
+function addBot(room, difficulty) {
+  const taken = new Set(room.players.map((p) => p.color));
+  const color = L.COLORS.find((c) => !taken.has(c));
+  if (!color) return null;
+  const botNo = room.players.filter((p) => p.isBot).length;
+  const bot = {
+    id: "bot" + token().slice(0, 6), token: token(),
+    name: "🤖 " + (BOT_NAMES[botNo] || "Computer " + (botNo + 1)),
+    color, ws: null, isBot: true, forfeited: false,
+    difficulty: L.normalizeDifficulty(difficulty || room.difficulty),
+    lastTease: 0,
+  };
+  room.players.push(bot);
+  return bot;
 }
 
 function startGame(room) {
@@ -121,7 +186,7 @@ function attachLudo(httpServer) {
     ws.on("message", (raw) => {
       let msg;
       try { msg = JSON.parse(raw.toString()); } catch { return; }
-      try { handle(msg); } catch (e) { fail("Kuch gadbad ho gayi, dobara try karo"); }
+      try { handle(msg); } catch (e) { fail("Something went wrong, please try again"); }
     });
 
     function joinRoom(room, name, colorWanted, existing) {
@@ -130,7 +195,7 @@ function attachLudo(httpServer) {
         const taken = new Set(room.players.map((p) => p.color));
         let color = L.COLORS.includes(colorWanted) && !taken.has(colorWanted)
           ? colorWanted : L.COLORS.find((c) => !taken.has(c));
-        if (!color) return fail("Room full hai (4 players)");
+        if (!color) return fail("Room is full (4 players)");
         player = {
           id: token().slice(0, 8), token: token(),
           name: String(name || "Player").slice(0, 16),
@@ -146,12 +211,14 @@ function attachLudo(httpServer) {
         token: player.token, color: player.color,
       });
       sendState(room, { type: "player_joined", name: player.name, color: player.color });
+      if (room.started && room.game && !room.game.over) scheduleTurn(room);
     }
 
     function handle(msg) {
       if (msg.type === "create") {
         const room = {
-          code: makeCode(), players: [], hostId: null,
+          code: makeCode(), players: [], hostId: null, mode: "multi",
+          difficulty: "normal",
           started: false, game: null, timer: null, createdAt: Date.now(),
         };
         rooms.set(room.code, room);
@@ -159,51 +226,69 @@ function attachLudo(httpServer) {
         if (me) { room.hostId = me.player.id; sendState(room); }
         return;
       }
+      if (msg.type === "create_solo") {
+        const bots = Math.max(1, Math.min(3, Number(msg.bots) || 1));
+        const room = {
+          code: makeCode(), players: [], hostId: null, mode: "solo",
+          difficulty: L.normalizeDifficulty(msg.difficulty),
+          started: false, game: null, timer: null, createdAt: Date.now(),
+        };
+        rooms.set(room.code, room);
+        joinRoom(room, msg.name, msg.color);
+        if (!me) { rooms.delete(room.code); return; }
+        room.hostId = me.player.id;
+        for (let i = 0; i < bots; i++) addBot(room, room.difficulty);
+        startGame(room); // no code/lobby — instant battle
+        return;
+      }
       if (msg.type === "join") {
         const room = rooms.get(String(msg.code || "").toUpperCase().trim());
-        if (!room) return fail("Room nahi mila — code check karo");
+        if (!room) return fail("Room not found — check the code");
         if (msg.token) {
           const existing = room.players.find((p) => p.token === msg.token);
           if (existing) return joinRoom(room, existing.name, existing.color, existing);
         }
-        if (room.started) return fail("Game shuru ho chuka hai");
-        if (room.players.length >= 4) return fail("Room full hai (4 players)");
+        if (room.started) return fail("The game has already started");
+        if (room.players.length >= 4) return fail("Room is full (4 players)");
         return joinRoom(room, msg.name, msg.color);
       }
-      if (!me) return fail("Pehle room join karo");
+      if (!me) return fail("Join a room first");
       const { room, player } = me;
       const myIdx = room.players.indexOf(player);
 
       if (msg.type === "add_bot") {
-        if (room.hostId !== player.id) return fail("Sirf host bot add kar sakta hai");
-        if (room.started) return fail("Game shuru ho chuka hai");
-        if (room.players.length >= 4) return fail("Room full hai");
-        const taken = new Set(room.players.map((p) => p.color));
-        const color = L.COLORS.find((c) => !taken.has(c));
-        room.players.push({
-          id: "bot" + token().slice(0, 6), token: token(),
-          name: "Bot " + color, color, ws: null, isBot: true, forfeited: false,
-        });
-        return sendState(room, { type: "bot_added", color });
+        if (room.hostId !== player.id) return fail("Only the host can add a bot");
+        if (room.started) return fail("The game has already started");
+        if (room.players.length >= 4) return fail("Room is full");
+        if (msg.difficulty) room.difficulty = L.normalizeDifficulty(msg.difficulty);
+        const bot = addBot(room, room.difficulty);
+        if (!bot) return fail("Room is full");
+        return sendState(room, { type: "bot_added", color: bot.color });
       }
       if (msg.type === "start") {
-        if (room.hostId !== player.id) return fail("Sirf host game shuru kar sakta hai");
-        if (room.players.length < 2) return fail("Kam se kam 2 players chahiye (bot add kar sakte ho)");
+        if (room.hostId !== player.id) return fail("Only the host can start the game");
+        if (room.players.length < 2) return fail("At least 2 players are needed (you can add a bot)");
         if (room.started) return;
         return startGame(room);
       }
       if (msg.type === "roll") {
-        if (!room.game || room.game.turn !== myIdx) return fail("Tumhari baari nahi hai");
+        if (!room.game || room.game.turn !== myIdx) return fail("It is not your turn");
         const ev = L.rollDice(room.game, rng);
-        if (ev.error) return fail("Abhi dice nahi phenk sakte");
+        if (ev.error) return fail("You cannot roll the dice right now");
         sendState(room, ev);
         return scheduleTurn(room);
       }
       if (msg.type === "move") {
-        if (!room.game || room.game.turn !== myIdx) return fail("Tumhari baari nahi hai");
+        if (!room.game || room.game.turn !== myIdx) return fail("It is not your turn");
         const ev = L.movePawn(room.game, Number(msg.pawn));
-        if (ev.error) return fail("Ye chaal nahi chal sakti");
+        if (ev.error) return fail("That move is not allowed");
         sendState(room, ev);
+        if (ev.captured) {
+          ev.captured.forEach((c) => {
+            const bot = room.players.find((p) => p.isBot && p.color === c.color);
+            if (bot) botTease(room, bot, "captured", 0.8);
+          });
+        }
         return scheduleTurn(room);
       }
       if (msg.type === "emote" || msg.type === "chat" || msg.type === "bomb") {
@@ -236,7 +321,7 @@ function attachLudo(httpServer) {
         return;
       }
       if (msg.type === "rematch") {
-        if (room.hostId !== player.id) return fail("Sirf host rematch kar sakta hai");
+        if (room.hostId !== player.id) return fail("Only the host can start a rematch");
         if (!room.game || !room.game.over) return;
         room.players.forEach((p) => { p.forfeited = false; });
         return startGame(room);
@@ -251,7 +336,7 @@ function attachLudo(httpServer) {
       // Empty room cleanup after 10 min
       setTimeout(() => {
         if (rooms.get(room.code) === room &&
-            room.players.every((p) => !p.ws && !p.isBot)) {
+            !room.players.some((p) => !p.isBot && p.ws)) {
           clearTimer(room);
           rooms.delete(room.code);
         }
