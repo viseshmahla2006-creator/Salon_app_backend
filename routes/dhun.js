@@ -17,6 +17,9 @@ const LOCK_MINUTES = 15;
 
 const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 60 });
 const otpVerifyLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 20 });
+const adminLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 10 });
+const groupJoinIpLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 10 });
+const groupJoinAcctLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 10, keyFn: (req) => "acct:" + (req.user && req.user.id) });
 
 function generateToken(user) {
   return jwt.sign({ id: user._id, app: "dhun" }, process.env.JWT_SECRET, { expiresIn: "30d" });
@@ -77,7 +80,7 @@ router.post("/send-otp", authLimiter, wrap(async (req, res) => {
   if (!isValidEmail(emailAddr)) return res.status(400).json({ message: "Enter a valid email address" });
 
   const existing = await DhunUser.findOne({ email: emailAddr });
-  if (existing) return res.status(400).json({ message: "An account with this email already exists. Please log in." });
+  if (existing) return res.json({ message: "If this email is new, a code has been sent" });
 
   const cooldownMsg = checkOtpCooldown(emailAddr);
   if (cooldownMsg) return res.status(429).json({ message: cooldownMsg });
@@ -90,7 +93,7 @@ router.post("/send-otp", authLimiter, wrap(async (req, res) => {
   } catch (err) {
     return res.status(502).json({ message: err.message });
   }
-  res.json({ message: "A code has been sent to your email" });
+  res.json({ message: "If this email is new, a code has been sent" });
 }));
 
 // VERIFY OTP -> returns short-lived otpToken for /signup
@@ -185,11 +188,13 @@ const resetStore = new Map(); // email -> { codeHash, expiresAt, attempts }
 // SEND reset code (only if the account exists; same reply either way
 // PROFILE - get/update display name (v2.43)
 router.get("/profile", protect, wrap(async (req, res) => {
+  if (!requireDhun(req, res)) return;
   const user = await DhunUser.findById(req.user.id).select("name email");
   if (!user) return res.status(404).json({ message: "User not found" });
   res.json({ name: user.name || "", email: user.email });
 }));
 router.post("/profile", protect, wrap(async (req, res) => {
+  if (!requireDhun(req, res)) return;
   const displayName = typeof req.body.name === "string" ? req.body.name.trim().slice(0, 60) : "";
   if (!displayName) return res.status(400).json({ message: "Name is required" });
   const user = await DhunUser.findByIdAndUpdate(req.user.id, { name: displayName }, { new: true }).select("name email");
@@ -202,11 +207,11 @@ router.post("/forgot-password", authLimiter, wrap(async (req, res) => {
   const emailAddr = cleanEmail(req.body.email);
   if (!isValidEmail(emailAddr)) return res.status(400).json({ message: "Enter a valid email address" });
 
+  const cooldownMsg = checkOtpCooldown(emailAddr);
+  if (cooldownMsg) return res.status(429).json({ message: cooldownMsg });
+
   const user = await DhunUser.findOne({ email: emailAddr });
   if (user) {
-    const cooldownMsg = checkOtpCooldown(emailAddr);
-    if (cooldownMsg) return res.status(429).json({ message: cooldownMsg });
-
     const code = generateCode();
     resetStore.set(emailAddr, { codeHash: hashCode(code), expiresAt: Date.now() + OTP_TTL_MS, attempts: 0 });
     try {
@@ -253,9 +258,14 @@ router.post("/reset-password", otpVerifyLimiter, wrap(async (req, res) => {
 // ---------- Owner admin view ----------
 // Who has signed up / logged in. Guarded by DHUN_ADMIN_KEY (Render env var),
 // so it stays out of the app itself — the owner asks Muse, Muse checks.
-router.get("/admin/users", wrap(async (req, res) => {
+router.get("/admin/users", adminLimiter, wrap(async (req, res) => {
   const adminKey = process.env.DHUN_ADMIN_KEY;
-  if (!adminKey || req.query.key !== adminKey) {
+  const headerKey = req.headers["x-admin-key"];
+  const headerBuf = Buffer.from(typeof headerKey === "string" ? headerKey : "");
+  const adminBuf = Buffer.from(adminKey || "");
+  const keyOk = adminBuf.length > 0 && headerBuf.length === adminBuf.length
+    && crypto.timingSafeEqual(headerBuf, adminBuf);
+  if (!keyOk) {
     return res.status(403).json({ message: "Forbidden" });
   }
   const users = await DhunUser.find({})
@@ -437,7 +447,7 @@ router.post("/group/create", protect, wrap(async (req, res) => {
 }));
 
 // Guest sends a join request with the host's code.
-router.post("/group/join", protect, wrap(async (req, res) => {
+router.post("/group/join", protect, groupJoinIpLimiter, groupJoinAcctLimiter, wrap(async (req, res) => {
   if (!requireDhun(req, res)) return;
   pruneGroupSessions();
   const code = String(req.body.code || "").replace(/\D/g, "").slice(0, 6);

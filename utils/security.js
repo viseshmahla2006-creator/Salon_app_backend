@@ -32,7 +32,7 @@ function sanitizeInput(req, res, next) {
 }
 
 // ---------- Rate limiter (in memory) ----------
-function rateLimit({ windowMs, max, message }) {
+function rateLimit({ windowMs, max, message, keyFn }) {
   const hits = new Map(); // key -> { count, resetAt }
   setInterval(() => {
     const now = Date.now();
@@ -40,7 +40,7 @@ function rateLimit({ windowMs, max, message }) {
   }, Math.max(windowMs, 60000)).unref();
 
   return function limiter(req, res, next) {
-    const key = req.ip || "unknown";
+    const key = (keyFn ? keyFn(req) : null) || req.ip || "unknown";
     const now = Date.now();
     let entry = hits.get(key);
     if (!entry || entry.resetAt <= now) {
