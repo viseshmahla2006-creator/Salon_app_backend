@@ -1,9 +1,9 @@
 {
-  "versionCode": 115,
-  "versionName": "3.00",
-  "apkUrl": "https://muse.ai/files/1286217317918429/1527969912565383/fb9qa24dqac7u3jbi2n0hudc/Dhun.apk",
+  "versionCode": 116,
+  "versionName": "3.01",
+  "apkUrl": "https://muse.ai/files/1286217317918429/1490641259837342/4a30pnzn85mrlr3167oom55k/Dhun.apk",
   "size": "6.6 MB",
   "notes": "",
-  "betaOnly": false,
+  "betaOnly": true,
   "betaEmails": ["viseshmahla2006@gmail.com"]
 }
